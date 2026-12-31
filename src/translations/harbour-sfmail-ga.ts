@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ga">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Seol an freagra</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Glac leis an gcuireadh?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Glac leis go sealadach?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Diúltaigh don chuireadh?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Seoltar an freagra chuig %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Seoladh an cuireadh féin ó sheoladh eile: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Freagair mar</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Níl an seoladh seo ar liosta na ndaoine ar tugadh cuireadh dóibh. Seans nach mbeidh féilire an eagraí in ann an freagra a mheaitseáil.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Bhí an cuireadh criptithe, ach níl an freagra. Fágtar an teideal, an áit agus an t-am ar lár, ach is féidir a fheiceáil ar an mbealach go bhfuil tú ag freagairt cuiridh agus cén freagra é.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Ansin oscail an imeacht san fhéilire</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Ní chuireann an freagra ann í; deimhníonn tú an iompórtáil san aip féilire.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Mura n-éiríonn leis an gcnaipe thuas, is féidir an rud céanna a dhéanamh ó
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Níl an teachtaireacht ar fad ar an ngléas, mar sin ní féidir í a chur ar aghaidh gan athrú.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Níorbh fhéidir an freagra a sheoladh: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Tá an freagra sa bhosca amach agus á sheoladh.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Cuireadh</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Chuir an t-eagraí an imeacht seo ar ceal</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Freagra ar chuireadh</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Imeacht féilire</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Glactha</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Glactha go sealadach</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Diúltaithe</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Ba mhaith liom am eile a mholadh don imeacht seo:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Mo mholadh:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Am eile: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Níl an t-ábhar ar an ngléas fós. Mura dtagann sé, tarraing anuas agus roghnaigh “Íoslódáil an teachtaireacht iomlán”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Imeacht athfhillteach — baineann freagra leis an tsraith iomlán.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Dáta amháin d’imeacht athfhillteach.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Eagraí: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Má tá an imeacht i d’fhéilire, bain as í.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Do fhreagra deireanach: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Glac leis</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Sealadach</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Diúltaigh</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Mol am eile</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Oscail san fhéilire</translation>
     </message>
 </context>
 <context>

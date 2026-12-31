@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>إرسال الرد</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>هل تريد قبول الدعوة؟</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>هل تريد القبول مبدئيًا؟</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>هل تريد رفض الدعوة؟</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>يُرسل الرد إلى %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>أُرسلت الدعوة نفسها من عنوان مختلف: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>الرد باسم</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>هذا العنوان ليس في قائمة المدعوين. قد لا يتمكن تقويم المنظِّم من ربط الرد بالحدث.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>كانت الدعوة مشفّرة، أما الرد فليس كذلك. لا يتضمن العنوان ولا المكان ولا الوقت، لكن يمكن لمن يطّلع عليه في الطريق أن يرى أنك ترد على دعوة وبماذا ترد.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>ثم فتح الحدث في التقويم</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>الرد لا يضيف الحدث إلى التقويم؛ يمكنك تأكيد الاستيراد في تطبيق التقويم.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2253,6 +2304,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>الرسالة ليست كاملة على الجهاز، لذا لا يمكن إعادة توجيهها دون تغيير.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>تعذّر إرسال الرد: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>الرد في صندوق الصادر ويجري إرساله.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>دعوة</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>ألغى المنظِّم هذا الحدث</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>رد على دعوة</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>حدث في التقويم</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>مقبول</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>مقبول مبدئيًا</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>مرفوض</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>أود اقتراح وقت آخر لهذا الحدث:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>اقتراحي:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>وقت آخر: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>المحتوى ليس على الجهاز بعد. إذا لم يظهر، فاسحب للأسفل واختر «تنزيل الرسالة كاملة».</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>حدث متكرر — ينطبق الرد على السلسلة كلها.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>موعد واحد من حدث متكرر.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>المنظِّم: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>إذا كان الحدث في تقويمك، فاحذفه من هناك.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>ردك الأخير: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>قبول</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>مبدئي</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>رفض</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>اقتراح وقت آخر</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>فتح في التقويم</translation>
     </message>
 </context>
 <context>

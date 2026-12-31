@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Siųsti atsakymą</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atsisakyti</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Priimti kvietimą?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Priimti preliminariai?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Atmesti kvietimą?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Atsakymas siunčiamas adresu %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Pats kvietimas išsiųstas iš kito adreso: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Atsakyti kaip</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Šio adreso nėra pakviestųjų sąraše. Organizatoriaus kalendorius gali nesugebėti susieti atsakymo.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Kvietimas buvo užšifruotas, atsakymas – ne. Jame nėra pavadinimo, vietos ir laiko, tačiau pakeliui galima matyti, kad atsakote į kvietimą ir kaip.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Tada atverti įvykį kalendoriuje</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Atsakymas jo ten neįrašo; importavimą patvirtinate kalendoriaus programėlėje.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Jei viršuje esantis mygtukas nepraeina, tą patį galima padaryti iš terminalo
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Laiškas ne visas yra įrenginyje, todėl jo negalima persiųsti nepakeisto.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Nepavyko išsiųsti atsakymo: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Atsakymas yra siunčiamųjų aplanke ir siunčiamas.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Kvietimas</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Organizatorius atšaukė šį įvykį</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Atsakymas į kvietimą</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Kalendoriaus įvykis</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Priimta</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Preliminariai priimta</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Atmesta</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Norėčiau pasiūlyti kitą šio įvykio laiką:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Mano pasiūlymas:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Kitas laikas: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Turinio įrenginyje dar nėra. Jei jis nepasirodo, patraukite žemyn ir pasirinkite „Atsiųsti visą laišką“.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Pasikartojantis įvykis — atsakymas galioja visai serijai.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Viena pasikartojančio įvykio data.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizatorius: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Jei įvykis yra jūsų kalendoriuje, pašalinkite jį ten.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Paskutinis jūsų atsakymas: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Priimti</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Preliminariai</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Atmesti</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Pasiūlyti kitą laiką</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Atverti kalendoriuje</translation>
     </message>
 </context>
 <context>

@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="mt">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Ibgħat ir-risposta</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ikkanċella</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Taċċetta l-istedina?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Taċċetta b’mod provviżorju?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Tirrifjuta l-istedina?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Ir-risposta tintbagħat lil %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>L-istedina nnifisha ntbagħtet minn indirizz ieħor: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Irrispondi bħala</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Dan l-indirizz mhux fil-lista tal-mistednin. Il-kalendarju tal-organizzatur jista’ ma jkunx jista’ jqabbel ir-risposta.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>L-istedina kienet iċċifrata, ir-risposta mhijiex. Ma fihiex titlu, post jew ħin, iżda matul it-triq jista’ jidher li qed tirrispondi għal stedina u kif.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Imbagħad iftaħ l-avveniment fil-kalendarju</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Ir-risposta ma ddaħħlux hemm; tikkonferma l-importazzjoni fl-app tal-kalendarju.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2237,6 +2288,98 @@ Jekk il-buttuna ta' hawn fuq ma tgħaddix, l-istess jista' jsir minn terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Il-messaġġ mhuwiex kollu fuq l-apparat, għalhekk ma jistax jgħaddi mingħajr bidla.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Ir-risposta ma setgħetx tintbagħat: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Ir-risposta qiegħda fil-kaxxa tal-ħruġ u qed tintbagħat.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Stedina</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>L-organizzatur ikkanċella dan l-avveniment</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Risposta għal stedina</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Avveniment tal-kalendarju</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Aċċettata</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Aċċettata b’mod provviżorju</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Rifjutata</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Nixtieq nissuġġerixxi ħin ieħor għal dan l-avveniment:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Is-suġġeriment tiegħi:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Ħin ieħor: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Il-kontenut għadu mhux fuq l-apparat. Jekk ma jidhirx, iġbed ’l isfel u agħżel “Niżżel il-messaġġ sħiħ”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Avveniment rikorrenti — ir-risposta tgħodd għas-serje kollha.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Data waħda ta’ avveniment rikorrenti.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizzatur: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Jekk l-avveniment qiegħed fil-kalendarju tiegħek, neħħih minn hemm.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>L-aħħar risposta tiegħek: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Aċċetta</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Provviżorju</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Irrifjuta</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Issuġġerixxi ħin ieħor</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Iftaħ fil-kalendarju</translation>
     </message>
 </context>
 <context>

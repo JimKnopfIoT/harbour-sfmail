@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Antwort senden</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Einladung annehmen?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Vorläufig zusagen?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Einladung ablehnen?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Die Antwort geht an %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Die Einladung selbst kam von einer anderen Adresse: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Antworten als</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Diese Adresse steht nicht auf der Liste der Eingeladenen. Der Kalender des Organisators kann die Antwort eventuell nicht zuordnen.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Die Einladung war verschlüsselt, die Antwort ist es nicht. Titel, Ort und Zeit fehlen darin, aber unterwegs ist sichtbar, dass du auf eine Einladung antwortest und wie.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Termin danach im Kalender öffnen</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Die Antwort trägt ihn dort nicht ein; den Import bestätigst du in der Kalender-App.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Falls der Knopf oben nicht durchkommt, geht dasselbe aus einer Konsole:</transla
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Die Nachricht ist nicht vollständig auf dem Gerät und kann daher nicht unverändert weitergeleitet werden.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Die Antwort konnte nicht gesendet werden: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Die Antwort liegt im Postausgang und wird gesendet.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Einladung</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Der Organisator hat diesen Termin abgesagt</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Antwort auf eine Einladung</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Kalendertermin</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Zugesagt</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Vorläufig zugesagt</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Abgelehnt</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Ich möchte für diesen Termin eine andere Zeit vorschlagen:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Mein Vorschlag:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Andere Zeit: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Der Inhalt ist noch nicht auf dem Gerät. Falls er nicht erscheint: nach unten ziehen und „Ganze Nachricht laden“ wählen.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Serientermin – eine Antwort gilt für die ganze Serie.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Ein einzelner Termin aus einer Serie.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organisator: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Falls der Termin in deinem Kalender steht, entferne ihn dort.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Deine letzte Antwort: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Annehmen</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Vorläufig</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Ablehnen</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Andere Zeit vorschlagen</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Im Kalender öffnen</translation>
     </message>
 </context>
 <context>

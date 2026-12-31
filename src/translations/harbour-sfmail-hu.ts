@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Válasz küldése</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Elfogadja a meghívót?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Feltételesen elfogadja?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Elutasítja a meghívót?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>A válasz címzettje: %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Magát a meghívót más címről küldték: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Válasz mint</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Ez a cím nem szerepel a meghívottak listáján. Lehet, hogy a szervező naptára nem tudja párosítani a választ.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>A meghívó titkosított volt, a válasz nem az. Címet, helyet és időpontot nem tartalmaz, de útközben látható, hogy egy meghívóra válaszol, és az is, hogy mit.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Ezután az esemény megnyitása a naptárban</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>A válasz nem veszi fel oda; az importálást a naptáralkalmazásban hagyja jóvá.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2213,6 +2264,98 @@ Ha a fenti gomb nem ér célba, ugyanez megtehető parancssorból is:</translati
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Az üzenet nincs teljesen az eszközön, ezért nem továbbítható változatlanul.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>A választ nem sikerült elküldeni: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>A válasz a kimenő levelek között van, küldése folyamatban.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Meghívó</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>A szervező lemondta ezt az eseményt</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Válasz egy meghívóra</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Naptáresemény</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Elfogadva</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Feltételesen elfogadva</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Elutasítva</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Másik időpontot szeretnék javasolni ehhez az eseményhez:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Javaslatom:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Másik időpont: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>A tartalom még nincs az eszközön. Ha nem jelenik meg, húzza lefelé, és válassza ezt: „Teljes üzenet letöltése”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Ismétlődő esemény — a válasz a teljes sorozatra vonatkozik.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Egy ismétlődő esemény egyetlen alkalma.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Szervező: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Ha az esemény szerepel a naptárában, ott törölje.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Legutóbbi válasza: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Elfogadás</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Feltételes</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Elutasítás</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Másik időpont javaslata</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Megnyitás a naptárban</translation>
     </message>
 </context>
 <context>

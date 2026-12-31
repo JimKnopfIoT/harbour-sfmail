@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="is">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Senda svar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Samþykkja boðið?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Samþykkja með fyrirvara?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Hafna boðinu?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Svarið fer til %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Boðið sjálft var sent frá öðru netfangi: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Svara sem</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Þetta netfang er ekki á lista yfir boðsgesti. Óvíst er að dagatal skipuleggjandans geti tengt svarið við viðburðinn.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Boðið var dulkóðað en svarið er það ekki. Titli, stað og tíma er sleppt, en á leiðinni má sjá að þú ert að svara boði og hvernig.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Opna síðan viðburðinn í dagatalinu</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Svarið skráir hann ekki þar; þú staðfestir innflutninginn í dagatalsforritinu.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Komist hnappurinn hér að ofan ekki í gegn má gera hið sama úr skipanalínu
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Skeytið er ekki allt á tækinu og því er ekki hægt að áframsenda það óbreytt.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Ekki tókst að senda svarið: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Svarið er í úthólfinu og verið er að senda það.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Boð</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Skipuleggjandinn aflýsti þessum viðburði</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Svar við boði</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Dagatalsviðburður</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Samþykkt</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Samþykkt með fyrirvara</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Hafnað</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Ég vil stinga upp á öðrum tíma fyrir þennan viðburð:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Tillaga mín:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Annar tími: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Efnið er ekki enn í tækinu. Ef það birtist ekki skaltu draga niður og velja „Sækja allt skeytið“.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Endurtekinn viðburður — svar gildir fyrir alla röðina.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Ein dagsetning í endurteknum viðburði.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Skipuleggjandi: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Ef viðburðurinn er í dagatalinu þínu skaltu fjarlægja hann þar.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Síðasta svar þitt: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Samþykkja</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Með fyrirvara</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Hafna</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Stinga upp á öðrum tíma</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Opna í dagatali</translation>
     </message>
 </context>
 <context>

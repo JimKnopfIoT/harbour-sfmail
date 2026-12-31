@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="cs">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Odeslat odpověď</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Přijmout pozvánku?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Předběžně přijmout?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Odmítnout pozvánku?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Odpověď bude odeslána na %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Samotná pozvánka přišla z jiné adresy: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Odpovědět jako</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Tato adresa není na seznamu pozvaných. Kalendář organizátora možná nedokáže odpověď přiřadit.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Pozvánka byla šifrovaná, odpověď není. Neobsahuje název, místo ani čas, ale cestou je vidět, že odpovídáte na pozvánku a jak.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Poté otevřít událost v kalendáři</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Odpověď událost do kalendáře nezapíše; import potvrdíte v aplikaci Kalendář.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Kdyby tlačítko výše neprošlo, totéž lze udělat z terminálu:</translatio
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Zpráva není v zařízení celá, a proto ji nelze přeposlat beze změny.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Odpověď se nepodařilo odeslat: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Odpověď je v poště k odeslání a odesílá se.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Pozvánka</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Organizátor tuto událost zrušil</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Odpověď na pozvánku</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Událost v kalendáři</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Přijato</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Předběžně přijato</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Odmítnuto</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Pro tuto událost navrhuji jiný čas:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Můj návrh:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Jiný čas: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Obsah ještě není v zařízení. Pokud se neobjeví, stáhněte obrazovku dolů a zvolte „Stáhnout celou zprávu“.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Opakovaná událost — odpověď platí pro celou řadu.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Jeden termín opakované události.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizátor: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Pokud máte událost v kalendáři, odstraňte ji tam.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Vaše poslední odpověď: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Přijmout</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Předběžně</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Odmítnout</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Navrhnout jiný čas</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Otevřít v kalendáři</translation>
     </message>
 </context>
 <context>

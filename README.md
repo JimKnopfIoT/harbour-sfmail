@@ -143,6 +143,12 @@ the body anyway.
   negatable, narrowed by accounts, a date range and attachments. The server is
   asked only for what it understands; every hit is checked against the full
   filter on the device
+- **Calendar invitations** — the event is shown above the text (title, time, place,
+  organizer), can be accepted, accepted tentatively or declined, and handed to the
+  calendar app. The answer goes out as the invited address, aliases included, after
+  a dialog that names both ends. Answers are not encrypted; for an encrypted
+  invitation they leave out title, place and time. Another time is suggested by
+  ordinary mail
 - **Select and copy** message text — press and hold the text; the selection goes
   to the clipboard, links included
 - Attachments (plain, PGP and S/MIME) with their size — **open with…** or

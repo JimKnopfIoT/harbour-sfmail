@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Antwoord versturen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Uitnodiging accepteren?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Voorlopig accepteren?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Uitnodiging afwijzen?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Het antwoord gaat naar %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>De uitnodiging zelf is vanaf een ander adres verstuurd: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Antwoorden als</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Dit adres staat niet op de lijst met genodigden. De agenda van de organisator kan het antwoord mogelijk niet koppelen.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>De uitnodiging was versleuteld, het antwoord niet. Titel, plaats en tijd zijn weggelaten, maar onderweg is te zien dat je op een uitnodiging antwoordt en hoe.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Daarna de afspraak in de agenda openen</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Antwoorden zet de afspraak daar niet in; je bevestigt het importeren in de agenda-app.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Mocht de knop hierboven niet doorkomen, dan kan hetzelfde vanuit een terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Het bericht staat niet volledig op het apparaat en kan daarom niet ongewijzigd worden doorgestuurd.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Het antwoord kon niet worden verstuurd: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Het antwoord staat in het postvak UIT en wordt verstuurd.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Uitnodiging</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>De organisator heeft deze afspraak geannuleerd</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Antwoord op een uitnodiging</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Agenda-afspraak</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Geaccepteerd</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Voorlopig geaccepteerd</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Afgewezen</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Ik wil graag een ander tijdstip voor deze afspraak voorstellen:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Mijn voorstel:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Ander tijdstip: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>De inhoud staat nog niet op het apparaat. Verschijnt die niet, trek dan omlaag en kies ‘Volledig bericht downloaden’.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Terugkerende afspraak — een antwoord geldt voor de hele reeks.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Eén datum van een terugkerende afspraak.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organisator: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Staat de afspraak in je agenda, verwijder die daar dan.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Je laatste antwoord: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Accepteren</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Voorlopig</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Afwijzen</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Ander tijdstip voorstellen</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Openen in agenda</translation>
     </message>
 </context>
 <context>

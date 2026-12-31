@@ -72,6 +72,7 @@ QML_FILES = \
     qml/pages/KeyImportDialog.qml \
     qml/pages/GenerateIdentityDialog.qml \
     qml/pages/ConfirmDialog.qml \
+    qml/pages/InviteReplyDialog.qml \
     qml/pages/PassphraseDialog.qml \
     qml/cover/CoverPage.qml
 

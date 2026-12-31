@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Αποστολή απάντησης</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Άκυρο</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Αποδοχή της πρόσκλησης;</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Προσωρινή αποδοχή;</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Απόρριψη της πρόσκλησης;</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Η απάντηση αποστέλλεται στο %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Η ίδια η πρόσκληση στάλθηκε από άλλη διεύθυνση: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Απάντηση ως</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Αυτή η διεύθυνση δεν είναι στη λίστα των προσκεκλημένων. Το ημερολόγιο του διοργανωτή ίσως δεν μπορέσει να αντιστοιχίσει την απάντηση.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Η πρόσκληση ήταν κρυπτογραφημένη, η απάντηση δεν είναι. Παραλείπει τίτλο, τόπο και ώρα, αλλά στη διαδρομή φαίνεται ότι απαντάτε σε πρόσκληση και πώς.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Μετά άνοιγμα του συμβάντος στο ημερολόγιο</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Η απάντηση δεν το καταχωρίζει εκεί· επιβεβαιώνετε την εισαγωγή στην εφαρμογή ημερολογίου.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Το μήνυμα δεν βρίσκεται ολόκληρο στη συσκευή, οπότε δεν μπορεί να προωθηθεί αμετάβλητο.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Δεν ήταν δυνατή η αποστολή της απάντησης: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Η απάντηση είναι στα εξερχόμενα και αποστέλλεται.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Πρόσκληση</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Ο διοργανωτής ακύρωσε αυτό το συμβάν</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Απάντηση σε πρόσκληση</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Συμβάν ημερολογίου</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Αποδοχή</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Προσωρινή αποδοχή</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Απόρριψη</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Θα ήθελα να προτείνω άλλη ώρα για αυτό το συμβάν:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Η πρότασή μου:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Άλλη ώρα: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Το περιεχόμενο δεν είναι ακόμη στη συσκευή. Αν δεν εμφανιστεί, τραβήξτε προς τα κάτω και επιλέξτε «Λήψη ολόκληρου του μηνύματος».</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Επαναλαμβανόμενο συμβάν — η απάντηση ισχύει για όλη τη σειρά.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Μία μόνο ημερομηνία ενός επαναλαμβανόμενου συμβάντος.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Διοργανωτής: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Αν το συμβάν είναι στο ημερολόγιό σας, αφαιρέστε το από εκεί.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Η τελευταία σας απάντηση: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Αποδοχή</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Προσωρινά</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Απόρριψη</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Πρόταση άλλης ώρας</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Άνοιγμα στο ημερολόγιο</translation>
     </message>
 </context>
 <context>

@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hi">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>उत्तर भेजें</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>निमंत्रण स्वीकार करें?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>अस्थायी रूप से स्वीकार करें?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>निमंत्रण अस्वीकार करें?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>उत्तर %1 को भेजा जाएगा।</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>निमंत्रण स्वयं किसी दूसरे पते से भेजा गया था: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>इस पते से उत्तर दें</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>यह पता आमंत्रित लोगों की सूची में नहीं है। आयोजक का कैलेंडर शायद उत्तर का मिलान न कर पाए।</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>निमंत्रण एन्क्रिप्टेड था, उत्तर नहीं है। इसमें शीर्षक, स्थान और समय नहीं होते, लेकिन रास्ते में देखा जा सकता है कि आप किसी निमंत्रण का उत्तर दे रहे हैं और क्या उत्तर दे रहे हैं।</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>इसके बाद ईवेंट को कैलेंडर में खोलें</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>उत्तर देने से ईवेंट वहाँ दर्ज नहीं होता; आयात की पुष्टि आप कैलेंडर ऐप में करते हैं।</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>संदेश पूरी तरह डिवाइस पर नहीं है, इसलिए उसे बिना बदले अग्रेषित नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>उत्तर भेजा नहीं जा सका: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>उत्तर आउटबॉक्स में है और भेजा जा रहा है।</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>निमंत्रण</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>आयोजक ने यह ईवेंट रद्द कर दिया</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>निमंत्रण का उत्तर</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>कैलेंडर ईवेंट</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>स्वीकृत</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>अस्थायी रूप से स्वीकृत</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>मैं इस ईवेंट के लिए दूसरा समय सुझाना चाहता/चाहती हूँ:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>मेरा सुझाव:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>दूसरा समय: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>सामग्री अभी डिवाइस पर नहीं है। यदि वह न दिखे, तो नीचे खींचें और “पूरा संदेश डाउनलोड करें” चुनें।</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>आवर्ती ईवेंट — उत्तर पूरी शृंखला पर लागू होता है।</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>आवर्ती ईवेंट की एक तारीख।</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>आयोजक: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>यदि ईवेंट आपके कैलेंडर में है, तो उसे वहाँ से हटा दें।</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>आपका पिछला उत्तर: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>स्वीकार करें</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>अस्थायी</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>अस्वीकार करें</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>दूसरा समय सुझाएँ</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>कैलेंडर में खोलें</translation>
     </message>
 </context>
 <context>

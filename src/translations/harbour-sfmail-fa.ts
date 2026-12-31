@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fa">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>ارسال پاسخ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>دعوت پذیرفته شود؟</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>به‌طور موقت پذیرفته شود؟</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>دعوت رد شود؟</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>پاسخ به %1 فرستاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>خود دعوت از نشانی دیگری فرستاده شده است: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>پاسخ با نشانی</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>این نشانی در فهرست دعوت‌شدگان نیست. ممکن است تقویم برگزارکننده نتواند پاسخ را تطبیق دهد.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>دعوت رمزگذاری شده بود، اما پاسخ رمزگذاری نمی‌شود. عنوان، مکان و زمان در آن نیست، ولی در مسیر دیده می‌شود که به دعوتی پاسخ می‌دهید و پاسختان چیست.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>سپس رویداد در تقویم باز شود</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>پاسخ دادن آن را در تقویم ثبت نمی‌کند؛ وارد کردن را در برنامهٔ تقویم تأیید می‌کنید.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2213,6 +2264,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>پیام به‌طور کامل روی دستگاه نیست، بنابراین نمی‌توان آن را بدون تغییر بازارسال کرد.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>پاسخ فرستاده نشد: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>پاسخ در صندوق خروجی است و در حال ارسال است.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>دعوت</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>برگزارکننده این رویداد را لغو کرد</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>پاسخ به یک دعوت</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>رویداد تقویم</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>پذیرفته شد</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>به‌طور موقت پذیرفته شد</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>رد شد</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>می‌خواهم زمان دیگری برای این رویداد پیشنهاد کنم:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>پیشنهاد من:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>زمان دیگر: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>محتوا هنوز روی دستگاه نیست. اگر ظاهر نشد، صفحه را پایین بکشید و «دریافت کل پیام» را انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>رویداد تکرارشونده — پاسخ برای کل مجموعه است.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>یک نوبت از رویدادی تکرارشونده.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>برگزارکننده: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>اگر رویداد در تقویم شماست، آن را از آنجا حذف کنید.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>آخرین پاسخ شما: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>پذیرفتن</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>موقت</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>رد کردن</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>پیشنهاد زمان دیگر</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>باز کردن در تقویم</translation>
     </message>
 </context>
 <context>

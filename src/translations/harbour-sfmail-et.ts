@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Saada vastus</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Kas võtta kutse vastu?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Kas võtta esialgselt vastu?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Kas keelduda kutsest?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Vastus saadetakse aadressile %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Kutse ise saadeti teiselt aadressilt: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Vasta kui</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>See aadress ei ole kutsutute nimekirjas. Korraldaja kalender ei pruugi osata vastust sündmusega siduda.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Kutse oli krüpteeritud, vastus ei ole. Pealkiri, koht ja aeg jäetakse välja, kuid teel on näha, et vastad kutsele ja kuidas.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Seejärel ava sündmus kalendris</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Vastamine ei lisa seda sinna; importimise kinnitad kalendrirakenduses.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Kui ülalolev nupp kohale ei jõua, saab sedasama teha terminalist:</translation
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Kiri pole täielikult seadmes, seega ei saa seda muutmata kujul edastada.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Vastust ei õnnestunud saata: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Vastus on väljundkaustas ja seda saadetakse.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Kutse</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Korraldaja tühistas selle sündmuse</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Vastus kutsele</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Kalendrisündmus</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Vastu võetud</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Esialgselt vastu võetud</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Keeldutud</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Soovin pakkuda sellele sündmusele teist aega:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Minu ettepanek:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Teine aeg: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Sisu ei ole veel seadmes. Kui see ei ilmu, tõmba alla ja vali „Laadi terve kiri“.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Korduv sündmus — vastus kehtib kogu sarjale.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Üks kuupäev korduvast sündmusest.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Korraldaja: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Kui sündmus on sinu kalendris, eemalda see sealt.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Sinu viimane vastus: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Võta vastu</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Esialgne</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Keeldu</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Paku teist aega</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Ava kalendris</translation>
     </message>
 </context>
 <context>

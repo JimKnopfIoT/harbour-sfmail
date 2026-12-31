@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Sūtīt atbildi</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Vai pieņemt ielūgumu?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Vai pieņemt provizoriski?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Vai noraidīt ielūgumu?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Atbilde tiek sūtīta uz %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Pats ielūgums tika nosūtīts no citas adreses: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Atbildēt kā</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Šīs adreses nav ielūgto sarakstā. Organizatora kalendārs, iespējams, nevarēs piesaistīt atbildi.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Ielūgums bija šifrēts, atbilde nav. Tajā nav nosaukuma, vietas un laika, taču ceļā var redzēt, ka atbildat uz ielūgumu un kā.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Pēc tam atvērt notikumu kalendārā</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Atbilde to tur neieraksta; importēšanu apstiprināt kalendāra lietotnē.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Ja iepriekš redzamā poga netiek cauri, to pašu var izdarīt no termināļa:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Vēstule nav pilnībā ierīcē, tāpēc to nevar pārsūtīt nemainītu.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Atbildi neizdevās nosūtīt: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Atbilde ir izsūtnē un tiek sūtīta.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Ielūgums</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Organizators atcēla šo notikumu</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Atbilde uz ielūgumu</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Kalendāra notikums</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Pieņemts</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Provizoriski pieņemts</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Noraidīts</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Vēlos ierosināt citu laiku šim notikumam:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Mans priekšlikums:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Cits laiks: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Satura ierīcē vēl nav. Ja tas neparādās, velciet uz leju un izvēlieties “Lejupielādēt visu vēstuli”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Periodisks notikums — atbilde attiecas uz visu sēriju.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Viens datums no periodiska notikuma.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizators: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Ja notikums ir jūsu kalendārā, noņemiet to tur.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Jūsu pēdējā atbilde: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Pieņemt</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Provizoriski</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Noraidīt</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Ierosināt citu laiku</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Atvērt kalendārā</translation>
     </message>
 </context>
 <context>

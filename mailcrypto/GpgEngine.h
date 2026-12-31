@@ -185,6 +185,26 @@ public:
     // of its parts is not on the device.
     Q_INVOKABLE QString stageOriginalForForward(int messageId);
 
+    // --- calendar invitations ----------------------------------------------
+    // The mail framework hands a calendar part out neither as text nor as an
+    // attachment, so it is read from the stored message (or, when `entityPath`
+    // is given, from a decrypted entity). Returns {} when there is none, or
+    // { present, method, uid, summary, location, description, organizer,
+    //   organizerName, start, end, allDay, foreignZone, recurring, occurrence,
+    //   attendees: [ { address, partstat } ], answered }. present=false: the
+    // part exists but its content is not on the device yet.
+    Q_INVOKABLE QVariantMap calendarInvite(int messageId, const QString &entityPath);
+    // The calendar part as a file of its own, for the system's calendar.
+    Q_INVOKABLE QString exportInvite(int messageId, const QString &entityPath);
+    // Answer the organizer. partstat: ACCEPTED | TENTATIVE | DECLINED; attendee
+    // is the invited address, and the sender of the answer. Result via
+    // sendFinished().
+    Q_INVOKABLE void sendInviteReply(int messageId, const QString &entityPath,
+                                     int accountId, const QString &attendee,
+                                     const QString &fromAlias, const QString &partstat,
+                                     const QString &subject, const QString &bodyText,
+                                     bool discreet);
+
     // MIME size-limit override: when a decrypt hits the anti-DoS size cap, the UI can
     // offer "load this once without limit". liftSizeLimit() ignores the caps for the
     // next 15 minutes (auto-resets); sizeLimitLifted() reports the current state.

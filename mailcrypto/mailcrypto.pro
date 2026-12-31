@@ -66,7 +66,8 @@ HEADERS += \
     agentconf.h \
     qmfstorepath.h \
     backupfile.h \
-    mimeheader.h
+    mimeheader.h \
+    icalendar.h
 
 # install as a QML extension plugin under the import path
 installPath = $$[QT_INSTALL_QML]/$$replace(uri, \\., /)

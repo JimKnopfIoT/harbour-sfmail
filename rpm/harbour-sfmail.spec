@@ -16,7 +16,7 @@
 
 Name:       harbour-sfmail
 Summary:    E-mail client with built-in OpenPGP and S/MIME for Sailfish OS
-Version:    0.8.24
+Version:    0.8.25
 Release:    1
 Group:      Applications/Productivity
 # The package bundles GnuPG (GPLv3+), the GPGME C++/Qt bindings (LGPLv2+),
@@ -236,6 +236,27 @@ fi
 %{_sysconfdir}/sailjail/permissions/EmailUi.permission
 
 %changelog
+* Thu Dec 31 2026 harbour-sfmail contributors 0.8.25-1
+- Calendar invitations are shown and can be answered. Until now a calendar
+  part that was not marked as an attachment did not appear at all, and a
+  message that consists of nothing but the invitation looked empty. The event
+  now stands above the text with title, time (in the time of this device),
+  place and organizer.
+- "Accept", "Tentative" and "Decline" send the organizer an answer their
+  calendar can read. Before it goes out, a dialog shows the address it goes to
+  and the address it is sent as; the invited one is preselected, aliases
+  included. "Suggest another time" opens an ordinary mail with the details of
+  the event, which works with every calendar.
+- "Open in calendar" hands the event to the calendar app, where the import is
+  confirmed. Accepting offers to do that next, because an answer alone enters
+  nothing there. A cancellation is shown as such; removing the event from the
+  calendar is up to you.
+- An answer is never encrypted, because the organizer's calendar could not
+  read it. If the invitation came encrypted, the answer leaves out title,
+  place and time, and the dialog says what remains visible.
+- Not recognised yet: an invitation inside an S/MIME message that is signed
+  but not encrypted and packed into a single smime.p7m.
+
 * Tue Oct 27 2026 harbour-sfmail contributors 0.8.24-1
 - Extended search. On the search page, the pull-down menu now offers
   "Extended search": conditions on sender, recipient, subject and message

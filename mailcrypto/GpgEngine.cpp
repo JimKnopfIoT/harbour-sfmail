@@ -3,6 +3,7 @@
 #include "qmfstorepath.h"
 #include "backupfile.h"
 #include "mimeheader.h"
+#include "icalendar.h"
 #include <qmailnamespace.h>
 
 #include <QtConcurrent>
@@ -15,6 +16,7 @@
 #include <QRegExp>
 #include <QVariantMap>
 #include <QDateTime>
+#include <QCryptographicHash>
 #include <QSettings>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
@@ -2927,6 +2929,219 @@ QString GpgEngine::takeLastOriginal()
     const QString p = m_lastDecryptedOriginal;
     m_lastDecryptedOriginal.clear();
     return p;
+}
+
+// --- Calendar invitations ---------------------------------------------------
+
+static const int kMaxCalendarBytes = 4 * 1024 * 1024;
+
+// The calendar part of a stored message: 0 = none, 1 = there is one but its
+// content is not on the device, 2 = here, decoded to UTF-8 in *out. An
+// invitation can be the whole message, one of the alternatives next to the
+// text, or a file; the first two carry the method and win over a plain file.
+// Works on the files for the same reasons as mimeLeavesPresent.
+static int findCalendarPart(const QByteArray &mime, const QString &loc, const QString &partsDir,
+                            int depth, bool filesToo, QByteArray *out)
+{
+    if (depth > 12) return 0;
+    int sep = mime.indexOf("\r\n\r\n"); int seplen = 4;
+    if (sep < 0) { sep = mime.indexOf("\n\n"); seplen = 2; }
+    const QByteArray header = sep >= 0 ? mime.left(sep) : mime;
+    const QByteArray body   = sep >= 0 ? mime.mid(sep + seplen) : QByteArray();
+    const QString h = unfoldHeaders(header);
+    const QString ctype = headerValue(h, QStringLiteral("content-type"))
+                          .section(';', 0, 0).trimmed().toLower();
+
+    if (ctype.startsWith(QStringLiteral("multipart/"))) {
+        const QString bnd = headerParam(h, QStringLiteral("content-type"), QStringLiteral("boundary"));
+        if (bnd.isEmpty()) return 0;
+        const QByteArray delim = "--" + bnd.toUtf8();
+        QByteArray cur;
+        bool started = false;
+        int index = 0, best = 0;
+        for (const QByteArray &lineRaw : body.split('\n')) {
+            QByteArray line = lineRaw;
+            if (line.endsWith('\r')) line.chop(1);
+            if (line.startsWith(delim)) {
+                if (started && !cur.isEmpty()) {
+                    ++index;
+                    const QString child = (loc.isEmpty() ? QString() : loc + QLatin1Char('.'))
+                                          + QString::number(index);
+                    const int r = findCalendarPart(cur, child, partsDir, depth + 1, filesToo, out);
+                    if (r == 2) return 2;
+                    best = qMax(best, r);
+                }
+                cur.clear();
+                started = true;
+                if (line == delim + "--") break;
+                continue;
+            }
+            if (started) { cur.append(lineRaw); cur.append('\n'); }
+        }
+        return best;
+    }
+
+    const bool inviting = ctype == QStringLiteral("text/calendar")
+            && !headerParam(h, QStringLiteral("content-type"), QStringLiteral("method")).isEmpty();
+    const bool file = ctype == QStringLiteral("text/calendar") || ctype == QStringLiteral("application/ics");
+    if (!inviting && !(filesToo && file)) return 0;
+    if (!headerValue(h, QStringLiteral("x-qmf-internal-partial-content")).isEmpty()) return 1;
+
+    QByteArray data;
+    if (!body.trimmed().isEmpty()) {
+        if (body.size() > 2 * kMaxCalendarBytes) return 0;
+        const QString cte = headerValue(h, QStringLiteral("content-transfer-encoding")).toLower();
+        data = cte.contains(QStringLiteral("base64")) ? QByteArray::fromBase64(body)
+             : cte.contains(QStringLiteral("quoted-printable")) ? decodeQuotedPrintable(body) : body;
+    } else {
+        // Beside the skeleton, where the store keeps bodies already decoded.
+        if (loc.isEmpty() || partsDir.isEmpty()) return 1;
+        QFile pf(partsDir + QLatin1Char('/') + loc);
+        if (!pf.open(QIODevice::ReadOnly)) return 1;
+        if (pf.size() > kMaxCalendarBytes) return 0;
+        data = pf.readAll();
+        if (data.isEmpty()) return 1;
+    }
+    const QByteArray charset = headerParam(h, QStringLiteral("content-type"), QStringLiteral("charset"))
+                                   .trimmed().toLower().toLatin1();
+    if (!charset.isEmpty() && charset != "utf-8" && charset != "us-ascii") {
+        if (QTextCodec *codec = QTextCodec::codecForName(charset)) data = codec->toUnicode(data).toUtf8();
+    }
+    if (data.startsWith("\xEF\xBB\xBF")) data = data.mid(3);
+    *out = data;
+    return 2;
+}
+
+static int loadCalendarPart(int messageId, const QString &entityPath, QByteArray *ics)
+{
+    const QString path = entityPath.isEmpty() ? messageFilePath(messageId) : entityPath;
+    if (path.isEmpty()) return 0;
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly) || f.size() > kSkeletonCeiling) return 0;
+    const QByteArray raw = f.readAll();
+    f.close();
+    // Cheap test first: hardly any mail carries a calendar.
+    const QByteArray low = raw.toLower();
+    if (!low.contains("text/calendar") && !low.contains("application/ics")) return 0;
+    const QString parts = entityPath.isEmpty() ? path + QStringLiteral("-parts") : QString();
+    const int r = findCalendarPart(raw, QString(), parts, 0, false, ics);
+    return r != 0 ? r : findCalendarPart(raw, QString(), parts, 0, true, ics);
+}
+
+// Which invitations were answered, so the page can say so after a restart. Only
+// a hash of the event is kept, not what it was about.
+static QString inviteAnswersPath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+           + QStringLiteral("/invite-answers.ini");
+}
+static QString inviteAnswerKey(const ICal::Calendar &cal)
+{
+    const ICal::Event *e = ICal::mainEvent(cal);
+    if (!e) return QString();
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    for (const char *n : { "UID", "RECURRENCE-ID", "SEQUENCE", "DTSTART" }) {
+        const ICal::Line *l = e->find(n);
+        hash.addData(l ? l->raw : QByteArray());
+        hash.addData("\n", 1);
+    }
+    return QString::fromLatin1(hash.result().toHex());
+}
+
+QVariantMap GpgEngine::calendarInvite(int messageId, const QString &entityPath)
+{
+    QByteArray ics;
+    const int state = loadCalendarPart(messageId, entityPath, &ics);
+    if (state == 0) return QVariantMap();
+    QVariantMap out;
+    if (state == 2) {
+        const ICal::Calendar cal = ICal::parse(ics);
+        out = ICal::describe(cal);
+        if (out.isEmpty()) {
+            qWarning() << "[cal] message" << messageId << "calendar part not readable," << ics.size() << "bytes";
+            return QVariantMap();
+        }
+        QSettings answers(inviteAnswersPath(), QSettings::IniFormat);
+        out[QStringLiteral("answered")] = answers.value(inviteAnswerKey(cal)).toString();
+    }
+    out[QStringLiteral("present")] = (state == 2);
+    qWarning() << "[cal] message" << messageId << "invitation, here:" << (state == 2)
+               << "method:" << out.value(QStringLiteral("method")).toString();
+    return out;
+}
+
+QString GpgEngine::exportInvite(int messageId, const QString &entityPath)
+{
+    QByteArray ics;
+    if (loadCalendarPart(messageId, entityPath, &ics) != 2) return QString();
+    const QString dir = decryptedCacheDir();
+    QDir().mkpath(dir);
+    QFile f(dir + QStringLiteral("/invitation-%1.ics").arg(messageId));
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) return QString();
+    f.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
+    const bool ok = f.write(ics) == ics.size() && f.flush();
+    f.close();
+    return ok ? f.fileName() : QString();
+}
+
+void GpgEngine::sendInviteReply(int messageId, const QString &entityPath,
+                                int accountId, const QString &attendee,
+                                const QString &fromAlias, const QString &partstat,
+                                const QString &subject, const QString &bodyText, bool discreet)
+{
+    // Reported through the event loop, as every other send does, so the caller
+    // is past its own dialog when the answer arrives.
+    QTimer::singleShot(0, this, [=]() {
+        QByteArray ics;
+        ICal::Calendar cal;
+        if (loadCalendarPart(messageId, entityPath, &ics) == 2) cal = ICal::parse(ics);
+        const QString organizer = ICal::describe(cal).value(QStringLiteral("organizer")).toString();
+        const QByteArray answer = ICal::reply(cal, attendee, partstat.toLatin1(), discreet,
+                                              QDateTime::currentDateTimeUtc());
+        if (organizer.isEmpty() || answer.isEmpty()) {
+            emit sendFinished(false, QStringLiteral("The invitation names no organizer who could be answered."));
+            return;
+        }
+        const QMailAccountId accId(static_cast<quint64>(accountId));
+        const QString fromAddr = fromAlias.isEmpty()
+                ? QMailAccount(accId).fromAddress().toString() : fromAlias;
+        // The title is the stranger's text and ends up in a header.
+        const QString subj = subject.simplified().remove(QRegularExpression(QStringLiteral("[\\x00-\\x1f\\x7f]")));
+        const QByteArray bnd = mimeBoundary();
+        QString domain = attendee.section('@', -1).trimmed();
+        if (domain.isEmpty()) domain = QStringLiteral("localhost");
+
+        QByteArray rfc;
+        rfc += "From: " + fromAddr.toUtf8() + "\r\n";
+        rfc += "To: " + organizer.toUtf8() + "\r\n";
+        rfc += "Subject: " + subj.toUtf8() + "\r\n";
+        rfc += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
+        rfc += "Message-ID: <" + QByteArray::number(QDateTime::currentMSecsSinceEpoch())
+             + "." + QByteArray::number(answer.size()) + "c@" + domain.toUtf8() + ">\r\n";
+        rfc += "MIME-Version: 1.0\r\n";
+        rfc += "Content-Type: multipart/alternative; boundary=\"" + bnd + "\"\r\n\r\n";
+        rfc += "--" + bnd + "\r\nContent-Type: text/plain; charset=utf-8\r\n"
+               "Content-Transfer-Encoding: 8bit\r\n\r\n" + toCrlf(bodyText.toUtf8()) + "\r\n";
+        // The method in the header is what makes the other side's calendar act.
+        rfc += "--" + bnd + "\r\nContent-Type: text/calendar; charset=utf-8; method=REPLY\r\n"
+               "Content-Transfer-Encoding: base64\r\n\r\n";
+        const QByteArray b64 = answer.toBase64();
+        for (int i = 0; i < b64.size(); i += 76) rfc += b64.mid(i, 76) + "\r\n";
+        rfc += "--" + bnd + "--\r\n";
+
+        // Remembered only if the outbox took it; storeAndTransmit reports
+        // through sendFinished, which is emitted before it returns.
+        bool stored = false;
+        const QMetaObject::Connection c = connect(this, &GpgEngine::sendFinished, this,
+                                                  [&stored](bool ok) { stored = ok; }, Qt::DirectConnection);
+        qWarning() << "[cal] answering message" << messageId << partstat << "account" << accountId;
+        storeAndTransmit(accId, rfc, false);
+        disconnect(c);
+        if (stored) {
+            QSettings answers(inviteAnswersPath(), QSettings::IniFormat);
+            answers.setValue(inviteAnswerKey(cal), partstat);
+        }
+    });
 }
 
 // Unencrypted, unsigned send built here instead of by the system's composer

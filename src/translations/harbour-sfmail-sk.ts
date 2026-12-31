@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sk">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Odoslať odpoveď</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Prijať pozvánku?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Predbežne prijať?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Odmietnuť pozvánku?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Odpoveď sa odošle na %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Samotná pozvánka prišla z inej adresy: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Odpovedať ako</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Táto adresa nie je na zozname pozvaných. Kalendár organizátora možno nedokáže odpoveď priradiť.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Pozvánka bola šifrovaná, odpoveď nie je. Neobsahuje názov, miesto ani čas, ale cestou je vidieť, že odpovedáte na pozvánku a ako.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Potom otvoriť udalosť v kalendári</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Odpoveď ju tam nezapíše; import potvrdíte v aplikácii Kalendár.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Ak by tlačidlo vyššie neprešlo, to isté sa dá urobiť z terminálu:</trans
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Správa nie je v zariadení celá, preto ju nemožno preposlať bez zmeny.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Odpoveď sa nepodarilo odoslať: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Odpoveď je v pošte na odoslanie a odosiela sa.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Pozvánka</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Organizátor túto udalosť zrušil</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Odpoveď na pozvánku</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Udalosť v kalendári</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Prijaté</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Predbežne prijaté</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Odmietnuté</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Pre túto udalosť navrhujem iný čas:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Môj návrh:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Iný čas: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Obsah ešte nie je v zariadení. Ak sa neobjaví, potiahnite nadol a vyberte „Stiahnuť celú správu“.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Opakovaná udalosť — odpoveď platí pre celú sériu.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Jeden termín opakovanej udalosti.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizátor: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Ak máte udalosť v kalendári, odstráňte ju tam.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Vaša posledná odpoveď: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Prijať</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Predbežne</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Odmietnuť</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Navrhnúť iný čas</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Otvoriť v kalendári</translation>
     </message>
 </context>
 <context>

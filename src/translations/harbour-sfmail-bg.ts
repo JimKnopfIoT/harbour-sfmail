@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Изпращане на отговора</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Приемане на поканата?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Условно приемане?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Отказване на поканата?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Отговорът се изпраща до %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Самата покана е изпратена от друг адрес: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Отговор като</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Този адрес не е в списъка с поканените. Календарът на организатора може да не успее да разпознае отговора.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Поканата беше шифрована, отговорът не е. В него липсват заглавие, място и час, но по пътя може да се види, че отговаряте на покана и как.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>След това отваряне на събитието в календара</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Отговорът не го добавя там; потвърждавате импортирането в приложението за календар.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Съобщението не е изцяло на устройството, затова не може да бъде препратено непроменено.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Отговорът не можа да бъде изпратен: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Отговорът е в изходящата кутия и се изпраща.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Покана</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Организаторът отмени това събитие</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Отговор на покана</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Събитие в календара</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Прието</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Условно прието</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Отказано</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Бих искал(а) да предложа друго време за това събитие:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Моето предложение:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Друго време: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Съдържанието още не е на устройството. Ако не се появи, дръпнете надолу и изберете „Изтегляне на цялото съобщение“.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Повтарящо се събитие — отговорът важи за цялата поредица.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Единична дата от повтарящо се събитие.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Организатор: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Ако събитието е във вашия календар, премахнете го оттам.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Последният ви отговор: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Приемане</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Условно</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Предлагане на друго време</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Отваряне в календара</translation>
     </message>
 </context>
 <context>

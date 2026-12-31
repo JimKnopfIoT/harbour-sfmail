@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>发送答复</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>接受邀请？</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>暂时接受？</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>拒绝邀请？</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>答复将发送至 %1。</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>邀请本身由另一个地址发出：%1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>答复身份</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>此地址不在受邀者名单中。组织者的日历可能无法匹配该答复。</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>邀请已加密，但答复未加密。答复不含标题、地点和时间，但传输途中仍可看出您在答复邀请以及答复内容。</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>然后在日历中打开该活动</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>答复不会将其加入日历；请在日历应用中确认导入。</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2213,6 +2264,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>邮件未完整保存在设备上，因此无法原样转发。</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>无法发送答复：%1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>答复已在发件箱中，正在发送。</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>邀请</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>组织者已取消此活动</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>对邀请的答复</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>日历活动</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>已接受</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>暂时接受</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>已拒绝</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>我想为此活动提议其他时间：</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>我的提议：</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>其他时间：%1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>内容尚未下载到设备。如果没有出现，请下拉并选择“下载完整邮件”。</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>重复活动 — 答复适用于整个系列。</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>重复活动中的单次日期。</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>组织者：%1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>如果该活动在您的日历中，请在那里将其删除。</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>您上次的答复：%1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>接受</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>暂定</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>拒绝</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>提议其他时间</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>在日历中打开</translation>
     </message>
 </context>
 <context>

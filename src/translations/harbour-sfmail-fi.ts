@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Lähetä vastaus</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Hyväksytäänkö kutsu?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Hyväksytäänkö alustavasti?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Hylätäänkö kutsu?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Vastaus lähetetään osoitteeseen %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Itse kutsu lähetettiin eri osoitteesta: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Vastaa osoitteesta</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Tämä osoite ei ole kutsuttujen luettelossa. Järjestäjän kalenteri ei ehkä osaa yhdistää vastausta tapahtumaan.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Kutsu oli salattu, vastaus ei ole. Otsikko, paikka ja aika jätetään pois, mutta matkan varrella voi nähdä, että vastaat kutsuun ja miten.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Avaa sitten tapahtuma kalenterissa</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Vastaaminen ei lisää sitä sinne; vahvistat tuonnin kalenterisovelluksessa.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Jos yllä oleva painike ei mene läpi, saman voi tehdä päätteestä:</translat
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Viesti ei ole kokonaan laitteella, joten sitä ei voi lähettää edelleen muuttamattomana.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Vastausta ei voitu lähettää: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Vastaus on lähtevissä ja sitä lähetetään.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Kutsu</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Järjestäjä perui tämän tapahtuman</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Vastaus kutsuun</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Kalenteritapahtuma</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Hyväksytty</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Alustavasti hyväksytty</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Hylätty</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Haluaisin ehdottaa tälle tapahtumalle toista aikaa:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Ehdotukseni:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Toinen aika: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Sisältö ei ole vielä laitteessa. Jos se ei ilmesty, vedä alas ja valitse ”Lataa koko viesti”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Toistuva tapahtuma — vastaus koskee koko sarjaa.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Toistuvan tapahtuman yksittäinen kerta.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Järjestäjä: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Jos tapahtuma on kalenterissasi, poista se sieltä.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Viimeisin vastauksesi: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Hyväksy</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Alustava</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Hylkää</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Ehdota toista aikaa</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Avaa kalenterissa</translation>
     </message>
 </context>
 <context>

@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Trimite răspunsul</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Acceptați invitația?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Acceptați provizoriu?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Refuzați invitația?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Răspunsul este trimis la %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Invitația în sine a fost trimisă de la altă adresă: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Răspunde ca</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Această adresă nu este pe lista invitaților. Este posibil ca în calendarul organizatorului răspunsul să nu poată fi asociat.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Invitația era criptată, răspunsul nu este. Nu conține titlul, locul și ora, dar pe parcurs se poate vedea că răspundeți la o invitație și cum.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Apoi deschide evenimentul în calendar</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Răspunsul nu îl adaugă acolo; confirmați importul în aplicația de calendar.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Dacă butonul de mai sus nu răzbate, același lucru se poate face dintr-un term
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Mesajul nu este complet pe dispozitiv, așa că nu poate fi redirecționat nemodificat.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Răspunsul nu a putut fi trimis: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Răspunsul este în căsuța de ieșire și se trimite.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Invitație</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Organizatorul a anulat acest eveniment</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Răspuns la o invitație</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Eveniment din calendar</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Acceptată</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Acceptată provizoriu</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Refuzată</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Aș dori să propun altă oră pentru acest eveniment:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Propunerea mea:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Altă oră: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Conținutul nu este încă pe dispozitiv. Dacă nu apare, trageți în jos și alegeți „Descarcă mesajul complet”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Eveniment recurent — răspunsul este valabil pentru toată seria.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>O singură dată a unui eveniment recurent.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizator: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Dacă evenimentul este în calendarul dvs., eliminați-l de acolo.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Ultimul dvs. răspuns: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Acceptă</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Provizoriu</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Refuză</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Propune altă oră</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Deschide în calendar</translation>
     </message>
 </context>
 <context>

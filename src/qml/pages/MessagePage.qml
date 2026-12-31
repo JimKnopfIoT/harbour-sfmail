@@ -372,6 +372,7 @@ Page {
                 page._mimeAttachments = attachments
                 page._decHtml = Gpg.takeLastHtml()
                 page._decOriginal = Gpg.takeLastOriginal()
+                page._refreshInvite()
                 page._sigResult = signedBy
                 page._sigInfo = sig ? sig : ({})
                 page._inlineInfo = signedBy.length > 0 ? signedBy
@@ -383,6 +384,18 @@ Page {
             } else {
                 page._inlineInfo = error
             }
+        }
+        // Result of an answer to an invitation; every other send belongs to a composer.
+        onSendFinished: {
+            if (!page._inviteSending) return
+            page._inviteSending = false
+            if (!ok) {
+                page._topNotice = qsTr("The answer could not be sent: %1").arg(error)
+                return
+            }
+            page._inviteAnswered = page._invitePartstat
+            page._topNotice = qsTr("The answer is in the outbox and is being sent.")
+            if (page._inviteThenOpen) page._openInvite()
         }
         onImportFinished: {
             if (!page._awaitingKeyFlow) return
@@ -550,6 +563,9 @@ Page {
              : page._inlinePlain !== "" ? page._inlinePlain
              : page._body !== "" ? page._body
              : page._hasHtml ? page._htmlToText(page._htmlSrc)
+             // An invitation can be the whole message; its description is then
+             // the only text there is.
+             : page._invite.description ? "" + page._invite.description
              : ""
     }
 
@@ -588,6 +604,106 @@ Page {
         ta._editor.selectWord()
         if (ta._editor.selectedText !== "") ta._editor.copy()
     }
+    // --- Calendar invitation ---------------------------------------------
+    // The mail framework lists a calendar part neither as text nor as an
+    // attachment, so without this an invitation is a mail with something
+    // missing. {} when there is none (see Gpg.calendarInvite).
+    property var _invite: ({})
+    readonly property bool _hasInvite: page._invite.present !== undefined
+    readonly property bool _inviteOpen: page._invite.present === true
+    readonly property bool _inviteCancelled: page._invite.method === "CANCEL"
+    // Only a request asks for an answer, and only an organizer can receive it.
+    readonly property bool _inviteAnswerable: page._inviteOpen && page._invite.method === "REQUEST"
+                                              && ("" + page._invite.organizer) !== ""
+    property bool _inviteSending: false
+    property string _inviteAnswered: ""    // ACCEPTED | TENTATIVE | DECLINED
+    property string _invitePartstat: ""
+    property bool _inviteThenOpen: false
+    function _refreshInvite() {
+        if (page._inviteOpen) return
+        // Encrypted: only the decrypted entity can say anything.
+        if (page._wasEncrypted && page._decOriginal === "") return
+        page._invite = Gpg.calendarInvite(page.messageId, page._wasEncrypted ? page._decOriginal : "")
+        if (page._invite.answered) page._inviteAnswered = "" + page._invite.answered
+    }
+    function _inviteTitle() {
+        switch ("" + page._invite.method) {
+        case "REQUEST": return qsTr("Invitation")
+        case "CANCEL":  return qsTr("The organizer cancelled this event")
+        case "REPLY":   return qsTr("Answer to an invitation")
+        default:        return qsTr("Calendar event")
+        }
+    }
+    function _inviteWhen() {
+        var i = page._invite
+        if (!i.start) return ""
+        var day = Format.formatDate(i.start, Formatter.DateFull)
+        var lastDay = Format.formatDate(i.end, Formatter.DateFull)
+        var t
+        if (i.allDay) {
+            t = day === lastDay ? day : day + " – " + lastDay
+        } else {
+            var from = Format.formatDate(i.start, Formatter.TimeValue)
+            var to = Format.formatDate(i.end, Formatter.TimeValue)
+            t = day + ", " + from
+            if (day !== lastDay) t += " – " + lastDay + ", " + to
+            else if (from !== to) t += " – " + to
+        }
+        // Unknown time zone: say whose clock this is instead of guessing.
+        if (("" + i.foreignZone) !== "") t += " (" + i.foreignZone + ")"
+        return t
+    }
+    function _answerText(partstat) {
+        return partstat === "ACCEPTED" ? qsTr("Accepted")
+             : partstat === "TENTATIVE" ? qsTr("Tentatively accepted")
+             : partstat === "DECLINED" ? qsTr("Declined") : ""
+    }
+    function _openInvite() {
+        var p = Gpg.exportInvite(page.messageId, page._wasEncrypted ? page._decOriginal : "")
+        if (p === "") page._topNotice = qsTr("Could not open the attachment")
+        else page._openWith(p, "invitation.ics")
+    }
+    function _answerInvite(partstat) {
+        if (page._inviteSending) return
+        var hidden = page._wasEncrypted
+        var dlg = pageStack.push(Qt.resolvedUrl("InviteReplyDialog.qml"),
+                                 { invite: page._invite, partstat: partstat,
+                                   fromAddress: "" + message.fromAddress,
+                                   accountId: message.accountId, discreet: hidden })
+        dlg.accepted.connect(function() {
+            var what = page._answerText(partstat)
+            var title = hidden ? "" : "" + page._invite.summary
+            page._inviteSending = true
+            page._invitePartstat = partstat
+            page._inviteThenOpen = dlg.openCalendar
+            Gpg.sendInviteReply(page.messageId, hidden ? page._decOriginal : "",
+                                dlg.replyAccountId, dlg.attendee, dlg.fromAlias, partstat,
+                                title !== "" ? what + ": " + title : what,
+                                dlg.attendee + ": " + what, hidden)   // → onSendFinished
+        })
+    }
+    // An ordinary mail everybody can read. The calendar standard has a message
+    // of its own for this, but many calendars ignore it without telling anyone.
+    function _proposeOtherTime() {
+        var smime = page._smimeKind !== ""
+        var enc = page._wasEncrypted
+        var L = [qsTr("I would like to suggest another time for this event:"), ""]
+        if (page._invite.summary) L.push("" + page._invite.summary)
+        L.push(page._inviteWhen())
+        L.push("")
+        L.push(qsTr("My suggestion:") + " ")
+        pageStack.push(Qt.resolvedUrl("ComposerPage.qml"),
+                       { replyTo: "" + page._invite.organizer,
+                         subjectPrefill: enc ? "Re: " + page._shownSubject
+                                             : qsTr("Another time: %1").arg("" + page._invite.summary),
+                         bodyPrefill: L.join("\n"),
+                         replyAccountId: message.accountId,
+                         encryptReply: enc, replyFormat: "mime",
+                         cryptoKind: smime ? "smime" : "pgp",
+                         cryptoKindFixed: false,
+                         fromEncrypted: enc })
+    }
+
     // --- Forwarding ------------------------------------------------------
     // The original goes out unchanged, as a part of its own after the note the
     // user writes: for an encrypted mail the decrypted entity (never the
@@ -746,9 +862,9 @@ Page {
         id: message
         messageId: page.messageId
         autoVerifySignature: true
-        onMessageDownloaded: { message.read = true; page._syncBody(); page._noteLoaded(); page._prefetchEncPart(); page._retryPending(); page._retryPendingKey(); page._refreshSmime(); page._loadPlainAttachments(); page._retryPlainAttachment(); page._retryForward() }
-        onStoredMessageChanged: { page._syncBody(); page._noteLoaded(); page._prefetchEncPart(); page._retryPending(); page._retryPendingKey(); page._refreshSmime(); page._loadPlainAttachments(); page._retryPlainAttachment(); page._retryForward() }
-        onInlinePartsDownloaded: { page._syncBody(); page._noteLoaded(); page._retryPending(); page._retryPendingKey(); page._loadPlainAttachments(); page._retryPlainAttachment(); page._retryForward() }
+        onMessageDownloaded: { message.read = true; page._syncBody(); page._noteLoaded(); page._prefetchEncPart(); page._retryPending(); page._retryPendingKey(); page._refreshSmime(); page._loadPlainAttachments(); page._retryPlainAttachment(); page._retryForward(); page._refreshInvite() }
+        onStoredMessageChanged: { page._syncBody(); page._noteLoaded(); page._prefetchEncPart(); page._retryPending(); page._retryPendingKey(); page._refreshSmime(); page._loadPlainAttachments(); page._retryPlainAttachment(); page._retryForward(); page._refreshInvite() }
+        onInlinePartsDownloaded: { page._syncBody(); page._noteLoaded(); page._retryPending(); page._retryPendingKey(); page._loadPlainAttachments(); page._retryPlainAttachment(); page._retryForward(); page._refreshInvite() }
         // Without this the page waits for ever when the connection drops: the
         // "Downloading…" notice stays, a parked passphrase stays in memory, and
         // the 8-second timer then claims the message was already complete.
@@ -841,6 +957,7 @@ Page {
         page._prefetchEncPart()
         page._refreshSmime()
         page._loadPlainAttachments()
+        page._refreshInvite()
     }
 
     // S/MIME results (the Smime singleton comes from SFMail.Gpg too).
@@ -861,6 +978,7 @@ Page {
                       page._mimeAttachments = Smime.takeLastAttachments()  // show/save like PGP
                       page._decHtml = Smime.takeLastHtml()
                       page._decOriginal = Smime.takeLastOriginal()
+                      page._refreshInvite()
                       page._smimeImportNeeded = (signer === "cert-new")
                       page._smimeSig = sig ? sig : ({})
                       page._smimeInfo = qsTr("Decrypted") }
@@ -1697,6 +1815,131 @@ Page {
                 }
             }
 
+            // --- Calendar invitation ----------------------------------------
+            Rectangle {
+                visible: page._hasInvite
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                height: visible ? inviteCol.height + 2 * Theme.paddingMedium : 0
+                radius: Theme.paddingSmall
+                color: Theme.rgba(Theme.highlightBackgroundColor, 0.15)
+
+                Column {
+                    id: inviteCol
+                    x: Theme.paddingMedium
+                    y: Theme.paddingMedium
+                    width: parent.width - 2 * Theme.paddingMedium
+                    spacing: Theme.paddingSmall
+
+                    Label {
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Theme.fontSizeSmall
+                        color: page._inviteCancelled ? "#ffa726" : Theme.highlightColor
+                        text: page._inviteTitle()
+                    }
+                    Label {
+                        visible: !page._inviteOpen
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Theme.fontSizeSmall
+                        color: Theme.secondaryColor
+                        text: qsTr("Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.")
+                    }
+                    Label {
+                        visible: text !== ""
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        text: page._invite.summary ? "" + page._invite.summary : ""
+                    }
+                    Label {
+                        visible: text !== ""
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        font.pixelSize: Theme.fontSizeSmall
+                        text: page._inviteOpen ? page._inviteWhen() : ""
+                    }
+                    Label {
+                        visible: page._invite.recurring === true || page._invite.occurrence === true
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                        color: Theme.secondaryColor
+                        text: page._invite.recurring === true
+                              ? qsTr("Repeating event — an answer applies to the whole series.")
+                              : qsTr("A single date of a repeating event.")
+                    }
+                    Label {
+                        visible: text !== ""
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        font.pixelSize: Theme.fontSizeSmall
+                        color: Theme.secondaryColor
+                        text: page._invite.location ? "" + page._invite.location : ""
+                    }
+                    Label {
+                        visible: page._invite.organizer ? true : false
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                        color: Theme.secondaryColor
+                        text: qsTr("Organizer: %1").arg(
+                                  (page._invite.organizerName && page._invite.organizerName !== page._invite.organizer
+                                   ? page._invite.organizerName + " " : "")
+                                  + "<" + page._invite.organizer + ">")
+                    }
+                    Label {
+                        visible: page._inviteCancelled
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                        color: Theme.secondaryColor
+                        text: qsTr("If the event is in your calendar, remove it there.")
+                    }
+                    Label {
+                        visible: page._inviteAnswerable && page._inviteAnswered !== ""
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Theme.fontSizeSmall
+                        color: Theme.highlightColor
+                        text: qsTr("Your last answer: %1").arg(page._answerText(page._inviteAnswered))
+                    }
+                    ButtonLayout {
+                        visible: page._inviteAnswerable
+                        width: parent.width
+                        Button {
+                            text: qsTr("Accept")
+                            enabled: !page._inviteSending
+                            onClicked: page._answerInvite("ACCEPTED")
+                        }
+                        Button {
+                            text: qsTr("Tentative")
+                            enabled: !page._inviteSending
+                            onClicked: page._answerInvite("TENTATIVE")
+                        }
+                        Button {
+                            text: qsTr("Decline")
+                            enabled: !page._inviteSending
+                            onClicked: page._answerInvite("DECLINED")
+                        }
+                        Button {
+                            text: qsTr("Suggest another time")
+                            onClicked: page._proposeOtherTime()
+                        }
+                    }
+                    Button {
+                        visible: page._inviteOpen && !page._inviteCancelled && page._invite.method !== "REPLY"
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: qsTr("Open in calendar")
+                        onClicked: page._openInvite()
+                    }
+                }
+            }
+
             // --- "Simple HTML" toggle (HTML mails, decrypted ones included) --
             BackgroundItem {
                 visible: page._hasHtml
@@ -1754,6 +1997,7 @@ Page {
                     textFormat: page._htmlShown ? Text.RichText : Text.PlainText
                     text: page._htmlShown ? page._simpleHtml(page._htmlSrc)
                         : page._plainShown() !== "" ? page._plainShown()
+                        : page._hasInvite ? ""
                         : qsTr("(empty — pull down to download)")
                     color: Theme.primaryColor
                     // The mail's own colours are stripped, so the links need ours.

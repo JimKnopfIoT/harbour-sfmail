@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Send svar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Acceptér invitationen?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Acceptér foreløbigt?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Afvis invitationen?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Svaret sendes til %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Selve invitationen blev sendt fra en anden adresse: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Svar som</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Denne adresse er ikke på listen over inviterede. Arrangørens kalender kan måske ikke knytte svaret til begivenheden.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Invitationen var krypteret, det er svaret ikke. Titel, sted og tid er udeladt, men undervejs kan man se, at du svarer på en invitation, og hvad du svarer.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Åbn derefter begivenheden i kalenderen</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Svaret tilføjer den ikke dér; du bekræfter importen i kalenderappen.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2221,6 +2272,98 @@ Skulle knappen ovenfor ikke trænge igennem, kan det samme gøres fra en termina
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Beskeden er ikke helt på enheden og kan derfor ikke videresendes uændret.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Svaret kunne ikke sendes: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Svaret ligger i udbakken og bliver sendt.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Invitation</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Arrangøren har aflyst denne begivenhed</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Svar på en invitation</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Kalenderbegivenhed</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Accepteret</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Foreløbigt accepteret</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Afvist</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Jeg vil gerne foreslå et andet tidspunkt for denne begivenhed:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Mit forslag:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Andet tidspunkt: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Indholdet er ikke på enheden endnu. Hvis det ikke dukker op, så træk ned og vælg “Hent hele beskeden”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Gentaget begivenhed — et svar gælder for hele serien.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>En enkelt dato i en gentaget begivenhed.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Arrangør: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Hvis begivenheden er i din kalender, så fjern den dér.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Dit seneste svar: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Acceptér</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Foreløbigt</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Afvis</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Foreslå et andet tidspunkt</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Åbn i kalenderen</translation>
     </message>
 </context>
 <context>

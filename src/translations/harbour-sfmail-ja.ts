@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>返信を送信</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>招待を承諾しますか？</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>仮承諾しますか？</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>招待を辞退しますか？</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>返信は %1 に送られます。</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>招待自体は別のアドレスから送信されました: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>返信に使うアドレス</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>このアドレスは招待者リストにありません。主催者のカレンダーが返信を照合できない可能性があります。</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>招待は暗号化されていましたが、返信は暗号化されません。件名、場所、時刻は含まれませんが、招待に返信していることとその内容は配送途中で見られる可能性があります。</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>その後、予定をカレンダーで開く</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>返信しても予定は登録されません。カレンダーアプリで取り込みを確認してください。</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2213,6 +2264,98 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>メッセージ全体が端末にないため、変更せずに転送できません。</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>返信を送信できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>返信は送信トレイにあり、送信中です。</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>招待</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>主催者がこの予定をキャンセルしました</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>招待への返信</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>カレンダーの予定</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>承諾</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>仮承諾</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>辞退</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>この予定について別の日時を提案します:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>提案:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>別の日時: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>内容はまだ端末にありません。表示されない場合は、下に引いて「メッセージ全体をダウンロード」を選んでください。</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>繰り返しの予定 — 返信はシリーズ全体に適用されます。</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>繰り返しの予定のうちの1回です。</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>主催者: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>この予定がカレンダーにある場合は、そちらで削除してください。</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>前回の返信: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>承諾</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>仮承諾</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>辞退</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>別の日時を提案</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>カレンダーで開く</translation>
     </message>
 </context>
 <context>

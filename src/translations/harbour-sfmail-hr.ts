@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hr">
 <context>
+    <name>InviteReplyDialog</name>
+    <message>
+        <source>Send answer</source>
+        <translation>Pošalji odgovor</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Odustani</translation>
+    </message>
+    <message>
+        <source>Accept the invitation?</source>
+        <translation>Prihvatiti pozivnicu?</translation>
+    </message>
+    <message>
+        <source>Accept tentatively?</source>
+        <translation>Uvjetno prihvatiti?</translation>
+    </message>
+    <message>
+        <source>Decline the invitation?</source>
+        <translation>Odbiti pozivnicu?</translation>
+    </message>
+    <message>
+        <source>The answer goes to %1.</source>
+        <translation>Odgovor se šalje na %1.</translation>
+    </message>
+    <message>
+        <source>The invitation itself was sent by a different address: %1</source>
+        <translation>Sama pozivnica poslana je s druge adrese: %1</translation>
+    </message>
+    <message>
+        <source>Answer as</source>
+        <translation>Odgovori kao</translation>
+    </message>
+    <message>
+        <source>This address is not on the list of invited people. The organizer&apos;s calendar may not be able to match the answer.</source>
+        <translation>Ova adresa nije na popisu pozvanih. Kalendar organizatora možda neće moći povezati odgovor.</translation>
+    </message>
+    <message>
+        <source>The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.</source>
+        <translation>Pozivnica je bila šifrirana, odgovor nije. Ne sadrži naslov, mjesto ni vrijeme, ali se putem može vidjeti da odgovarate na pozivnicu i kako.</translation>
+    </message>
+    <message>
+        <source>Then open the event in the calendar</source>
+        <translation>Zatim otvori događaj u kalendaru</translation>
+    </message>
+    <message>
+        <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
+        <translation>Odgovor ga ne upisuje ondje; uvoz potvrđujete u aplikaciji kalendara.</translation>
+    </message>
+</context>
+<context>
     <name>AboutPage</name>
     <message>
         <source>About SF-Mail</source>
@@ -2229,6 +2280,98 @@ Ako gumb iznad ne prolazi, isto se može učiniti iz terminala:</translation>
     <message>
         <source>The message is not completely on the device, so it cannot be forwarded unchanged.</source>
         <translation>Poruka nije u cijelosti na uređaju pa se ne može proslijediti nepromijenjena.</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent: %1</source>
+        <translation>Odgovor nije bilo moguće poslati: %1</translation>
+    </message>
+    <message>
+        <source>The answer is in the outbox and is being sent.</source>
+        <translation>Odgovor je u izlaznoj pošti i šalje se.</translation>
+    </message>
+    <message>
+        <source>Invitation</source>
+        <translation>Pozivnica</translation>
+    </message>
+    <message>
+        <source>The organizer cancelled this event</source>
+        <translation>Organizator je otkazao ovaj događaj</translation>
+    </message>
+    <message>
+        <source>Answer to an invitation</source>
+        <translation>Odgovor na pozivnicu</translation>
+    </message>
+    <message>
+        <source>Calendar event</source>
+        <translation>Događaj u kalendaru</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Prihvaćeno</translation>
+    </message>
+    <message>
+        <source>Tentatively accepted</source>
+        <translation>Uvjetno prihvaćeno</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Odbijeno</translation>
+    </message>
+    <message>
+        <source>I would like to suggest another time for this event:</source>
+        <translation>Za ovaj događaj predlažem drugo vrijeme:</translation>
+    </message>
+    <message>
+        <source>My suggestion:</source>
+        <translation>Moj prijedlog:</translation>
+    </message>
+    <message>
+        <source>Another time: %1</source>
+        <translation>Drugo vrijeme: %1</translation>
+    </message>
+    <message>
+        <source>Its content is not on the device yet. If it does not appear, pull down and choose “Download full message”.</source>
+        <translation>Sadržaj još nije na uređaju. Ako se ne pojavi, povucite prema dolje i odaberite „Preuzmi cijelu poruku”.</translation>
+    </message>
+    <message>
+        <source>Repeating event — an answer applies to the whole series.</source>
+        <translation>Ponavljajući događaj — odgovor vrijedi za cijeli niz.</translation>
+    </message>
+    <message>
+        <source>A single date of a repeating event.</source>
+        <translation>Jedan termin ponavljajućeg događaja.</translation>
+    </message>
+    <message>
+        <source>Organizer: %1</source>
+        <translation>Organizator: %1</translation>
+    </message>
+    <message>
+        <source>If the event is in your calendar, remove it there.</source>
+        <translation>Ako je događaj u vašem kalendaru, ondje ga uklonite.</translation>
+    </message>
+    <message>
+        <source>Your last answer: %1</source>
+        <translation>Vaš posljednji odgovor: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Prihvati</translation>
+    </message>
+    <message>
+        <source>Tentative</source>
+        <translation>Uvjetno</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Odbij</translation>
+    </message>
+    <message>
+        <source>Suggest another time</source>
+        <translation>Predloži drugo vrijeme</translation>
+    </message>
+    <message>
+        <source>Open in calendar</source>
+        <translation>Otvori u kalendaru</translation>
     </message>
 </context>
 <context>
