@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <QDateTime>
 #include <QList>
+#include <QLocale>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
@@ -321,7 +322,7 @@ static inline QByteArray reply(const Calendar &cal, const QString &attendee,
                 if (!l.trimmed().isEmpty()) o += fold(l.endsWith('\r') ? l.left(l.size() - 1) : l);
     o += "BEGIN:VEVENT\r\n";
     o += fold(uid->raw);
-    o += "DTSTAMP:" + now.toUTC().toString(QStringLiteral("yyyyMMdd'T'HHmmss'Z'")).toLatin1() + "\r\n";
+    o += "DTSTAMP:" + QLocale::c().toString(now.toUTC(), QStringLiteral("yyyyMMdd'T'HHmmss'Z'")).toLatin1() + "\r\n";
     if (const Line *seq = e->find("SEQUENCE")) o += fold(seq->raw);
     o += fold(org->raw);
     o += fold("ATTENDEE;PARTSTAT=" + partstat + ":mailto:" + addr.toUtf8());

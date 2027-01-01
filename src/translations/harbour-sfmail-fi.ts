@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Vastaaminen ei lisää sitä sinne; vahvistat tuonnin kalenterisovelluksessa.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Koska kyseessä on toistuvan tapahtuman yksittäinen päivä, vastauksessa on mainittava tuo päivä.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Jos se häiritsee, poista toinen merkintä tuosta kytkennästä root-kuoresta. T
     <message>
         <source>Sending…</source>
         <translation>Lähetetään…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Tämä teksti on peräisin salatusta viestistä, mutta luonnokset ja mallit tallennetaan salaamattomina ja ne voivat kopioitua sähköpostipalvelimelle. Tallenna silti napauttamalla uudelleen.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Aihe oli salattu alkuperäisessä viestissä. Näin lähetettynä muut voivat lukea sen. Muuta sitä tai lähetä silti napauttamalla Lähetä uudelleen.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Liitettä ”%1” ei voi enää lukea. Poista se tai lisää se uudelleen.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ Tämä voi tarkoittaa vanhaa, väärää tai väärennettyä avainta. Tuo se vai
     <message>
         <source>does not contain …</source>
         <translation>ei sisällä …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Salattujen viestien tekstistä ei voi hakea. Ne löytyvät lähettäjän perusteella sekä aiheen perusteella, ellei aihekin ole salattu.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Jos yllä oleva painike ei mene läpi, saman voi tehdä päätteestä:</translat
         <source>Open in calendar</source>
         <translation>Avaa kalenterissa</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Viestiä ei voitu valmistella edelleenlähetystä varten.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Jos yllä oleva painike ei mene läpi, saman voi tehdä päätteestä:</translat
     <message>
         <source>Extended search</source>
         <translation>Laajennettu haku</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Haku palvelimelta valmis. Palvelimella on lisää osumia, joita ei ladattu.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Salattujen viestien tekstistä ei voi hakea. Ne löytyvät lähettäjän perusteella sekä aiheen perusteella, ellei aihekin ole salattu.</translation>
     </message>
 </context>
 </TS>

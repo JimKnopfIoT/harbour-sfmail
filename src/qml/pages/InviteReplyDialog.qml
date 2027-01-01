@@ -145,6 +145,8 @@ Dialog {
                 font.pixelSize: Theme.fontSizeSmall
                 color: "#ffa726"
                 text: qsTr("The invitation was encrypted, the answer is not. It leaves out title, place and time, but anyone on the way can see that you are answering an invitation and how.")
+                      + (dialog.invite.occurrence === true
+                         ? " " + qsTr("Since this is a single date of a repeating event, the answer has to name that date.") : "")
             }
             TextSwitch {
                 id: calendarSwitch

@@ -4,6 +4,7 @@ import Sailfish.Pickers 1.0
 import Nemo.Email 0.1
 import SFMail.Gpg 1.0
 import "RecipientRoles.js" as Roles
+import "HtmlFilter.js" as HtmlFilter
 import "../agent"
 
 // Einzelne Nachricht lesen. PGP/MIME wird vom nativen QMF-Krypto-Backend
@@ -81,6 +82,15 @@ Page {
         // encrypted ones the signature is inside, so both happen after Decrypt.
         if (page._smimeKind === "signed") {
             page._smimeSig = Smime.verifyMessage(page.messageId)
+            // Text and signature in one object: the mail store shows nothing of
+            // it, the content comes with the verdict.
+            if (page._smimeSig.opaque) {
+                page._dropPlaintext()
+                page._smimePlain = page._smimeSig.text !== "" ? page._smimeSig.text
+                                                              : qsTr("(no text — see attachments below)")
+                page._decHtml = page._smimeSig.html
+                page._mimeAttachments = page._smimeSig.attachments
+            }
             // Nothing to count and nothing to import yet while the signature
             // part is missing (it may still be on its way).
             if (page._smimeSigStatus === "unverifiable") { page._smimeImportNeeded = false; return }
@@ -154,6 +164,15 @@ Page {
     property string _plainName: ""       // display name for the target app
     property int _pendingKeyIndex: -1   // attachment index to import once downloaded
     property string _topNotice: ""      // transient info line at the top
+    // Decrypted files belong to the page showing them and go with it.
+    function _dropPlaintext() {
+        if (page._decOriginal !== "") Gpg.dropPlaintext(page._decOriginal)
+        for (var i = 0; i < page._mimeAttachments.length; ++i)
+            Gpg.dropPlaintext("" + page._mimeAttachments[i].path)
+        page._decOriginal = ""
+        page._mimeAttachments = []
+    }
+    Component.onDestruction: page._dropPlaintext()
     property bool _oversized: false     // decrypt hit the size cap (offer lift)
     // Cached copies of the body getters — reading them is NOT free.
     // EmailMessage::body() / htmlBody() are non-const getters: when the plain-text
@@ -369,6 +388,7 @@ Page {
             }
             if (ok) {
                 page._inlinePlain = text !== "" ? text : qsTr("(no text — see attachments below)")
+                page._dropPlaintext()
                 page._mimeAttachments = attachments
                 page._decHtml = Gpg.takeLastHtml()
                 page._decOriginal = Gpg.takeLastOriginal()
@@ -477,84 +497,6 @@ Page {
         }
     }
 
-    // Sanitize HTML for the "Simple HTML" view: keep text and structure, but strip
-    // anything that would load external content or run code. Qt's RichText renderer
-    // has no JavaScript, so scripts are inert anyway; the real risk is <img src=http…>
-    // (tracking pixels) which the renderer WOULD fetch — those are removed. Inline
-    // data: images are already part of the message, so they are kept.
-    function _simpleHtml(html) {
-        var s = "" + html
-        s = s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-        s = s.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
-        s = s.replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, "")
-        s = s.replace(/<link\b[^>]*>/gi, "")
-        s = s.replace(/<meta\b[^>]*>/gi, "")
-        s = s.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, "")
-        // Drop every <img> unless its ONLY source is an inline data: URI.
-        // Testing "does a data: source appear somewhere in the tag" is not
-        // enough: Qt's rich-text parser takes the LAST src it sees and also
-        // accepts "source" as an alias, so <img src="data:…" src="http://…">
-        // would still fetch. Every source-ish attribute must be a data: URI.
-        s = s.replace(/<img\b[^>]*>/gi, function(tag) {
-            var re = /\b(?:src|source|lowsrc|dynsrc|srcset)\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi
-            var m, seen = 0
-            while ((m = re.exec(tag)) !== null) {
-                ++seen
-                var v = ("" + m[1]).replace(/^["']|["']$/g, "").replace(/^\s+/, "")
-                if (!/^data:/i.test(v)) return ""
-            }
-            return seen > 0 ? tag : ""
-        })
-        s = s.replace(/background\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")
-        s = s.replace(/url\(([^)]*)\)/gi, "")               // CSS url() refs
-        s = s.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")  // on* handlers
-        // Readability on a phone: drop the mail's own tiny font sizes and fixed
-        // pixel widths/heights so the text uses our base font and reflows to the
-        // screen width instead of rendering as a shrunken desktop layout.
-        s = s.replace(/font-size\s*:\s*[^;"']*/gi, "")          // CSS font-size
-        s = s.replace(/\bsize\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")  // <font size=>
-        s = s.replace(/\b(width|height)\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")  // attrs
-        s = s.replace(/\b(?:max-|min-)?(?:width|height)\s*:\s*[^;"']*/gi, "")    // CSS
-        // Linearize table layouts. E-mail uses <table> purely for layout; Qt's
-        // RichText renderer squeezes a cell below one word's width on a narrow
-        // (portrait) screen, which then breaks text one character per line. Flatten
-        // tables to normal flow: rows become line breaks, cells become spaces.
-        s = s.replace(/<\/?(?:table|tbody|thead|tfoot|colgroup|col)\b[^>]*>/gi, "")
-        s = s.replace(/<tr\b[^>]*>/gi, "<br>")
-        s = s.replace(/<\/(?:tr|td|th)\s*>/gi, " ")
-        s = s.replace(/<(?:td|th)\b[^>]*>/gi, " ")
-        s = s.replace(/white-space\s*:\s*nowrap/gi, "")         // never force no-wrap
-        // Colour is laid out for white paper, and we are not white paper. A mail
-        // that sets "#333 on #fff" turns into dark grey on a dark screen; a mail
-        // whose light text sits on a dark background IMAGE keeps, once that image
-        // is removed, only its pale fallback colour. Both are unreadable, and no
-        // rule can repair a pair of colours after one half of it is gone. So drop
-        // colour altogether and let the theme decide — this view is for reading,
-        // not for the sender's design. Links stay visible via the item's linkColor.
-        s = s.replace(/(?:background-)?color\s*:\s*[^;"']*/gi, "")   // CSS fore/background
-        s = s.replace(/\bbackground\s*:\s*[^;"']*/gi, "")           // CSS shorthand
-        s = s.replace(/\bbgcolor\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")
-        s = s.replace(/\b(?:color|text|link|vlink|alink)\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")
-        // The removed images leave their empty blocks behind — without this the
-        // text is torn apart by holes where the pictures used to be.
-        for (var i = 0; i < 3; ++i)
-            s = s.replace(/<(p|div|span)\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/\1>/gi, "")
-        s = s.replace(/(?:<br\s*\/?>\s*){3,}/gi, "<br><br>")
-        return s
-    }
-    // Readable plain text from an HTML body (used when a mail has NO plain-text part).
-    function _htmlToText(html) {
-        var s = "" + html
-        s = s.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "")
-        s = s.replace(/<head[\s\S]*?<\/head>/gi, "")
-        s = s.replace(/<(br|\/p|\/div|\/tr|\/h[1-6])\b[^>]*>/gi, "\n")
-        s = s.replace(/<[^>]+>/g, " ")
-        s = s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<")
-             .replace(/&gt;/gi, ">").replace(/&quot;/gi, "\"").replace(/&#3[49];/g, "'")
-        s = s.replace(/\n[ \t]*\n[ \t]*\n+/g, "\n\n").replace(/[ \t]+/g, " ")
-        return s.trim()
-    }
-
     // What the body shows. The plain chain is shared by the label and the
     // selectable copy, so both hold the same text.
     readonly property bool _htmlShown: page._showHtml && page._hasHtml
@@ -562,25 +504,11 @@ Page {
         return page._smimePlain !== "" ? page._smimePlain
              : page._inlinePlain !== "" ? page._inlinePlain
              : page._body !== "" ? page._body
-             : page._hasHtml ? page._htmlToText(page._htmlSrc)
+             : page._hasHtml ? HtmlFilter.toText(page._htmlSrc, false)
              // An invitation can be the whole message; its description is then
              // the only text there is.
              : page._invite.description ? "" + page._invite.description
              : ""
-    }
-
-    // Text form of the HTML body for selecting: a link keeps its address
-    // behind its text, otherwise it could not be copied.
-    function _htmlToSelectableText(html) {
-        var s = ("" + html).replace(/<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/gi,
-            function(m, dq, sq, inner) {
-                var url = (dq || sq || "").trim()
-                var shown = url.replace(/^mailto:/i, "")
-                var t = inner.replace(/<[^>]+>/g, "").trim()
-                if (!/^(https?:|mailto:)/i.test(url) || t === url || t === shown) return inner
-                return inner + " (" + shown + ")"
-            })
-        return page._htmlToText(s)
     }
 
     // Selecting: the label gives way to a read-only TextArea with the same
@@ -591,7 +519,7 @@ Page {
     property string _selectText: ""
     function _startSelect(x, y) {
         var plain = !page._htmlShown
-        var t = plain ? page._plainShown() : page._htmlToSelectableText(page._htmlSrc)
+        var t = plain ? page._plainShown() : HtmlFilter.toText(page._htmlSrc, true)
         if (t === "") return
         page._selectText = t
         page._selecting = true
@@ -661,7 +589,10 @@ Page {
     function _openInvite() {
         var p = Gpg.exportInvite(page.messageId, page._wasEncrypted ? page._decOriginal : "")
         if (p === "") page._topNotice = qsTr("Could not open the attachment")
-        else page._openWith(p, "invitation.ics")
+        else {
+            page._openWith(p, "invitation.ics")   // works on a copy
+            Gpg.dropPlaintext(p)
+        }
     }
     function _answerInvite(partstat) {
         if (page._inviteSending) return
@@ -677,6 +608,7 @@ Page {
             page._invitePartstat = partstat
             page._inviteThenOpen = dlg.openCalendar
             Gpg.sendInviteReply(page.messageId, hidden ? page._decOriginal : "",
+                                "" + page._invite.organizer,
                                 dlg.replyAccountId, dlg.attendee, dlg.fromAlias, partstat,
                                 title !== "" ? what + ": " + title : what,
                                 dlg.attendee + ": " + what, hidden)   // → onSendFinished
@@ -701,7 +633,8 @@ Page {
                          encryptReply: enc, replyFormat: "mime",
                          cryptoKind: smime ? "smime" : "pgp",
                          cryptoKindFixed: false,
-                         fromEncrypted: enc })
+                         fromEncrypted: enc,
+                         subjectProtected: page._protectedSubject !== "" })
     }
 
     // --- Forwarding ------------------------------------------------------
@@ -722,7 +655,13 @@ Page {
         }
         if (page._wasEncrypted) {
             // Inline PGP has no MIME entity to carry; its text goes into the body.
-            page._openForward(page._decOriginal)
+            // The composer gets a copy: this page may decrypt again meanwhile.
+            var own = page._decOriginal === "" ? "" : Gpg.copyOriginal(page._decOriginal)
+            if (own === "" && !(page._isEncrypted && page._bodyHasPgp)) {
+                page._topNotice = qsTr("The message could not be prepared for forwarding.")
+                return
+            }
+            page._openForward(own)
             return
         }
         var path = Gpg.stageOriginalForForward(page.messageId)
@@ -779,7 +718,7 @@ Page {
     // original = path of the entity to carry unchanged; "" → the text goes
     // into the body (inline PGP, which has no entity).
     function _openForward(original) {
-        if (page.status !== PageStatus.Active) return
+        if (page.status !== PageStatus.Active) { Gpg.dropPlaintext(original); return }
         var enc = page._wasEncrypted
         var files = original !== ""
                 ? [{ path: original, name: qsTr("Forwarded message") + ".eml",
@@ -796,7 +735,8 @@ Page {
                          encryptReply: enc, replyFormat: "mime",
                          cryptoKind: page._smimeKind !== "" ? "smime" : "pgp",
                          cryptoKindFixed: false,
-                         fromEncrypted: enc })
+                         fromEncrypted: enc,
+                         subjectProtected: page._protectedSubject !== "" })
     }
 
     // "Save as…": let the user pick a destination folder, then copy the attachment.
@@ -920,14 +860,18 @@ Page {
         // _mimeAttachments). Plain AND signed-but-readable mails are parsed here.
         if (message.encryptionStatus === EmailMessage.Encrypted) return
         if (page._bodyHasPgp) return
-        if (page._smimeKind === "encrypted") return
+        if (page._smimeKind === "encrypted" || page._smimeSig.opaque) return
         if (message.numberOfAttachments <= 0) return
         // On SFOS 5.x the native attachmentModel works (and stores parts separately,
         // so the raw-MIME parse would find nothing) — use it there. Only on 4.6, which
         // has NO attachmentModel, do we parse attachments out of the raw message.
         if (message.attachmentModel) return
         var a = Smime.plainAttachments(page.messageId)
-        if (a && a.length > 0) page._mimeAttachments = a
+        if (!a || a.length === 0) return
+        // Asked again on every store change; only a longer list is news.
+        if (a.length === page._mimeAttachments.length) { Gpg.dropPlaintext("" + a[0].path); return }
+        page._dropPlaintext()
+        page._mimeAttachments = a
     }
 
     Component.onCompleted: {
@@ -966,15 +910,20 @@ Page {
         onDecryptFinished: {
             // Singleton signal: a second reader page must ignore a result that
             // belongs to another message (the engine echoes the id back).
-            if (messageId !== page.messageId) return
+            // And so must a second page showing the same one: attachments and
+            // HTML can be fetched once, by the page that asked.
+            if (messageId !== page.messageId || !page._awaitingSmime) return
+            page._awaitingSmime = false
             if (!ok && error === page._needPassphrase) {
                 page._smimeInfo = ""
                 page._askPassphraseThen(qsTr("To decrypt this S/MIME message"), function(p) {
+                    page._awaitingSmime = true
                     Smime.decryptMessage(page.messageId, p)
                 })
                 return
             }
-            if (ok) { page._smimePlain = text
+            if (ok) { page._smimePlain = text !== "" ? text : qsTr("(no text — see attachments below)")
+                      page._dropPlaintext()
                       page._mimeAttachments = Smime.takeLastAttachments()  // show/save like PGP
                       page._decHtml = Smime.takeLastHtml()
                       page._decOriginal = Smime.takeLastOriginal()
@@ -1079,6 +1028,7 @@ Page {
     // arrives while this page is not the active one and would be discarded.
     // What identifies the right recipient is who asked, so that is what is
     // recorded here, immediately before each call into the engine.
+    property bool _awaitingSmime: false
     property bool _awaitingCrypto: false      // decrypt / verify of this message
     property bool _awaitingKeyFlow: false     // inspect + import of a key found here
     property bool _awaitingCertImport: false  // S/MIME certificate import started here
@@ -1519,7 +1469,8 @@ Page {
                                      encryptReply: enc, replyFormat: fmt,
                                      replyAccountId: message.accountId,
                                      cryptoKind: smime ? "smime" : "pgp",
-                                     cryptoKindFixed: true })
+                                     cryptoKindFixed: true,
+                                     subjectProtected: page._protectedSubject !== "" })
                 }
             }
         }
@@ -1797,7 +1748,7 @@ Page {
                         visible: page._smimeKind === "encrypted" && page._smimePlain === ""
                         text: qsTr("Decrypt")
                         // Without a passphrase first; a protected key asks.
-                        onClicked: Smime.decryptMessage(page.messageId, "")
+                        onClicked: { page._awaitingSmime = true; Smime.decryptMessage(page.messageId, "") }
                     }
                     // Only shown when the sender's cert is NOT yet in the store
                     // (checked on open for signed mails, after Decrypt for encrypted).
@@ -1995,7 +1946,7 @@ Page {
                     width: parent.width
                     wrapMode: Text.Wrap
                     textFormat: page._htmlShown ? Text.RichText : Text.PlainText
-                    text: page._htmlShown ? page._simpleHtml(page._htmlSrc)
+                    text: page._htmlShown ? HtmlFilter.clean(page._htmlSrc)
                         : page._plainShown() !== "" ? page._plainShown()
                         : page._hasInvite ? ""
                         : qsTr("(empty — pull down to download)")

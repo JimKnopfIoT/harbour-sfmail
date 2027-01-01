@@ -14,7 +14,7 @@
 # General.
 prefix="/usr/share/harbour-sfmail-pgp"
 exec_prefix="${prefix}"
-version="1.12.2"
+version="1.12.5"
 includedir="${prefix}/include"
 libdir="${exec_prefix}/lib"
 gpg_error_libs="-L/usr/share/harbour-sfmail-pgp/lib -lgpg-error"

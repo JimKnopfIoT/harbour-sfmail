@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>उत्तर देने से ईवेंट वहाँ दर्ज नहीं होता; आयात की पुष्टि आप कैलेंडर ऐप में करते हैं।</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>चूँकि यह दोहराए जाने वाले कार्यक्रम की एक ही तारीख है, उत्तर में वह तारीख बतानी होगी।</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>भेजा जा रहा है…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>यह पाठ एक एन्क्रिप्ट किए गए संदेश से है, लेकिन ड्राफ़्ट और टेम्पलेट बिना एन्क्रिप्शन के सहेजे जाते हैं और मेल सर्वर पर कॉपी हो सकते हैं। फिर भी सहेजने के लिए दोबारा टैप करें।</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>मूल संदेश में विषय एन्क्रिप्ट किया गया था। इस तरह भेजने पर दूसरे इसे पढ़ सकते हैं। इसे बदलें, या फिर भी भेजने के लिए दोबारा भेजें पर टैप करें।</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>अटैचमेंट “%1” अब पढ़ा नहीं जा सकता। इसे हटाएँ या फिर से जोड़ें।</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>शामिल नहीं है …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>एन्क्रिप्ट किए गए संदेशों के पाठ में खोज नहीं की जा सकती। वे प्रेषक से मिलते हैं, और विषय से भी, यदि विषय भी एन्क्रिप्ट न किया गया हो।</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>कैलेंडर में खोलें</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>संदेश को अग्रेषित करने के लिए तैयार नहीं किया जा सका।</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>विस्तृत खोज</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>सर्वर पर खोज पूरी हुई। सर्वर पर और भी परिणाम हैं जो लोड नहीं किए गए।</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>एन्क्रिप्ट किए गए संदेशों के पाठ में खोज नहीं की जा सकती। वे प्रेषक से मिलते हैं, और विषय से भी, यदि विषय भी एन्क्रिप्ट न किया गया हो।</translation>
     </message>
 </context>
 </TS>

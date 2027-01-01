@@ -79,25 +79,36 @@ Page {
         if (t === page._term) return
         page._term = t
         page._remoteState = ""
-        messageModel.searchOn = EmailMessageListModel.Local
+        page._localBusy = t !== ""
+        page._remoteWanted = false
         // An empty term empties the list (and cancels what is still running).
         messageModel.setSearch(t)
         console.log("[search] local", t.length, "chars")
     }
 
+    // Only one search can run; a second one cancels the first. So the server is
+    // asked when the local search is through.
+    property bool _localBusy: false
+    property bool _remoteWanted: false
     function _runRemote() {
         if (page._term === "") return
+        if (page._localBusy) {
+            page._remoteWanted = true
+            page._remoteState = "busy"
+            remoteTimeout.restart()
+            return
+        }
         if (!MailAgent.isOnline()) {
             page._remoteState = "offline"
             return
         }
         page._remoteTerm = page._term
         page._remoteState = "busy"
-        // With searchOn Remote the model leaves the local hits in place and
-        // adds the server's when they arrive.
-        messageModel.searchOn = EmailMessageListModel.Remote
-        messageModel.setSearch(page._term)
-        messageModel.searchOn = EmailMessageListModel.Local
+        // Asked through a model of its own: starting a search empties the model
+        // it is started on. The answer reaches both, and the visible one adds
+        // the server's hits to the local ones by itself.
+        serverModel.setSearch("")
+        serverModel.setSearch(page._term)
         remoteTimeout.restart()
         console.log("[search] remote asked")
     }
@@ -110,6 +121,15 @@ Page {
         onTriggered: page._runLocal()
     }
 
+    // Not from within the signal that reports the end of the last search: the
+    // mail framework has not put that one away yet and would start the new one
+    // twice.
+    Timer {
+        id: askServer
+        interval: 0
+        onTriggered: if (page._remoteWanted && !page._localBusy) { page._remoteWanted = false; page._runRemote() }
+    }
+
     // A server that never answers (no search support, a lost connection)
     // must not leave "Searching…" standing forever.
     Timer {
@@ -119,6 +139,8 @@ Page {
             if (page._remoteState === "busy") {
                 console.warn("[search] remote: no answer")
                 page._remoteState = "failed"
+                page._remoteWanted = false
+                page._localBusy = false        // the next tap asks without waiting
             }
         }
     }
@@ -126,6 +148,10 @@ Page {
     Connections {
         target: MailAgent
         onSearchCompleted: {
+            if (!isRemote && search === page._term && page._localBusy) {
+                page._localBusy = false
+                if (page._remoteWanted) askServer.restart()
+            }
             if (!isRemote || search !== page._remoteTerm || page._remoteState !== "busy")
                 return
             remoteTimeout.stop()
@@ -150,6 +176,18 @@ Page {
         searchRecipients: false
         searchLimit: 100
         limit: 100
+    }
+
+    EmailMessageListModel {
+        id: serverModel
+        folderAccessor: page._accessor
+        searchOn: EmailMessageListModel.Remote
+        searchFrom: true
+        searchSubject: true
+        searchBody: true
+        searchRecipients: false
+        searchLimit: 100
+        limit: 1
     }
 
     SilicaListView {
@@ -291,8 +329,7 @@ Page {
                     : page._remoteState === "failed" ? qsTr("The server search did not finish. Not every account type can search on the server.")
                     : page._remoteState === "done"
                       ? (messageModel.searchRemainingOnRemote > 0
-                         ? qsTr("Server searched. %n more match(es) on the server were not loaded.", "",
-                                messageModel.searchRemainingOnRemote)
+                         ? qsTr("Server searched. There are more matches on the server that were not loaded.")
                          : qsTr("Server searched."))
                     : ""
             }
@@ -308,7 +345,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: qsTr("The text of encrypted messages cannot be searched; they are found by sender and subject.")
+                text: qsTr("The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.")
             }
             Item { width: 1; height: Theme.paddingLarge }
         }

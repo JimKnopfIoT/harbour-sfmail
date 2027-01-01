@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Odpověď událost do kalendáře nezapíše; import potvrdíte v aplikaci Kalendář.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Protože jde o jediný termín opakované události, musí odpověď uvést jeho datum.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Pokud vám to vadí, odeberte druhou položku z tohoto přiřazení z rootovské
     <message>
         <source>Sending…</source>
         <translation>Odesílání…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Tento text pochází ze zašifrované zprávy, ale koncepty a šablony se ukládají nezašifrované a mohou se zkopírovat na poštovní server. Klepnutím znovu je přesto uložíte.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Předmět byl v původní zprávě zašifrovaný. Při odeslání tímto způsobem si ho mohou přečíst ostatní. Změňte ho, nebo znovu klepněte na Odeslat a odešlete ho přesto.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Přílohu „%1“ už nelze přečíst. Odeberte ji, nebo ji přidejte znovu.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ Může jít o starý, chybný nebo podvržený klíč. Importujte jen tehdy, pok
     <message>
         <source>does not contain …</source>
         <translation>neobsahuje …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>V textu zašifrovaných zpráv nelze hledat. Najdou se podle odesílatele a podle předmětu, pokud není zašifrovaný i ten.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Kdyby tlačítko výše neprošlo, totéž lze udělat z terminálu:</translatio
         <source>Open in calendar</source>
         <translation>Otevřít v kalendáři</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Zprávu se nepodařilo připravit k přeposlání.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Kdyby tlačítko výše neprošlo, totéž lze udělat z terminálu:</translatio
     <message>
         <source>Extended search</source>
         <translation>Rozšířené hledání</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Server prohledán. Na serveru jsou další výsledky, které nebyly načteny.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>V textu zašifrovaných zpráv nelze hledat. Najdou se podle odesílatele a podle předmětu, pokud není zašifrovaný i ten.</translation>
     </message>
 </context>
 </TS>

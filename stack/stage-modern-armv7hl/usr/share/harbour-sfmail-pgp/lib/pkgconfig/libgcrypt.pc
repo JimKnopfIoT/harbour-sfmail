@@ -11,7 +11,7 @@ digests="crc gostr3411-94  md4 md5 rmd160 sha1 sha256 sha512 sha3 tiger whirlpoo
 Name: libgcrypt
 Description: General purpose cryptographic library
 Requires.private: gpg-error
-Version: 1.12.2
+Version: 1.12.5
 Cflags: -I${includedir} 
 Libs: -L${libdir} -lgcrypt
 Libs.private: 

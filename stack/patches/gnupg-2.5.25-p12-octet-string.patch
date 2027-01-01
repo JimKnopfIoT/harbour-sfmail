@@ -1,0 +1,20 @@
+gpgsm 2.5.25 writes the octet string around the key bag of an exported PKCS#12
+file with the "constructed" bit set (0x24 instead of 0x04). DER does not allow
+that, and OpenSSL refuses the file ("nested asn1 string"), so neither a backup
+nor S/MIME signing works. Drop this once a release writes 0x04 itself.
+
+--- a/common/tlv-builder.c
++++ b/common/tlv-builder.c
+@@ -264,7 +264,11 @@
+       if (tb->items[idx].is_stop)
+         continue;
+       put_tlv_to_membuf (&mb, tb->items[idx].class, tb->items[idx].tag,
+-                         tb->items[idx].is_constructed,
++                         /* DER: an octet string is primitive even when it
++                          * wraps other elements.  */
++                         (tb->items[idx].is_constructed
++                          && !(tb->items[idx].class == CLASS_UNIVERSAL
++                               && tb->items[idx].tag == TAG_OCTET_STRING)),
+                          tb->items[idx].valuelen);
+       if (tb->items[idx].value)
+         put_membuf (&mb, tb->items[idx].value, tb->items[idx].valuelen);

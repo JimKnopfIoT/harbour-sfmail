@@ -260,8 +260,13 @@ bool MailSearchModel::searchRemote()
             j.remote = true;
             j.account = acc;
             // Only what the server understands; the account routes the
-            // question and is not sent.
-            j.filter = QMailMessageKey::parentAccountId(QMailAccountId(acc)) & b.key;
+            // question and is not sent. A text is always joined to the keys
+            // with OR, and without any key the question is refused. So a text
+            // goes out beside a key nothing matches, and the other conditions
+            // are checked here, on what came back.
+            j.filter = QMailMessageKey::parentAccountId(QMailAccountId(acc))
+                    & (b.body.isEmpty() ? b.key
+                                        : QMailMessageKey::size(1, QMailDataComparator::LessThan));
             j.body = b.body;
             j.check = base & b.key;
             jobs << j;

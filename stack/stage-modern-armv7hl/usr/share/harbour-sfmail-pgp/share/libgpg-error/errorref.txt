@@ -158,6 +158,9 @@ GPG_ERR_NO_SIGNATURE_SCHEME     Invalid signature scheme
 
 GPG_ERR_INV_ATTR                Invalid attribute
 
+    GNUPG:  - An invalid system attribute name was passed to
+              gpgsm's --attribute option.
+
 
 GPG_ERR_NO_VALUE                No value
 
@@ -1257,4 +1260,4 @@ GPG_ERR_SQL_ROW		SQL has another row ready
 GPG_ERR SQL_DONE	SQL has finished executing
 
 
-# Installed by libgpg-error 1.61
+# Installed by libgpg-error 1.62

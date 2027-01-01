@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Atbilde to tur neieraksta; importēšanu apstiprināt kalendāra lietotnē.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Tā kā šis ir viens atkārtota notikuma datums, atbildē tas ir jānorāda.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Ja tas traucē, izņemiet otru ierakstu no šīs sasaistes root čaulā. Tas ir 
     <message>
         <source>Sending…</source>
         <translation>Sūta…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Šis teksts nāk no šifrētas vēstules, bet melnraksti un veidnes tiek glabāti nešifrēti un var tikt kopēti uz pasta serveri. Pieskarieties vēlreiz, lai tomēr saglabātu.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Sākotnējā vēstulē temats bija šifrēts. Šādi nosūtītu to varēs izlasīt citi. Mainiet to vai vēlreiz pieskarieties Sūtīt, lai tomēr nosūtītu.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Pielikumu “%1” vairs nevar nolasīt. Noņemiet to vai pievienojiet vēlreiz.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ Tas var nozīmēt vecu, nepareizu vai viltotu atslēgu. Importē tikai tad, ja t
     <message>
         <source>does not contain …</source>
         <translation>nesatur …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Šifrētu vēstuļu tekstā nevar meklēt. Tās var atrast pēc sūtītāja, un pēc temata, ja arī tas nav šifrēts.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Ja iepriekš redzamā poga netiek cauri, to pašu var izdarīt no termināļa:</
         <source>Open in calendar</source>
         <translation>Atvērt kalendārā</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Vēstuli neizdevās sagatavot pārsūtīšanai.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Ja iepriekš redzamā poga netiek cauri, to pašu var izdarīt no termināļa:</
     <message>
         <source>Extended search</source>
         <translation>Paplašinātā meklēšana</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Serverī meklēts. Serverī ir vēl rezultāti, kas netika ielādēti.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Šifrētu vēstuļu tekstā nevar meklēt. Tās var atrast pēc sūtītāja, un pēc temata, ja arī tas nav šifrēts.</translation>
     </message>
 </context>
 </TS>

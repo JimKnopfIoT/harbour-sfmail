@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>答复不会将其加入日历；请在日历应用中确认导入。</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>由于这是重复活动中的单个日期，答复中必须注明该日期。</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>正在发送…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>此文本来自加密邮件，但草稿和模板会以未加密方式存储，并可能被复制到邮件服务器。再次点击仍要保存。</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>原邮件中的主题是加密的。这样发送，其他人可以读到它。请修改主题，或再次点击“发送”仍要发送。</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>附件“%1”已无法读取。请将其移除或重新添加。</translation>
     </message>
 </context>
 <context>
@@ -802,6 +818,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>不包含…</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>无法搜索加密邮件的正文。可以按发件人查找；如果主题未加密，也可以按主题查找。</translation>
     </message>
 </context>
 <context>
@@ -2357,6 +2377,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>在日历中打开</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>无法准备要转发的邮件。</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2942,6 +2966,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>高级搜索</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>已搜索服务器。服务器上还有更多未加载的结果。</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>无法搜索加密邮件的正文。可以按发件人查找；如果主题未加密，也可以按主题查找。</translation>
     </message>
 </context>
 </TS>

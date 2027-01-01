@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Antwoorden zet de afspraak daar niet in; je bevestigt het importeren in de agenda-app.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Omdat dit één datum van een terugkerende afspraak is, moet het antwoord die datum noemen.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Als het stoort, haalt u het andere item in een root-shell uit die toewijzing. Di
     <message>
         <source>Sending…</source>
         <translation>Verzenden…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Deze tekst komt uit een versleuteld bericht, maar concepten en sjablonen worden onversleuteld opgeslagen en kunnen naar de mailserver worden gekopieerd. Tik nogmaals om toch op te slaan.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Het onderwerp was versleuteld in het oorspronkelijke bericht. Zo verzonden kunnen anderen het lezen. Wijzig het of tik nogmaals op Verzenden om het toch te verzenden.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>De bijlage “%1” kan niet meer worden gelezen. Verwijder haar of voeg haar opnieuw toe.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ Dat kan een oude, verkeerde of vervalste sleutel betekenen. Importeer alleen als
     <message>
         <source>does not contain …</source>
         <translation>bevat niet …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>In de tekst van versleutelde berichten kan niet worden gezocht. Ze worden gevonden op afzender, en op onderwerp als dat niet ook versleuteld is.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Mocht de knop hierboven niet doorkomen, dan kan hetzelfde vanuit een terminal:</
         <source>Open in calendar</source>
         <translation>Openen in agenda</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Het bericht kon niet worden voorbereid om door te sturen.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Mocht de knop hierboven niet doorkomen, dan kan hetzelfde vanuit een terminal:</
     <message>
         <source>Extended search</source>
         <translation>Uitgebreid zoeken</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Server doorzocht. Er zijn meer resultaten op de server die niet zijn geladen.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>In de tekst van versleutelde berichten kan niet worden gezocht. Ze worden gevonden op afzender, en op onderwerp als dat niet ook versleuteld is.</translation>
     </message>
 </context>
 </TS>

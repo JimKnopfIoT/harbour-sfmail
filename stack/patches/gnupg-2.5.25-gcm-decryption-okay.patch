@@ -1,0 +1,34 @@
+From de4e60963615f63861d3b14bf59ff8dc8ff0f330 Mon Sep 17 00:00:00 2001
+From: Werner Koch <wk@gnupg.org>
+Date: Mon, 14 Dec 2026 14:38:30 +0100
+Subject: [PATCH] gpgsm: Emit DECRYPTION_OKAY also for GCM encrypted data.
+
+* sm/decrypt.c (gpgsm_decrypt): When decrypting GCM jump to leave only
+  on error.
+--
+
+Fixes-commit: 4980fb3c6dde8c1dda975e8a36d6086c8456a631
+
+We falsely jumped for GCM always to the leave label and thus skipped
+the status line (and the write output failed check).
+---
+ sm/decrypt.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/sm/decrypt.c b/sm/decrypt.c
+index b8d203748..f626e8717 100644
+--- a/sm/decrypt.c
++++ b/sm/decrypt.c
+@@ -1211,8 +1211,10 @@ gpgsm_decrypt (ctrl_t ctrl, estream_t in_fp, estream_t out_fp)
+                 rc = gcry_cipher_checktag (dfparm.hd, authtag, authtaglen);
+               xfree (authtag);
+               if (rc)
+-                log_error ("data is not authentic: %s\n", gpg_strerror (rc));
+-              goto leave;
++                {
++                  log_error ("data is not authentic: %s\n", gpg_strerror (rc));
++                  goto leave;
++                }
+             }
+         }
+     }

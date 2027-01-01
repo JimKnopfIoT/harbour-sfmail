@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Svaret legger den ikke inn der; du bekrefter importen i kalenderappen.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Siden dette er én enkelt dato i en gjentakende hendelse, må svaret oppgi den datoen.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Hvis det plager deg, kan du ta den andre oppføringen ut av den tilordningen fra
     <message>
         <source>Sending…</source>
         <translation>Sender…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Denne teksten kommer fra en kryptert melding, men utkast og maler lagres ukryptert og kan bli kopiert til e-posttjeneren. Trykk igjen for å lagre likevel.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Emnet var kryptert i den opprinnelige meldingen. Sendt slik kan andre lese det. Endre det, eller trykk på Send igjen for å sende likevel.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Vedlegget «%1» kan ikke lenger leses. Fjern det eller legg det til på nytt.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ Det kan bety en gammel, feil eller forfalsket nøkkel. Importer bare hvis du sto
     <message>
         <source>does not contain …</source>
         <translation>inneholder ikke …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Det er ikke mulig å søke i teksten i krypterte meldinger. De finnes via avsender, og via emne hvis ikke emnet også er kryptert.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Skulle knappen over ikke nå fram, kan det samme gjøres fra en terminal:</trans
         <source>Open in calendar</source>
         <translation>Åpne i kalenderen</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Meldingen kunne ikke klargjøres for videresending.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Skulle knappen over ikke nå fram, kan det samme gjøres fra en terminal:</trans
     <message>
         <source>Extended search</source>
         <translation>Utvidet søk</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Tjeneren er gjennomsøkt. Det finnes flere treff på tjeneren som ikke ble hentet.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Det er ikke mulig å søke i teksten i krypterte meldinger. De finnes via avsender, og via emne hvis ikke emnet også er kryptert.</translation>
     </message>
 </context>
 </TS>

@@ -433,7 +433,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: qsTr("The text of encrypted messages cannot be searched; they are found by sender and subject.")
+                text: qsTr("The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.")
             }
             Item { width: 1; height: Theme.paddingLarge }
         }

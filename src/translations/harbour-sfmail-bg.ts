@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Отговорът не го добавя там; потвърждавате импортирането в приложението за календар.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Тъй като това е отделна дата от повтарящо се събитие, отговорът трябва да посочи тази дата.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>Изпращане…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Този текст е от шифровано съобщение, но черновите и шаблоните се съхраняват нешифровани и може да бъдат копирани на пощенския сървър. Докоснете отново, за да запазите въпреки това.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Темата беше шифрована в оригиналното съобщение. Изпратена така, тя може да бъде прочетена от други. Променете я или докоснете отново Изпращане, за да изпратите въпреки това.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Прикаченият файл „%1“ вече не може да бъде прочетен. Премахнете го или го добавете отново.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>не съдържа …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>В текста на шифровани съобщения не може да се търси. Те се намират по подател, а по тема – ако и тя не е шифрована.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>Отваряне в календара</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Съобщението не можа да бъде подготвено за препращане.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>Разширено търсене</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Сървърът е претърсен. На сървъра има още резултати, които не са заредени.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>В текста на шифровани съобщения не може да се търси. Те се намират по подател, а по тема – ако и тя не е шифрована.</translation>
     </message>
 </context>
 </TS>

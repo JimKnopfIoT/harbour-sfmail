@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>الرد لا يضيف الحدث إلى التقويم؛ يمكنك تأكيد الاستيراد في تطبيق التقويم.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>بما أن هذا تاريخ واحد من حدث متكرر، يجب أن يذكر الرد ذلك التاريخ.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>جارٍ الإرسال…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>هذا النص مأخوذ من رسالة مشفرة، لكن المسودات والقوالب تُحفظ دون تشفير وقد تُنسخ إلى خادم البريد. انقر مرة أخرى للحفظ على أي حال.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>كان الموضوع مشفرًا في الرسالة الأصلية. إذا أُرسل هكذا فيمكن للآخرين قراءته. غيّره أو انقر على إرسال مرة أخرى لإرساله على أي حال.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>لم يعد بالإمكان قراءة المرفق “%1”. أزله أو أضفه مرة أخرى.</translation>
     </message>
 </context>
 <context>
@@ -822,6 +838,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>لا يحتوي على …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>لا يمكن البحث في نص الرسائل المشفرة. يمكن العثور عليها حسب المرسل، وحسب الموضوع ما لم يكن مشفرًا أيضًا.</translation>
     </message>
 </context>
 <context>
@@ -2397,6 +2417,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>فتح في التقويم</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>تعذر تجهيز الرسالة لإعادة التوجيه.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2987,6 +3011,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>بحث متقدم</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>تم البحث في الخادم. توجد نتائج أخرى على الخادم لم يتم تحميلها.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>لا يمكن البحث في نص الرسائل المشفرة. يمكن العثور عليها حسب المرسل، وحسب الموضوع ما لم يكن مشفرًا أيضًا.</translation>
     </message>
 </context>
 </TS>

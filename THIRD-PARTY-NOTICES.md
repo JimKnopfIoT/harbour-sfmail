@@ -13,19 +13,29 @@ GPL/LGPL), and their SHA-256 digests are recorded in
 [`stack/build-stack.sh`](stack/build-stack.sh), which refuses to build anything
 that does not match.
 
-The sources are **not** built untouched: that script applies a small set of
-patches, all of them visible in it — two Qt 5.6 compatibility fixes in the Qt
-binding (Sailfish OS ships Qt 5.6, the binding uses two newer calls) and a
-backport of the `deleteKey` flags added in a later GPGME. Anyone rebuilding the
-stack gets exactly the binaries that ship here.
+The sources are **not** built untouched. The script itself applies two Qt 5.6
+compatibility fixes to the Qt binding (Sailfish OS ships Qt 5.6, the binding uses
+two newer calls) and a backport of the `deleteKey` flags added in a later GPGME.
+Four more changes are kept in [`stack/patches/`](stack/patches/):
+
+- GPGME: the upstream fix for a double free while reading status lines
+  (CVE-2026-129975), taken from 1.24.4
+- GPGME: the upstream fix that keeps anything but the signed text out of the text
+  of a clearsigned message (T6622), taken from 1.22.0
+- GnuPG: the upstream fix that reports the successful decryption of GCM-encrypted
+  S/MIME mail
+- GnuPG: exported PKCS#12 files are written in a form other programs accept
+
+GPGME stays at 1.18.0 because later Qt bindings need a newer Qt than the target
+systems have.
 
 | Component | Version | License | Upstream |
 |-----------|---------|---------|----------|
-| GnuPG (gpg, gpg-agent, gpgsm) | 2.5.21 | GPL-3.0-or-later | https://gnupg.org/ |
-| Libgcrypt | 1.12.2 | LGPL-2.1-or-later | https://gnupg.org/software/libgcrypt/ |
-| libgpg-error | 1.61 | LGPL-2.1-or-later / GPL-2.0-or-later | https://gnupg.org/software/libgpg-error/ |
+| GnuPG (gpg, gpg-agent, gpgsm, gpgconf, gpg-protect-tool) | 2.5.25 | GPL-3.0-or-later | https://gnupg.org/ |
+| Libgcrypt | 1.12.5 | LGPL-2.1-or-later | https://gnupg.org/software/libgcrypt/ |
+| libgpg-error | 1.62 | LGPL-2.1-or-later / GPL-2.0-or-later | https://gnupg.org/software/libgpg-error/ |
 | libassuan (two runtimes side by side) | 3.0.2 + 2.5.7 | LGPL-2.1-or-later | https://gnupg.org/software/libassuan/ |
-| libksba | 1.8.0 | GPL-3.0-or-later / LGPL-3.0-or-later | https://gnupg.org/software/libksba/ |
+| libksba | 1.9.3 | GPL-3.0-or-later / LGPL-3.0-or-later | https://gnupg.org/software/libksba/ |
 | nPth | 1.8 | LGPL-2.1-or-later | https://gnupg.org/software/npth/ |
 | GPGME (+ GpgME++) | 1.18.0 | LGPL-2.1-or-later (lib) | https://gnupg.org/software/gpgme/ |
 | QGpgME (Qt binding, from the GPGME tarball) | 1.18.0 | GPL-2.0-or-later | https://gnupg.org/software/gpgme/ |

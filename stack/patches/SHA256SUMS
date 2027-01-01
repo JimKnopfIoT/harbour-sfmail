@@ -1,0 +1,4 @@
+bab991513da1612b28c76e98a6f187289d1f10712bc3c918fa415dd5e94c6e58  ./gnupg-2.5.25-gcm-decryption-okay.patch
+a7447e09fa0e44a86d308196d047f6d8e8f1b58a8714205ec65f34ad4d8aa58a  ./gnupg-2.5.25-p12-octet-string.patch
+068eeb7f9eac4da7dad9012dcb3545e157914edca70e710712de4a36452f852a  ./gpgme-1.18.0-status-double-free.patch
+485b02a7264ba9b874d33d11da42a29e1e8c709f52df19b70d2efa9e7e231c47  ./gpgme-1.18.0-verify-plaintext.patch

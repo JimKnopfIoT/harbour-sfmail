@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>La respuesta no lo añade allí; la importación se confirma en la aplicación de calendario.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Como es una sola fecha de un evento periódico, la respuesta tiene que indicar esa fecha.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Si le molesta, saque la otra entrada de esa correspondencia desde un shell de ro
     <message>
         <source>Sending…</source>
         <translation>Enviando…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Este texto procede de un mensaje cifrado, pero los borradores y las plantillas se guardan sin cifrar y pueden copiarse al servidor de correo. Toca de nuevo para guardarlo de todos modos.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>El asunto estaba cifrado en el mensaje original. Enviado así, otros podrán leerlo. Cámbialo o toca Enviar de nuevo para enviarlo de todos modos.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>El adjunto «%1» ya no se puede leer. Quítalo o añádelo de nuevo.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ Puede tratarse de una clave antigua, equivocada o falsificada. Impórtala solo s
     <message>
         <source>does not contain …</source>
         <translation>no contiene …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>No se puede buscar en el texto de los mensajes cifrados. Se encuentran por remitente, y por asunto si este no está cifrado también.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Si el botón de arriba no llega a funcionar, lo mismo puede hacerse desde un ter
         <source>Open in calendar</source>
         <translation>Abrir en el calendario</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>No se pudo preparar el mensaje para reenviarlo.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Si el botón de arriba no llega a funcionar, lo mismo puede hacerse desde un ter
     <message>
         <source>Extended search</source>
         <translation>Búsqueda avanzada</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Búsqueda en el servidor terminada. Hay más resultados en el servidor que no se han cargado.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>No se puede buscar en el texto de los mensajes cifrados. Se encuentran por remitente, y por asunto si este no está cifrado también.</translation>
     </message>
 </context>
 </TS>

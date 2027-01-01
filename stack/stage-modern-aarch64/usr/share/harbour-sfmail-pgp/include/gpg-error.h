@@ -66,12 +66,12 @@
 #include <stdarg.h>
 
 /* The version string of this header. */
-#define GPG_ERROR_VERSION "1.61"
-#define GPGRT_VERSION     "1.61"
+#define GPG_ERROR_VERSION "1.62"
+#define GPGRT_VERSION     "1.62"
 
 /* The version number of this header. */
-#define GPG_ERROR_VERSION_NUMBER 0x013d00
-#define GPGRT_VERSION_NUMBER     0x013d00
+#define GPG_ERROR_VERSION_NUMBER 0x013e00
+#define GPGRT_VERSION_NUMBER     0x013e00
 
 
 #ifdef __GNUC__
@@ -870,9 +870,10 @@ typedef unsigned int gpg_error_t;
 # define GPGRT_HAVE_MACRO_FUNCTION 1
 #endif
 
-/* A macro defined if the pragma GCC push_options is available.  */
+/* A macro defined if the "#pragma GCC push_option" and "#pragma GCC
+ * diagnostic push" options are available.  */
 #undef GPGRT_HAVE_PRAGMA_GCC_PUSH
-#if _GPG_ERR_GCC_VERSION >= 40400
+#if _GPG_ERR_GCC_VERSION >= 40600
 # define GPGRT_HAVE_PRAGMA_GCC_PUSH 1
 #endif
 

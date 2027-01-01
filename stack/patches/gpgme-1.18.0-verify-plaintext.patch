@@ -1,0 +1,23 @@
+Prevent wrong plaintext when verifying a clearsigned signature (T6622).
+Taken from the upstream release 1.22.0: the plaintext gets a descriptor of its
+own, so nothing else gpg prints can end up in it.
+
+--- a/src/engine-gpg.c
++++ b/src/engine-gpg.c
+@@ -3456,15 +3456,13 @@
+       /* Normal or cleartext signature.  */
+       err = add_arg (gpg, "--output");
+       if (!err)
+-	err = add_arg (gpg, "-");
++	err = add_data (gpg, plaintext, -1, 1);
+       if (!err)
+         err = add_input_size_hint (gpg, sig);
+       if (!err)
+ 	err = add_arg (gpg, "--");
+       if (!err)
+ 	err = add_data (gpg, sig, -1, 0);
+-      if (!err)
+-	err = add_data (gpg, plaintext, 1, 1);
+     }
+   else
+     {

@@ -4,11 +4,11 @@ includedir=${prefix}/include
 libdir=${exec_prefix}/lib
 host=aarch64-unknown-linux-gnu
 mtcflags=
-mtlibs=-pthread
+mtlibs=-lpthread
 
 Name: gpg-error
 Description: GPG Runtime
-Version: 1.61
+Version: 1.62
 Cflags: -I${includedir}
 Libs: -L${libdir} -lgpg-error
 Libs.private: 

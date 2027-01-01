@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Atsakymas jo ten neįrašo; importavimą patvirtinate kalendoriaus programėlėje.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Kadangi tai viena pasikartojančio įvykio data, atsakyme ji turi būti nurodyta.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Jei tai trukdo, pašalinkite kitą įrašą iš to susiejimo root aplinkoje. Tai
     <message>
         <source>Sending…</source>
         <translation>Siunčiama…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Šis tekstas yra iš šifruoto laiško, bet juodraščiai ir šablonai saugomi nešifruoti ir gali būti nukopijuoti į pašto serverį. Bakstelėkite dar kartą, kad vis tiek išsaugotumėte.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Pradiniame laiške tema buvo šifruota. Taip išsiųstą ją galės perskaityti kiti. Pakeiskite ją arba dar kartą bakstelėkite Siųsti, kad vis tiek išsiųstumėte.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Priedo „%1“ nebegalima perskaityti. Pašalinkite jį arba pridėkite iš naujo.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ Tai gali reikšti seną, neteisingą arba suklastotą raktą. Importuok tik tada
     <message>
         <source>does not contain …</source>
         <translation>neturi …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Šifruotų laiškų tekste ieškoti negalima. Jie randami pagal siuntėją, o pagal temą – jei ir ji nėra šifruota.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Jei viršuje esantis mygtukas nepraeina, tą patį galima padaryti iš terminalo
         <source>Open in calendar</source>
         <translation>Atverti kalendoriuje</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Nepavyko paruošti laiško persiųsti.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Jei viršuje esantis mygtukas nepraeina, tą patį galima padaryti iš terminalo
     <message>
         <source>Extended search</source>
         <translation>Išplėstinė paieška</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Serveryje ieškota. Serveryje yra daugiau rezultatų, kurie nebuvo įkelti.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Šifruotų laiškų tekste ieškoti negalima. Jie randami pagal siuntėją, o pagal temą – jei ir ji nėra šifruota.</translation>
     </message>
 </context>
 </TS>

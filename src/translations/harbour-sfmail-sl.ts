@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Odgovor ga tja ne vpiše; uvoz potrdite v aplikaciji koledarja.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Ker gre za posamezen datum ponavljajočega se dogodka, mora odgovor navesti ta datum.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>Pošiljanje …</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>To besedilo izvira iz šifriranega sporočila, osnutki in predloge pa se shranijo nešifrirani in se lahko kopirajo na poštni strežnik. Tapnite znova, če ga želite vseeno shraniti.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Zadeva je bila v izvirnem sporočilu šifrirana. Če jo pošljete tako, jo lahko preberejo drugi. Spremenite jo ali znova tapnite Pošlji, da jo vseeno pošljete.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Priloge »%1« ni več mogoče prebrati. Odstranite jo ali jo dodajte znova.</translation>
     </message>
 </context>
 <context>
@@ -814,6 +830,10 @@ To lahko pomeni star, napačen ali ponarejen ključ. Uvozite ga le, če temu zau
     <message>
         <source>does not contain …</source>
         <translation>ne vsebuje …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Po besedilu šifriranih sporočil ni mogoče iskati. Najdete jih po pošiljatelju in po zadevi, če ni šifrirana tudi ta.</translation>
     </message>
 </context>
 <context>
@@ -2381,6 +2401,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>Odpri v koledarju</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Sporočila ni bilo mogoče pripraviti za posredovanje.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2969,6 +2993,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>Razširjeno iskanje</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Strežnik je preiskan. Na njem je še več zadetkov, ki niso bili naloženi.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Po besedilu šifriranih sporočil ni mogoče iskati. Najdete jih po pošiljatelju in po zadevi, če ni šifrirana tudi ta.</translation>
     </message>
 </context>
 </TS>

@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Răspunsul nu îl adaugă acolo; confirmați importul în aplicația de calendar.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Fiind o singură dată a unui eveniment repetat, răspunsul trebuie să menționeze acea dată.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Dacă vă deranjează, scoateți cealaltă intrare din acea asociere dintr-un sh
     <message>
         <source>Sending…</source>
         <translation>Se trimite…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Acest text provine dintr-un mesaj criptat, dar ciornele și șabloanele sunt salvate necriptate și pot fi copiate pe serverul de e-mail. Atingeți din nou pentru a salva oricum.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Subiectul era criptat în mesajul original. Trimis astfel, poate fi citit de alții. Modificați-l sau atingeți din nou Trimite pentru a-l trimite oricum.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Atașamentul „%1” nu mai poate fi citit. Eliminați-l sau adăugați-l din nou.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ Aceasta poate însemna o cheie veche, greșită sau falsificată. Importați doa
     <message>
         <source>does not contain …</source>
         <translation>nu conține …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Nu se poate căuta în textul mesajelor criptate. Acestea se găsesc după expeditor și după subiect, dacă nu este și acesta criptat.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Dacă butonul de mai sus nu răzbate, același lucru se poate face dintr-un term
         <source>Open in calendar</source>
         <translation>Deschide în calendar</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Mesajul nu a putut fi pregătit pentru redirecționare.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Dacă butonul de mai sus nu răzbate, același lucru se poate face dintr-un term
     <message>
         <source>Extended search</source>
         <translation>Căutare avansată</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Căutare pe server încheiată. Pe server există mai multe rezultate care nu au fost încărcate.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Nu se poate căuta în textul mesajelor criptate. Acestea se găsesc după expeditor și după subiect, dacă nu este și acesta criptat.</translation>
     </message>
 </context>
 </TS>

@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Ní chuireann an freagra ann í; deimhníonn tú an iompórtáil san aip féilire.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Ós rud é gur dáta amháin d&apos;imeacht athfhillteach é seo, ní mór don fhreagra an dáta sin a lua.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Má chuireann sé isteach ort, bain an iontráil eile as an nasc sin ó bhlaosc 
     <message>
         <source>Sending…</source>
         <translation>Á sheoladh…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>As teachtaireacht chriptithe a tháinig an téacs seo, ach stóráiltear dréachtaí agus teimpléid gan chriptiú agus d&apos;fhéadfaí iad a chóipeáil chuig an bhfreastalaí ríomhphoist. Tapáil arís chun é a shábháil mar sin féin.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Bhí an t-ábhar criptithe sa teachtaireacht bhunaidh. Má sheoltar mar seo é, beidh daoine eile in ann é a léamh. Athraigh é, nó tapáil Seol arís chun é a sheoladh mar sin féin.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Ní féidir an ceangaltán “%1” a léamh a thuilleadh. Bain é nó cuir leis arís é.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ D&apos;fhéadfadh sé sin eochair shean, mhícheart nó bhrionnaithe a chiallú.
     <message>
         <source>does not contain …</source>
         <translation>nach bhfuil ann …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Ní féidir téacs teachtaireachtaí criptithe a chuardach. Aimsítear iad de réir seoltóra, agus de réir ábhair mura bhfuil sé sin criptithe freisin.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Mura n-éiríonn leis an gcnaipe thuas, is féidir an rud céanna a dhéanamh ó
         <source>Open in calendar</source>
         <translation>Oscail san fhéilire</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Níorbh fhéidir an teachtaireacht a ullmhú le cur ar aghaidh.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Mura n-éiríonn leis an gcnaipe thuas, is féidir an rud céanna a dhéanamh ó
     <message>
         <source>Extended search</source>
         <translation>Cuardach breisithe</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Cuardaíodh an freastalaí. Tá tuilleadh torthaí ar an bhfreastalaí nár lódáladh.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Ní féidir téacs teachtaireachtaí criptithe a chuardach. Aimsítear iad de réir seoltóra, agus de réir ábhair mura bhfuil sé sin criptithe freisin.</translation>
     </message>
 </context>
 </TS>

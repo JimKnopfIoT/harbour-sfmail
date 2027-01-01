@@ -133,22 +133,28 @@ the body anyway.
 - **Forward** — the original goes along unchanged as a part of its own (HTML,
   embedded pictures and attachments as they were), after your own note; an
   encrypted message is forwarded decrypted and encrypted anew for the new
-  recipients, and sending it unencrypted asks twice
+  recipients, and sending it unencrypted asks twice, as does a subject that
+  was encrypted and would now go out readable. Inline PGP has no such original;
+  its decrypted text goes into the new message
 - **Search** (pull down in a mailbox) — the whole account, every folder, by
   sender, subject and message text; stored mail is searched as you type, the
   server only when you ask. The text of encrypted mail is not searchable, and a
   subject hidden by protected headers is only the placeholder to a search
 - **Extended search** (pull down on the search page) — conditions on sender,
-  recipient, subject and text, joined with "all" or "any" and each one
-  negatable, narrowed by accounts, a date range and attachments. The server is
-  asked only for what it understands; every hit is checked against the full
-  filter on the device
+  recipient, subject and text, joined with "all" or "any". All but the text can
+  be negated, and there can be one text condition. Narrowed by accounts, a date
+  range and attachments (known only once a message's structure has been
+  downloaded). The server is asked only for what it understands; everything but
+  the text is checked again on the device. Of a text search the server hands
+  over its newest 100 matches, so older ones may be missing
 - **Calendar invitations** — the event is shown above the text (title, time, place,
   organizer), can be accepted, accepted tentatively or declined, and handed to the
   calendar app. The answer goes out as the invited address, aliases included, after
   a dialog that names both ends. Answers are not encrypted; for an encrypted
-  invitation they leave out title, place and time. Another time is suggested by
-  ordinary mail
+  invitation they leave out title, place and time — except for a single date of
+  a repeating event, which has to be named. Another time is suggested by
+  ordinary mail. An invitation inside a signed-only S/MIME message that travels
+  as one piece is not recognised
 - **Select and copy** message text — press and hold the text; the selection goes
   to the clipboard, links included
 - Attachments (plain, PGP and S/MIME) with their size — **open with…** or
@@ -216,13 +222,16 @@ the body anyway.
   dumpable, so other programs cannot read its memory; after importing a key file
   you can have it securely deleted from the device; backups are passphrase-protected
   and the app reminds you to move them off-device
-- **Decrypted mail is not kept** — attachments you open or hand to another app are
-  written to a cache and to `~/Downloads/sfmail`, and both are emptied when the app
-  quits, or, if it was killed, the next time it starts. What stays on the device
-  is the encrypted message. A **draft** is the exception: it keeps the text you
-  are writing in the clear, also for a message you are going to encrypt, and it
-  is stored in the account's Drafts folder like any other draft. Attachments are
-  not kept in a draft
+- **Decrypted mail is not kept** — while a decrypted message is open, it and its
+  attachments lie unencrypted in the app's private folder and are removed when
+  you leave the message. What you open in another app is copied to
+  `~/Downloads/sfmail`. Both places are emptied when the app quits, or, if it was
+  killed, the next time it starts. What stays on the device is the encrypted
+  message, and the name of a verified signer for the message list. A **draft** or
+  **template** is the exception: it keeps its text and subject in the clear, also
+  for a message you are going to encrypt, and is stored like any other message.
+  If the text comes from an encrypted message, the app says so before it saves.
+  Attachments are not kept in either
 - **The debug log is off** by default. While you switch it on under *About*, it
   holds diagnostic output including your account address and attachment file
   names, is copied to the system journal, is capped in size, and is meant for
@@ -260,7 +269,7 @@ consulted — a certificate withdrawn by its authority still verifies here.
 
 The system `gpg` on the target devices is too old to read modern keyrings
 (`pubring.kbx` + `private-keys-v1.d`), so the app bundles a **maintained GnuPG
-2.5** stack (2.5.21, with current libgcrypt/libksba/libassuan) under its own
+2.5** stack (2.5.25, with current libgcrypt/libksba/libassuan) under its own
 prefix (`/usr/share/harbour-sfmail/gpg/…`). OpenPGP is driven through the
 GpgME++/QGpgME C++ bindings (gpgme 1.18) in the app's plugin (`SFMail.Gpg`, QML
 singleton `Gpg`); only S/MIME shells out to `gpgsm`/OpenSSL. The
@@ -311,18 +320,19 @@ The bundled GnuPG binaries are checked in under `stack/stage-modern-aarch64/` an
 `stack/stage-modern-armv7hl/` so the RPM builds out of the box. To rebuild the GnuPG
 stack from the upstream tarballs in `stack/src/`, see `stack/build-stack.sh`.
 
-LLM assisted development
-
 ## License
 
 **GPL-3.0-or-later** — see [`LICENSE`](LICENSE).
 
 The app bundles GnuPG and its libraries (GPL / LGPL) and an OpenSSL build
 (Apache 2.0). Their licenses, versions and corresponding upstream source are
-documented in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md); the source
-tarballs are included under `stack/src/`, with their SHA-256 digests recorded in
-`stack/build-stack.sh`, which also carries the build-time patches applied to
-them.
+documented in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). The source
+tarballs of GnuPG and its libraries are included under `stack/src/`, with their
+SHA-256 digests recorded in `stack/build-stack.sh`; the patches applied to them
+are in that script and in `stack/patches/`. The OpenSSL build is the operating
+system's own.
 
 The package carries `LICENSE` and `THIRD-PARTY-NOTICES.md`, and the app's
 *About* page names the licence and links to this repository.
+
+LLM assisted development

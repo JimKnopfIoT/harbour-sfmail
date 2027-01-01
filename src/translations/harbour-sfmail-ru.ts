@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Ответ не добавляет его туда; импорт подтверждается в приложении календаря.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Поскольку это отдельная дата повторяющегося события, в ответе должна быть указана эта дата.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>Отправка…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Этот текст взят из зашифрованного сообщения, но черновики и шаблоны хранятся незашифрованными и могут быть скопированы на почтовый сервер. Нажмите ещё раз, чтобы всё равно сохранить.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Тема в исходном сообщении была зашифрована. При такой отправке её смогут прочитать другие. Измените её или нажмите «Отправить» ещё раз, чтобы всё равно отправить.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Вложение «%1» больше не читается. Удалите его или добавьте заново.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>не содержит …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Поиск по тексту зашифрованных сообщений невозможен. Они находятся по отправителю, а по теме — если она тоже не зашифрована.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>Открыть в календаре</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Не удалось подготовить сообщение к пересылке.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>Расширенный поиск</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Поиск на сервере выполнен. На сервере есть и другие результаты, которые не были загружены.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Поиск по тексту зашифрованных сообщений невозможен. Они находятся по отправителю, а по теме — если она тоже не зашифрована.</translation>
     </message>
 </context>
 </TS>

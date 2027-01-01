@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>پاسخ دادن آن را در تقویم ثبت نمی‌کند؛ وارد کردن را در برنامهٔ تقویم تأیید می‌کنید.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>چون این یک تاریخ از رویدادی تکرارشونده است، پاسخ باید آن تاریخ را ذکر کند.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>در حال ارسال…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>این متن از پیامی رمزنگاری‌شده است، اما پیش‌نویس‌ها و الگوها بدون رمزنگاری ذخیره می‌شوند و ممکن است در سرور ایمیل کپی شوند. برای ذخیره در هر صورت، دوباره ضربه بزنید.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>موضوع در پیام اصلی رمزنگاری شده بود. اگر این‌گونه ارسال شود، دیگران می‌توانند آن را بخوانند. آن را تغییر دهید یا برای ارسال در هر صورت دوباره روی ارسال ضربه بزنید.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>پیوست «%1» دیگر قابل خواندن نیست. آن را حذف کنید یا دوباره اضافه کنید.</translation>
     </message>
 </context>
 <context>
@@ -802,6 +818,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>شامل نیست …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>متن پیام‌های رمزنگاری‌شده قابل جستجو نیست. این پیام‌ها بر اساس فرستنده پیدا می‌شوند، و بر اساس موضوع اگر موضوع نیز رمزنگاری نشده باشد.</translation>
     </message>
 </context>
 <context>
@@ -2357,6 +2377,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>باز کردن در تقویم</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>پیام برای هدایت آماده نشد.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2942,6 +2966,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>جستجوی پیشرفته</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>سرور جستجو شد. نتایج بیشتری در سرور هست که بارگیری نشده‌اند.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>متن پیام‌های رمزنگاری‌شده قابل جستجو نیست. این پیام‌ها بر اساس فرستنده پیدا می‌شوند، و بر اساس موضوع اگر موضوع نیز رمزنگاری نشده باشد.</translation>
     </message>
 </context>
 </TS>

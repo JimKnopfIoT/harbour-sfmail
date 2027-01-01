@@ -13,6 +13,11 @@
 #include <QTranslator>
 #include <QLocale>
 #include <QQmlContext>
+#include <QQmlEngine>
+#include <QQmlNetworkAccessManagerFactory>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QTimer>
 #include <atomic>
 #include <chrono>
@@ -147,6 +152,27 @@ static char g_plainDirs[3][512];
 // they hold its plaintext (gen-, import-, sign-, send-, verify- under this).
 static char g_smimeHome[512];
 
+class NoNetwork : public QNetworkAccessManager
+{
+public:
+    explicit NoNetwork(QObject *parent) : QNetworkAccessManager(parent)
+    { setNetworkAccessible(QNetworkAccessManager::NotAccessible); }
+protected:
+    QNetworkReply *createRequest(Operation op, const QNetworkRequest &req, QIODevice *data) override
+    {
+        const QString s = req.url().scheme().toLower();
+        if (s == QLatin1String("file") || s == QLatin1String("qrc") || s == QLatin1String("data"))
+            return QNetworkAccessManager::createRequest(op, req, data);
+        qWarning() << "[net] blocked a" << s << "request from the user interface";
+        return QNetworkAccessManager::createRequest(GetOperation, QNetworkRequest(QUrl(QStringLiteral("data:,"))));
+    }
+};
+class NoNetworkFactory : public QQmlNetworkAccessManagerFactory
+{
+public:
+    QNetworkAccessManager *create(QObject *parent) override { return new NoNetwork(parent); }
+};
+
 static void removeFlatDir(const char *dir)
 {
     DIR *d = opendir(dir);
@@ -181,7 +207,8 @@ static void purgeSmimeWork()
 
 static void purgePlainDirs()
 {
-    for (auto &dir : g_plainDirs) {
+    for (int i = 0; i < 3; ++i) {
+        const char *dir = g_plainDirs[i];
         if (!dir[0]) continue;
         DIR *d = opendir(dir);
         if (!d) continue;
@@ -189,7 +216,8 @@ static void purgePlainDirs()
             if (e->d_name[0] == '.') continue;
             char path[1024];
             snprintf(path, sizeof(path), "%s/%s", dir, e->d_name);
-            unlink(path);
+            // The caches (not the shared folder) hold one directory per message.
+            if (unlink(path) != 0 && i < 2) removeFlatDir(path);
         }
         closedir(d);
     }
@@ -638,6 +666,10 @@ int main(int argc, char *argv[])
 
     EmailUi *emailUi = new EmailUi(view.data(), view.data());
     view->rootContext()->setContextProperty(QStringLiteral("EmailUi"), emailUi);
+    // No page loads anything from the network; the last word on that belongs
+    // here and not to a filter over a stranger's HTML.
+    static NoNetworkFactory noNetwork;
+    view->engine()->setNetworkAccessManagerFactory(&noNetwork);
     view->setSource(SailfishApp::pathTo(QStringLiteral("qml/harbour-sfmail.qml")));
     emailUi->registerService();
     view->showFullScreen();

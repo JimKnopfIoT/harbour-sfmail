@@ -81,7 +81,7 @@ while test $# -gt 0; do
 	exit 0
 	;;
     --modversion|--version)
-      echo "1.8.0"
+      echo "1.9.3"
       exit 0
       ;;
     --api-version)
@@ -126,7 +126,7 @@ if test "$echo_cflags" = "yes"; then
     fi
     tmp=""
     for i in $includes $cflags; do
-       if echo "$tmp" | fgrep -v -- "$i" >/dev/null; then
+       if echo "$tmp" | /usr/bin/grep -F -v -- "$i" >/dev/null; then
            tmp="$tmp $i"
        fi
     done
@@ -140,7 +140,7 @@ if test "$echo_libs" = "yes"; then
     fi
     tmp=""
     for i in $libdirs $libs; do
-       if echo "$tmp" | fgrep -v -- "$i" >/dev/null; then
+       if echo "$tmp" | /usr/bin/grep -F -v -- "$i" >/dev/null; then
            tmp="$tmp $i"
        fi
     done

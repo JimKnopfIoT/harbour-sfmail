@@ -180,6 +180,12 @@ public:
     // The decrypted PGP/MIME entity of the last decrypt, written to the plaintext
     // cache for forwarding it unchanged; returns the path ("" if none) and clears it.
     Q_INVOKABLE QString takeLastOriginal();
+    // A copy of such an entity for a composer, which outlives what the page
+    // does with its own. "" on failure.
+    Q_INVOKABLE QString copyOriginal(const QString &path);
+    // Remove decrypted content from the device: the directory this file lies
+    // in, if it is one of ours (plaincache.h). Called when its page goes.
+    Q_INVOKABLE void dropPlaintext(const QString &path);
     // A stored (unencrypted) message put back together as one MIME entity and
     // written to the plaintext cache, for forwarding it unchanged. "" while any
     // of its parts is not on the device.
@@ -198,8 +204,10 @@ public:
     Q_INVOKABLE QString exportInvite(int messageId, const QString &entityPath);
     // Answer the organizer. partstat: ACCEPTED | TENTATIVE | DECLINED; attendee
     // is the invited address, and the sender of the answer. Result via
-    // sendFinished().
+    // sendFinished(). shownOrganizer is the address the user saw and agreed to;
+    // nothing goes out if the invitation names another one.
     Q_INVOKABLE void sendInviteReply(int messageId, const QString &entityPath,
+                                     const QString &shownOrganizer,
                                      int accountId, const QString &attendee,
                                      const QString &fromAlias, const QString &partstat,
                                      const QString &subject, const QString &bodyText,
@@ -247,7 +255,7 @@ public:
     // CLEAN 1-click import (mirrors the S/MIME sender-cert flow): inspect a public
     // key WITHOUT importing, stash it, and report it via keyImportCandidate() so the
     // UI can warn about revoked/expired keys or a conflicting key already stored for
-    // the same address. The user then confirms with importPendingKey(). Never
+    // the same address. The user then confirms with importPendingKey(token). Never
     // auto-imports. inspectKeyForImport takes armored text; the *File variant reads
     // a key file (armored or binary).
     Q_INVOKABLE void inspectKeyForImport(const QString &armored, const QString &senderEmail = QString());
@@ -259,8 +267,9 @@ public:
     // match yes/no) so the user can verify and decide (importPendingKey()).
     // Result/no-result via keyFetchFinished(); progress via keyFetchStarted().
     Q_INVOKABLE void resolveMissingKey(const QString &wantedKeyId, const QString &email);
-    // Import the key stashed by resolveMissingKey() after a keyMismatch().
-    Q_INVOKABLE void importPendingKey();
+    // Import a key the user was shown: the token comes with keyCandidate() or
+    // keyImportCandidate() and names exactly those bytes.
+    Q_INVOKABLE void importPendingKey(const QString &token);
 
     // --- crypto (may block briefly) ---------------------------------------
     // Inline-PGP encrypt (+ optional sign). passphrase is only needed when
@@ -397,7 +406,7 @@ public:
     Q_INVOKABLE int saveTemplate(int accountId, const QString &subject,
                                  const QStringList &to, const QStringList &cc,
                                  const QStringList &bcc, const QString &body,
-                                 const QString &cryptoKind, bool encrypt, bool sign);
+                                 const QString &options);   // as for saveDraft()
     Q_INVOKABLE QVariantMap templateInfo(int messageId);
     // List the account's templates directly from the store (id + subject + crypto
     // choice), independent of the folder-list UI. The FolderListModel does not
@@ -412,11 +421,12 @@ public:
     // the SAME proven path as send/templates (self-built RFC2822 + fromRfc2822 +
     // heap-leak). The native EmailMessage.saveDraft() uses incremental QMF setters
     // that intermittently crash on POP3 (first save) — the class the send path
-    // already avoids. Reuse templateInfo(id) to read a draft back for editing.
+    // already avoids. options, space separated: pgp|smime, encrypt, sign,
+    // from-encrypted, subject-protected. Reuse templateInfo(id) to read a draft back for editing.
     Q_INVOKABLE int saveDraft(int accountId, const QString &subject,
                               const QStringList &to, const QStringList &cc,
                               const QStringList &bcc, const QString &body,
-                              const QString &cryptoKind, bool encrypt, bool sign);
+                              const QString &options);
     // Remove a draft after it was sent or replaced (local only).
     Q_INVOKABLE bool deleteDraft(int messageId);
 
@@ -470,9 +480,9 @@ signals:
     // this message used IS this key (its primary or an encryption subkey); false
     // means the address publishes a DIFFERENT key than the message used.
     void keyCandidate(const QString &foundKeyId, const QString &foundUids,
-                      bool matchesUsedKey, const QString &foundFpr);
+                      bool matchesUsedKey, const QString &foundFpr, const QString &token);
     // A public key from a message awaits the user's import decision. info carries:
-    // keyId, fpr, uids, emails, created, expires, algo, bits, revoked, expired,
+    // token (for importPendingKey), keyId, fpr, uids, emails, created, expires, algo, bits, revoked, expired,
     // valid, inKeyring (exact key already present), conflicts (a list of maps
     // {fpr,keyId,uid,email,revoked,expired} for DIFFERENT keys already stored for
     // the same address), and — when a sender address was given —
@@ -576,8 +586,8 @@ private:
 
     QNetworkAccessManager *m_nam = nullptr;
     int m_blPending = 0;
-    QByteArray m_pendingKeyArmored;   // a "different" key awaiting user import
-    QString m_pendingKeyId;
+    QString stashKey(const QByteArray &data);
+    QHash<QString, QByteArray> m_pendingKeys;   // keys shown to the user, by token
     QDateTime m_sizeLimitUntil;       // MIME size caps ignored until this time
     QVariantMap m_lastProtectedHeaders;   // protected headers of the last decrypt
     QString m_lastDecryptedHtml;          // HTML body of the last decrypt (see takeLastHtml)

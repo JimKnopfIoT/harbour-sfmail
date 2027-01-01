@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Vastamine ei lisa seda sinna; importimise kinnitad kalendrirakenduses.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Kuna tegemist on korduva sündmuse ühe kuupäevaga, peab vastus seda kuupäeva nimetama.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Kui see häirib, eemaldage teine kirje sellest seosest root-kestast. See on puht
     <message>
         <source>Sending…</source>
         <translation>Saatmine…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>See tekst pärineb krüpteeritud kirjast, kuid mustandid ja mallid salvestatakse krüpteerimata ning need võidakse kopeerida meiliserverisse. Siiski salvestamiseks puuduta uuesti.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Teema oli algses kirjas krüpteeritud. Nii saadetuna saavad teised seda lugeda. Muuda seda või puuduta siiski saatmiseks uuesti nuppu Saada.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Manust „%1“ ei saa enam lugeda. Eemalda see või lisa uuesti.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ See võib tähendada vana, valet või võltsitud võtit. Impordi ainult siis, ku
     <message>
         <source>does not contain …</source>
         <translation>ei sisalda …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Krüpteeritud kirjade tekstist ei saa otsida. Need leitakse saatja järgi ning teema järgi, kui ka teema pole krüpteeritud.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Kui ülalolev nupp kohale ei jõua, saab sedasama teha terminalist:</translation
         <source>Open in calendar</source>
         <translation>Ava kalendris</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Kirja ei õnnestunud edastamiseks ette valmistada.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Kui ülalolev nupp kohale ei jõua, saab sedasama teha terminalist:</translation
     <message>
         <source>Extended search</source>
         <translation>Laiendatud otsing</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Serverist otsitud. Serveris on veel vasteid, mida ei laaditud.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Krüpteeritud kirjade tekstist ei saa otsida. Need leitakse saatja järgi ning teema järgi, kui ka teema pole krüpteeritud.</translation>
     </message>
 </context>
 </TS>

@@ -93,6 +93,7 @@ Page {
         return ""
     }
 
+    property string _candidateToken: ""   // names the key shown, see importPendingKey()
     Connections {
         target: Gpg
         onImportFinished: {
@@ -106,6 +107,7 @@ Page {
         // decide. We NEVER import automatically (security).
         onKeyCandidate: {
             page._candidatePending = true
+            page._candidateToken = token
             page._candidateOk = matchesUsedKey
             var who = "0x" + foundKeyId + (foundUids ? "  (" + foundUids + ")" : "")
             var fp = foundFpr ? "\nFingerprint: " + foundFpr : ""
@@ -195,7 +197,7 @@ Page {
                 visible: page._candidatePending
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: page._candidateOk ? qsTr("Import this key") : qsTr("Import anyway")
-                onClicked: { page._candidatePending = false; Gpg.importPendingKey() }
+                onClicked: { page._candidatePending = false; Gpg.importPendingKey(page._candidateToken) }
             }
 
             // Format

@@ -35,6 +35,28 @@ Page {
     // it without encryption needs a second, deliberate tap.
     property bool fromEncrypted: false
     property bool _plainSendWarned: false
+    // The subject was readable only inside the encryption. Only OpenPGP/MIME
+    // can keep it there; every other way puts it on the envelope.
+    property bool subjectProtected: false
+    property bool _subjectWarned: false
+    property bool _storeWarned: false
+    // A warning counts for the message as it was then; another way of sending it
+    // is a new decision.
+    function _forgetSendWarnings() { page._plainSendWarned = false; page._subjectWarned = false }
+    onCryptoKindChanged: page._forgetSendWarnings()
+    // Drafts and templates are kept unencrypted.
+    function _storeWarning() {
+        if (!(page.fromEncrypted || page.subjectProtected) || page._storeWarned) return false
+        page._storeWarned = true
+        status.text = qsTr("This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.")
+        status.error = true
+        return true
+    }
+    // The forwarded original is this page's own copy.
+    Component.onDestruction: {
+        for (var i = 0; i < attachmentsPrefill.length; ++i)
+            if (attachmentsPrefill[i].entity) Gpg.dropPlaintext("" + attachmentsPrefill[i].path)
+    }
     // Which crypto the Encrypt/Sign buttons use: "pgp" or "smime". A REPLY fixes it
     // to match the received mail (cryptoKindFixed=true); a NEW mail lets the user
     // pick (only when S/MIME is enabled — the rare both-available case).
@@ -312,6 +334,8 @@ Page {
     function _loadTemplate(id) {
         var t = Gpg.templateInfo(id)
         if (!t) return
+        if (t.fromEncrypted) page.fromEncrypted = true
+        if (t.subjectProtected) page.subjectProtected = true
         subjectField.text = ("" + (t.subject || ""))
         bodyField.text = ("" + (t.body || ""))
         // Rebuild the recipient rows from the template.
@@ -331,15 +355,23 @@ Page {
         page._recomputeCrypto()
     }
 
+    // What a draft or template remembers besides its text.
+    function _storeOptions() {
+        return [page.cryptoKind, encryptSwitch.checked ? "encrypt" : "",
+                signSwitch.checked ? "sign" : "",
+                page.fromEncrypted ? "from-encrypted" : "",
+                page.subjectProtected ? "subject-protected" : ""].join(" ")
+    }
+
     // Save the current message as a reusable template (stays in the Templates
     // folder until actively deleted; not consumed on use, unlike a draft).
     function _saveTemplate() {
         if (page._acctId() <= 0) { status.text = qsTr("Choose an account"); status.error = true; return }
+        if (page._storeWarning()) return
         var acct = page._acctId()
         var id = Gpg.saveTemplate(acct, subjectField.text,
                                   _recipsByKind("to"), _recipsByKind("cc"), _bccList(),
-                                  bodyField.text, page.cryptoKind,
-                                  encryptSwitch.checked, signSwitch.checked)
+                                  bodyField.text, page._storeOptions())
         status.error = (id === 0)
         status.text = (id > 0) ? qsTr("Saved as template") : qsTr("Could not save the template")
     }
@@ -425,6 +457,21 @@ Page {
             return
         }
 
+        if (page.subjectProtected && !page._subjectWarned
+                && !(encryptSwitch.checked && page.cryptoKind === "pgp" && formatCombo.currentIndex === 0)) {
+            page._subjectWarned = true
+            status.text = qsTr("The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.")
+            status.error = true
+            return
+        }
+        // Nothing may go out without something the list above still shows.
+        for (var a = 0; a < attModel.count; ++a) {
+            if (Gpg.fileExists("" + attModel.get(a).path)) continue
+            status.text = qsTr("The attachment “%1” cannot be read any more. Remove it or add it again.").arg(attModel.get(a).name)
+            status.error = true
+            return
+        }
+
         // S/MIME path (when this is an S/MIME reply or the user picked S/MIME).
         if (page.cryptoKind === "smime" && (encryptSwitch.checked || signSwitch.checked)) {
             _sendSmime(to, cc); return
@@ -502,6 +549,7 @@ Page {
             status.error = true
             return
         }
+        if (page._storeWarning()) return
         var acct = page._acctId()
         // Save via the plugin (self-built RFC2822 + heap), NOT the native
         // EmailMessage.saveDraft(): the native incremental-QMF path intermittently
@@ -510,8 +558,8 @@ Page {
         // subject, body and the crypto choice are.
         var id = Gpg.saveDraft(acct, subjectField.text,
                                _recipsByKind("to"), _recipsByKind("cc"), _bccList(),
-                               bodyField.text, page.cryptoKind,
-                               encryptSwitch.checked, signSwitch.checked)
+                               bodyField.text,
+                               page._storeOptions())
         if (id === 0) { status.text = qsTr("Could not save the draft"); status.error = true; return }
         // _closeComposer removes the old draft when we were editing one.
         _closeComposer()
@@ -598,15 +646,14 @@ Page {
 
     function _dispatchSign(to, cc, signFpr, passphrase) {
         var bcc = _bccList()
+        if (formatCombo.currentIndex === 1 && attModel.count > 0) {
+            status.text = qsTr("Inline PGP cannot carry attachments — use PGP/MIME.")
+            status.error = true; return
+        }
         busy.running = true; page._sending = true
         status.error = false; status.text = qsTr("Signing & sending…")
         if (formatCombo.currentIndex === 1) {
             // Inline clearsign — text only.
-            if (attModel.count > 0) {
-                busy.running = false
-                status.text = qsTr("Inline PGP cannot carry attachments — use PGP/MIME.")
-                status.error = true; return
-            }
             page._inlineTo = to; page._inlineCc = cc; page._inlineBcc = bcc
             Gpg.clearSign(bodyField.text, signFpr, passphrase)   // → onEncryptFinished
         } else {
@@ -961,7 +1008,7 @@ Page {
                     id: encryptSwitch
                     width: parent.width / 2
                     text: qsTr("Encrypt")
-                    onCheckedChanged: page._recomputeCrypto()
+                    onCheckedChanged: { page._forgetSendWarnings(); page._recomputeCrypto() }
                 }
                 TextSwitch {
                     id: signSwitch

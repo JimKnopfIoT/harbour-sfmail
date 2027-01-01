@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Odpowiedź nie dodaje go tam; import potwierdzasz w aplikacji kalendarza.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Ponieważ jest to pojedynczy termin wydarzenia cyklicznego, odpowiedź musi podawać jego datę.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Jeśli to przeszkadza, usuń drugi wpis z tego przypisania z powłoki roota. To 
     <message>
         <source>Sending…</source>
         <translation>Wysyłanie…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Ten tekst pochodzi z zaszyfrowanej wiadomości, ale szkice i szablony są zapisywane bez szyfrowania i mogą zostać skopiowane na serwer poczty. Dotknij ponownie, aby mimo to zapisać.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Temat był zaszyfrowany w oryginalnej wiadomości. Wysłany w ten sposób będzie mógł być odczytany przez innych. Zmień go lub dotknij ponownie Wyślij, aby mimo to wysłać.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Załącznika „%1” nie można już odczytać. Usuń go lub dodaj ponownie.</translation>
     </message>
 </context>
 <context>
@@ -810,6 +826,10 @@ Może to oznaczać klucz stary, błędny lub podrobiony. Importuj tylko wtedy, g
     <message>
         <source>does not contain …</source>
         <translation>nie zawiera …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Nie można przeszukiwać treści zaszyfrowanych wiadomości. Można je znaleźć po nadawcy oraz po temacie, o ile on też nie jest zaszyfrowany.</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2393,10 @@ Gdyby przycisk powyżej nie zadziałał, to samo można zrobić z terminala:</tr
         <source>Open in calendar</source>
         <translation>Otwórz w kalendarzu</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Nie udało się przygotować wiadomości do przekazania.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2960,6 +2984,14 @@ Gdyby przycisk powyżej nie zadziałał, to samo można zrobić z terminala:</tr
     <message>
         <source>Extended search</source>
         <translation>Wyszukiwanie zaawansowane</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Przeszukano serwer. Na serwerze są dalsze wyniki, których nie pobrano.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Nie można przeszukiwać treści zaszyfrowanych wiadomości. Można je znaleźć po nadawcy oraz po temacie, o ile on też nie jest zaszyfrowany.</translation>
     </message>
 </context>
 </TS>

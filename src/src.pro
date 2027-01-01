@@ -2,7 +2,7 @@ TARGET = harbour-sfmail
 
 # dbus: we serve com.jolla.email.ui so that a tap on a new-mail notification
 # opens SF-Mail instead of the stock client (see src/emailui.h).
-QT += quick qml gui dbus
+QT += quick qml gui dbus network
 CONFIG += sailfishapp sailfishapp_i18n
 
 # Bilingual: English is the source (all qsTr). German is shipped as a .qm and

@@ -64,7 +64,7 @@ while test $# -gt 0; do
 	    output="$output $exec_prefix"
 	    ;;
         --modversion|--version)
-            echo "1.61"
+            echo "1.62"
 	    exit 0
 	    ;;
 	--variable=*)
@@ -73,7 +73,7 @@ while test $# -gt 0; do
 		exec_prefix) echo "$exec_prefix" ;;
 		host) echo "aarch64-unknown-linux-gnu" ;;
 		mtcflags) echo "" ;;
-		mtlibs) echo "-pthread";;
+		mtlibs) echo "-lpthread";;
 	    esac
 	    exit 0
 	    ;;
@@ -86,7 +86,7 @@ while test $# -gt 0; do
 	--libs)
 	    output="$output -L${libdir} -lgpg-error"
             if test $mt = yes ; then
-                output="$output -pthread"
+                output="$output -lpthread"
             fi
 	    ;;
         --host)

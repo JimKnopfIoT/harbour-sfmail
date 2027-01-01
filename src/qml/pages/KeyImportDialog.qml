@@ -5,7 +5,7 @@ import SFMail.Gpg 1.0
 // Confirm a 1-click PGP key import. The key was already inspected by the plugin
 // (Gpg.inspectKeyForImport) and stashed; we only show what it is and warn about
 // revoked/expired keys or a conflicting key already stored for the same address.
-// Accepting imports the stashed key via Gpg.importPendingKey() — we NEVER import
+// Accepting imports the stashed key via its token — we NEVER import
 // without this explicit confirmation (mirrors the S/MIME sender-cert flow).
 Dialog {
     id: dialog
@@ -32,7 +32,7 @@ Dialog {
         return out
     }
 
-    onAccepted: Gpg.importPendingKey()
+    onAccepted: Gpg.importPendingKey("" + info.token)
 
     SilicaFlickable {
         anchors.fill: parent

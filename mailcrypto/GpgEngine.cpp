@@ -3,6 +3,8 @@
 #include "qmfstorepath.h"
 #include "backupfile.h"
 #include "mimeheader.h"
+#include "mimeread.h"
+#include "plaincache.h"
 #include "icalendar.h"
 #include <qmailnamespace.h>
 
@@ -312,13 +314,8 @@ static void writeIfChanged(const QString &path, const QByteArray &content)
     }
 }
 
-// Where decrypted content is put down so the UI can show or hand it on. Both
-// are caches, not storage: whatever is in them is plaintext of somebody's mail.
-static QString decryptedCacheDir()
-{
-    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-           + QStringLiteral("/decrypted");
-}
+// Copies handed to other apps. Like the plaintext caches (plaincache.h) this is
+// no storage: whatever is in it is plaintext of somebody's mail.
 static QString stagingDir()
 {
     QString dir = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
@@ -352,18 +349,12 @@ static void ensureStagingDir()
 // every app holding the Downloads permission, and nothing else ever cleans it.
 void GpgEngine::purgePlaintextCaches()
 {
-    int n = 0;
-    const QStringList dirs = QStringList() << decryptedCacheDir()
-                                           << (QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-                                               + QStringLiteral("/smime-decrypted"))
-                                           << stagingDir();
-    for (const QString &d : dirs) {
-        QDir dd(d);
-        if (!dd.exists()) continue;
-        for (const QString &f : dd.entryList(QDir::Files | QDir::Hidden)) {
-            if (QFile::remove(dd.filePath(f))) ++n;
-        }
-    }
+    int n = plainCacheClear(plainCacheBase(false)) + plainCacheClear(plainCacheBase(true));
+    // Files only: this folder lies in the user's Downloads, a directory in it
+    // is not ours.
+    QDir staged(stagingDir());
+    for (const QString &f : staged.entryList(QDir::Files | QDir::Hidden))
+        if (QFile::remove(staged.filePath(f))) ++n;
     // The purge takes the indexer markers with it (they are files like any
     // other); put them back before the next attachment is staged.
     ensureStagingDir();
@@ -1078,9 +1069,20 @@ QString GpgEngine::stageForOpen(const QString &cachePathOrUrl,
     base = base.section('/', -1).section('\\', -1);   // basename only — no traversal
     if (base.isEmpty()) base = QStringLiteral("attachment");
 
-    const QString target = dir + QStringLiteral("/") + base;
-    if (QFileInfo::exists(target)) QFile::remove(target);   // refresh, don't duplicate
-    if (!QFile::copy(src, target)) return QString();
+    // The same file again is not copied twice; another one of the same name gets a
+    // number, since a viewer may still have the first one open.
+    QString target = dir + QStringLiteral("/") + base;
+    if (QFileInfo::exists(target)) {
+        QFile a(src), b(target);
+        if (a.size() == b.size() && a.open(QIODevice::ReadOnly) && b.open(QIODevice::ReadOnly)) {
+            bool same = true;
+            while (same && !a.atEnd()) same = a.read(1 << 20) == b.read(1 << 20);
+            if (!same) target = plainCacheUnique(dir, base);
+        } else {
+            target = plainCacheUnique(dir, base);
+        }
+    }
+    if (!QFileInfo::exists(target) && !QFile::copy(src, target)) return QString();
     // This copy leaves our sandbox so another app can open it; it is removed
     // again when this session ends (see purgePlaintextCaches).
     // The private decrypted cache is owner-only (0600); make the staged copy
@@ -1117,7 +1119,8 @@ bool GpgEngine::fileExists(const QString &pathOrUrl) const
 {
     QString p = pathOrUrl;
     if (p.startsWith(QStringLiteral("file://"))) p = p.mid(7);
-    return !p.isEmpty() && QFileInfo::exists(p);
+    const QFileInfo fi(p);
+    return !p.isEmpty() && fi.isFile() && fi.isReadable();
 }
 
 // Where the store keeps this message's raw RFC 2822 file (defined further down,
@@ -1126,6 +1129,15 @@ static QString messageFilePath(int messageId);
 static QString unfoldHeaders(const QByteArray &header);
 static QString headerValue(const QString &unfolded, const QString &name);
 static QString headerParam(const QString &unfolded, const QString &name, const QString &param);
+
+// A part the server lists with zero bytes. There is nothing to fetch for it and
+// the framework never does; waiting for its file would wait for ever. The size
+// is written into the skeleton's disposition when the structure is read.
+static bool declaredEmpty(const QString &unfoldedHeader)
+{
+    return headerParamStrict(unfoldedHeader, QStringLiteral("content-disposition"),
+                             QStringLiteral("size")) == QLatin1String("0");
+}
 
 // Does every leaf of this message carry its content?
 //
@@ -1149,10 +1161,8 @@ static bool mimeLeavesPresent(const QByteArray &mime, const QString &loc,
 {
     if (depth > 12) return false;
 
-    int sep = mime.indexOf("\r\n\r\n"); int seplen = 4;
-    if (sep < 0) { sep = mime.indexOf("\n\n"); seplen = 2; }
-    const QByteArray header = sep >= 0 ? mime.left(sep) : mime;
-    const QByteArray body   = sep >= 0 ? mime.mid(sep + seplen) : QByteArray();
+    QByteArray header, body;
+    splitEntity(mime, &header, &body);
 
     const QString h = unfoldHeaders(header);
     const QString ctype = headerValue(h, QStringLiteral("content-type"))
@@ -1164,22 +1174,7 @@ static bool mimeLeavesPresent(const QByteArray &mime, const QString &loc,
         const QString bnd = headerParam(h, QStringLiteral("content-type"),
                                         QStringLiteral("boundary"));
         if (bnd.isEmpty()) return false;
-        const QByteArray delim = "--" + bnd.toUtf8();
-        QList<QByteArray> chunks;
-        QByteArray cur;
-        bool started = false;
-        for (const QByteArray &lineRaw : body.split('\n')) {
-            QByteArray line = lineRaw;
-            if (line.endsWith('\r')) line.chop(1);
-            if (line.startsWith(delim)) {
-                if (started && !cur.isEmpty()) chunks.append(cur);
-                cur.clear();
-                started = true;
-                if (line == delim + "--") break;   // closing delimiter
-                continue;
-            }
-            if (started) { cur.append(lineRaw); cur.append('\n'); }
-        }
+        const QList<QByteArray> chunks = mimeChunks(body, bnd);
         if (chunks.isEmpty()) return false;   // structure known, nothing in it
         bool all = true;
         for (int i = 0; i < chunks.size(); ++i) {
@@ -1192,7 +1187,7 @@ static bool mimeLeavesPresent(const QByteArray &mime, const QString &loc,
     }
 
     ++(*leaves);
-    bool haveBody = !body.trimmed().isEmpty();
+    bool haveBody = !body.trimmed().isEmpty() || declaredEmpty(h);
     if (!haveBody && !loc.isEmpty() && !partsDir.isEmpty())
         haveBody = QFileInfo(partsDir + QLatin1Char('/') + loc).size() > 0;
     const bool present = haveBody && !partial;
@@ -1657,8 +1652,10 @@ static void showKeyInfo(const QByteArray &armored, QStringList *keyIds, QString 
             const GpgME::Subkey &sk = sks[i];
             const QString k = QString::fromUtf8(sk.keyID() ? sk.keyID() : "");
             if (!k.isEmpty()) keyIds->append(k.toUpper());
-            if (i == 0 && primaryFpr->isEmpty() && sk.fingerprint())
-                *primaryFpr = QString::fromUtf8(sk.fingerprint()).toUpper();
+            // Every key in the block: importing takes all of them.
+            if (i == 0 && sk.fingerprint())
+                *primaryFpr += (primaryFpr->isEmpty() ? QString() : QStringLiteral(", "))
+                               + QString::fromUtf8(sk.fingerprint()).toUpper();
         }
         for (const GpgME::UserID &u : key.userIDs())
             if (u.id() && *u.id()) us << QString::fromUtf8(u.id());
@@ -1685,9 +1682,7 @@ void GpgEngine::resolveMissingKey(const QString &wantedKeyId, const QString &ema
         bool matches = false;
         for (const QString &id : ids)
             if (id.compare(wanted, Qt::CaseInsensitive) == 0) { matches = true; break; }
-        m_pendingKeyArmored = data;
-        m_pendingKeyId = primary;
-        emit keyCandidate(primary, uids, matches, fpr);
+        emit keyCandidate(primary, uids, matches, fpr, stashKey(data));
     };
 
     auto tryEmail = [this, wanted, em, present]() {
@@ -1712,11 +1707,25 @@ void GpgEngine::resolveMissingKey(const QString &wantedKeyId, const QString &ema
     });
 }
 
-void GpgEngine::importPendingKey()
+// What was looked at is kept under a token the dialog hands back. A single
+// "pending" slot was overwritten by whatever was found last — a keyserver answer
+// arriving late, say — and the user then confirmed one key and got another.
+QString GpgEngine::stashKey(const QByteArray &data)
 {
-    if (m_pendingKeyArmored.isEmpty()) { emit keyFetchFinished(false, QStringLiteral("Nothing to import.")); return; }
-    const QByteArray a = m_pendingKeyArmored;
-    m_pendingKeyArmored.clear();
+    const QString token = QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());
+    if (m_pendingKeys.size() > 16) m_pendingKeys.clear();
+    m_pendingKeys.insert(token, data);
+    return token;
+}
+
+void GpgEngine::importPendingKey(const QString &token)
+{
+    const QByteArray a = m_pendingKeys.value(token);
+    if (a.isEmpty()) {
+        emit importFinished(false, 0, QStringLiteral("This key is no longer at hand. Please look it up again."));
+        emit keyFetchFinished(false, QStringLiteral("This key is no longer at hand. Please look it up again."));
+        return;
+    }
     importKeyText(QString::fromUtf8(a));   // emits importFinished + keysChanged
     emit keyFetchFinished(true, QStringLiteral("The other key was imported."));
 }
@@ -1924,8 +1933,7 @@ void GpgEngine::inspectKeyForImport(const QString &armored, const QString &sende
     info[QStringLiteral("valid")] = !info.value(QStringLiteral("revoked")).toBool()
                                  && !info.value(QStringLiteral("expired")).toBool();
 
-    m_pendingKeyArmored = raw;
-    m_pendingKeyId = info.value(QStringLiteral("keyId")).toString();
+    info[QStringLiteral("token")] = stashKey(raw);
     emit keyImportCandidate(info);
 }
 
@@ -2168,328 +2176,7 @@ void GpgEngine::clearSign(const QString &text, const QString &signFingerprint,
         emit encryptFinished(false, QString(), err);
 }
 
-// --- MIME parsing for the decrypted PGP/MIME payload -----------------------
-
-static QByteArray decodeQuotedPrintable(const QByteArray &in)
-{
-    QByteArray out;
-    for (int i = 0; i < in.size(); ++i) {
-        char c = in.at(i);
-        if (c == '=' && i + 2 < in.size()) {
-            if (in.at(i + 1) == '\r' && in.at(i + 2) == '\n') { i += 2; continue; }  // soft break
-            if (in.at(i + 1) == '\n') { i += 1; continue; }
-            bool ok = false;
-            int v = in.mid(i + 1, 2).toInt(&ok, 16);
-            if (ok) { out.append(char(v)); i += 2; continue; }
-        }
-        out.append(c);
-    }
-    return out;
-}
-
-// Unfold RFC 822 headers: join continuation lines (those starting with WS) onto
-// the previous line, so each logical header is one string.
-static QString unfoldHeaders(const QByteArray &header)
-{
-    QString h = QString::fromUtf8(header);
-    h.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
-    const QStringList raw = h.split('\n');
-    QStringList logical;
-    for (const QString &line : raw) {
-        if ((line.startsWith(' ') || line.startsWith('\t')) && !logical.isEmpty())
-            logical.last() += QStringLiteral(" ") + line.trimmed();
-        else
-            logical.append(line);
-    }
-    return logical.join('\n');
-}
-
-// Return the raw value of a header (everything after "Name:" up to newline),
-// case-insensitive on the name. "" if absent.
-static QString headerValue(const QString &unfolded, const QString &name)
-{
-    for (const QString &line : unfolded.split('\n')) {
-        int c = line.indexOf(':');
-        if (c < 0) continue;
-        if (line.left(c).trimmed().compare(name, Qt::CaseInsensitive) == 0)
-            return line.mid(c + 1).trimmed();
-    }
-    return QString();
-}
-
-// Extract a parameter (e.g. boundary, filename, name, charset) from a header
-// value, handling quoted and unquoted forms. "" if absent.
-// RFC 2047 encoded words ("=?utf-8?Q?...?=") appear wherever a header carries
-// non-ASCII text — including an attachment's file name. Undecoded they reach
-// the user as gibberish and, worse, become the name of a file written to disk.
-// Adjacent encoded words are joined without the whitespace between them, as the
-// standard requires.
-static QString decodeEncodedWords(const QString &in)
-{
-    if (!in.contains(QStringLiteral("=?"))) return in;
-    QString out;
-    int pos = 0;
-    bool lastWasWord = false;
-    while (pos < in.length()) {
-        const int start = in.indexOf(QStringLiteral("=?"), pos);
-        if (start < 0) { out += in.mid(pos); break; }
-        // charset ? encoding ? text ?=
-        const int q1 = in.indexOf(QLatin1Char('?'), start + 2);
-        const int q2 = q1 > 0 ? in.indexOf(QLatin1Char('?'), q1 + 1) : -1;
-        const int end = q2 > 0 ? in.indexOf(QStringLiteral("?="), q2 + 1) : -1;
-        if (q1 < 0 || q2 != q1 + 2 || end < 0) {          // not a well-formed word
-            out += in.mid(pos, start - pos + 2);
-            pos = start + 2;
-            lastWasWord = false;
-            continue;
-        }
-        const QString between = in.mid(pos, start - pos);
-        // Whitespace BETWEEN two encoded words is separator, not content.
-        if (!(lastWasWord && between.trimmed().isEmpty())) out += between;
-
-        const QString charset = in.mid(start + 2, q1 - start - 2);
-        const QChar enc = in.at(q1 + 1).toUpper();
-        const QByteArray raw = in.mid(q2 + 1, end - q2 - 1).toLatin1();
-        QByteArray bytes;
-        if (enc == QLatin1Char('B')) {
-            bytes = QByteArray::fromBase64(raw);
-        } else if (enc == QLatin1Char('Q')) {
-            for (int i = 0; i < raw.size(); ++i) {
-                const char c = raw.at(i);
-                if (c == '_') { bytes.append(' '); }
-                else if (c == '=' && i + 2 < raw.size()) {
-                    bool ok = false;
-                    const int v = raw.mid(i + 1, 2).toInt(&ok, 16);
-                    if (ok) { bytes.append(char(v)); i += 2; }
-                    else bytes.append(c);
-                } else bytes.append(c);
-            }
-        } else {
-            out += in.mid(start, end + 2 - start);        // unknown encoding: verbatim
-            pos = end + 2;
-            lastWasWord = true;
-            continue;
-        }
-        QTextCodec *codec = QTextCodec::codecForName(charset.toLatin1());
-        out += codec ? codec->toUnicode(bytes) : QString::fromUtf8(bytes);
-        pos = end + 2;
-        lastWasWord = true;
-    }
-    return out;
-}
-
-static QString headerParam(const QString &unfolded, const QString &name, const QString &param)
-{
-    const QString val = headerValue(unfolded, name);
-    if (val.isEmpty()) return QString();
-    const QString needle = param.toLower() + QStringLiteral("=");
-    const QString low = val.toLower();
-    int p = low.indexOf(needle);
-    if (p < 0) return QString();
-    QString rest = val.mid(p + needle.length()).trimmed();
-    if (rest.startsWith('"')) {
-        int e = rest.indexOf('"', 1);
-        return decodeEncodedWords(e > 0 ? rest.mid(1, e - 1) : rest.mid(1));
-    }
-    int e = rest.length();
-    for (int k = 0; k < rest.length(); ++k)
-        if (rest[k] == ';' || rest[k].isSpace()) { e = k; break; }
-    return decodeEncodedWords(rest.left(e));
-}
-
-struct MimeAttachment {
-    QString name;
-    QString mimeType;
-    QByteArray data;
-    bool inlineImage = false;
-};
-
-// Size limits (anti memory-bomb DoS). A crafted message can't make us allocate
-// unboundedly: oversized parts are skipped before decoding, and we stop once the
-// running total / part count is reached. Tunable knobs — raise if you routinely
-// receive bigger attachments.
-static const qint64 kMaxPartBytes  = 64LL * 1024 * 1024;   // per part (encoded)
-static const qint64 kMaxTotalBytes = 128LL * 1024 * 1024;  // all parts together
-static const int    kMaxParts      = 256;                   // number of leaves
-static const int    kMaxTextBytes  = 8 * 1024 * 1024;       // readable text body
-
-struct MimeBudget { qint64 total = 0; int parts = 0; bool truncated = false; bool unlimited = false; };
-
-// Recursively walk a MIME tree, collecting readable text and every leaf that is
-// not inline body text (attachments, images). Best-effort, defensive on depth
-// AND size (budget) so a malicious or huge message cannot exhaust memory.
-static void walkMime(const QByteArray &mime, QString *textOut,
-                     QList<MimeAttachment> *atts, int depth, MimeBudget *budget)
-{
-    if (depth > 12) return;
-    if (!budget->unlimited && (budget->parts >= kMaxParts || budget->total >= kMaxTotalBytes)) {
-        budget->truncated = true;
-        return;
-    }
-    int sep = mime.indexOf("\r\n\r\n"); int seplen = 4;
-    if (sep < 0) { sep = mime.indexOf("\n\n"); seplen = 2; }
-    const QByteArray header = sep >= 0 ? mime.left(sep) : mime;
-    const QByteArray body   = sep >= 0 ? mime.mid(sep + seplen) : QByteArray();
-
-    const QString h = unfoldHeaders(header);
-    const QString ctypeFull = headerValue(h, QStringLiteral("content-type"));
-    const QString ctype = ctypeFull.section(';', 0, 0).trimmed().toLower();
-    const QString cte = headerValue(h, QStringLiteral("content-transfer-encoding")).toLower();
-    const QString cdisp = headerValue(h, QStringLiteral("content-disposition")).toLower();
-
-    if (ctype.startsWith(QStringLiteral("multipart/"))) {
-        QString bnd = headerParam(h, QStringLiteral("content-type"), QStringLiteral("boundary"));
-        if (bnd.isEmpty()) return;
-        const QByteArray delim = "--" + bnd.toUtf8();
-        // Split the body into parts on lines that begin with the boundary.
-        QList<QByteArray> chunks;
-        QByteArray cur;
-        bool started = false;
-        for (const QByteArray &lineRaw : body.split('\n')) {
-            QByteArray line = lineRaw;
-            if (line.endsWith('\r')) line.chop(1);
-            if (line.startsWith(delim)) {
-                if (started && !cur.isEmpty()) chunks.append(cur);
-                cur.clear();
-                started = true;
-                if (line == delim + "--") break;  // closing delimiter
-                continue;
-            }
-            if (started) { cur.append(lineRaw); cur.append('\n'); }
-        }
-        const QString subtype = ctype.mid(QStringLiteral("multipart/").length());
-        if (subtype == QStringLiteral("alternative")) {
-            // Prefer the text/plain alternative; fall back to the first part.
-            int chosen = -1;
-            for (int i = 0; i < chunks.size(); ++i) {
-                const QString ch = QString::fromUtf8(chunks[i].left(400)).toLower();
-                if (ch.contains(QStringLiteral("text/plain"))) { chosen = i; break; }
-            }
-            if (chosen < 0 && !chunks.isEmpty()) chosen = 0;
-            if (chosen >= 0) walkMime(chunks[chosen], textOut, atts, depth + 1, budget);
-        } else {
-            for (const QByteArray &ch : chunks) {
-                if (!budget->unlimited && (budget->parts >= kMaxParts || budget->total >= kMaxTotalBytes)) {
-                    budget->truncated = true;
-                    break;
-                }
-                walkMime(ch, textOut, atts, depth + 1, budget);
-            }
-        }
-        return;
-    }
-
-    // Leaf part. Guard on the ENCODED size BEFORE decoding, so an oversized part
-    // never gets allocated/decoded at all (base64 decodes to ≤ the encoded size).
-    if (!budget->unlimited && body.size() > kMaxPartBytes) { budget->truncated = true; return; }
-
-    QByteArray decoded = body;
-    if (cte.contains(QStringLiteral("quoted-printable"))) decoded = decodeQuotedPrintable(body);
-    else if (cte.contains(QStringLiteral("base64")))      decoded = QByteArray::fromBase64(body);
-
-    budget->parts += 1;
-    budget->total += decoded.size();
-
-    QString filename = headerParam(h, QStringLiteral("content-disposition"), QStringLiteral("filename"));
-    if (filename.isEmpty())
-        filename = headerParam(h, QStringLiteral("content-type"), QStringLiteral("name"));
-    const bool isAttachment = cdisp.contains(QStringLiteral("attachment")) || !filename.isEmpty();
-
-    if (!isAttachment && ctype == QStringLiteral("text/plain")) {
-        if (budget->unlimited || textOut->size() < kMaxTextBytes) {
-            if (!textOut->isEmpty()) textOut->append(QStringLiteral("\n"));
-            textOut->append(QString::fromUtf8(decoded));
-        } else budget->truncated = true;
-    } else if (!isAttachment && ctype.isEmpty()) {
-        // No content-type on a leaf: treat as plain text.
-        if (budget->unlimited || textOut->size() < kMaxTextBytes) {
-            if (!textOut->isEmpty()) textOut->append(QStringLiteral("\n"));
-            textOut->append(QString::fromUtf8(decoded));
-        } else budget->truncated = true;
-    } else if (!isAttachment && ctype == QStringLiteral("text/html")) {
-        // Keep HTML only if there was no plain alternative at all.
-        if (textOut->isEmpty()) {
-            QString s = QString::fromUtf8(decoded);
-            s.remove(QRegExp(QStringLiteral("<[^>]*>")));
-            textOut->append(s.trimmed());
-        }
-    } else {
-        // Attachment / inline image / any non-text leaf.
-        MimeAttachment a;
-        a.mimeType = ctype.isEmpty() ? QStringLiteral("application/octet-stream") : ctype;
-        a.name = filename;
-        a.data = decoded;
-        a.inlineImage = cdisp.contains(QStringLiteral("inline")) && a.mimeType.startsWith(QStringLiteral("image/"));
-        atts->append(a);
-    }
-}
-
-// The HTML body of a decrypted MIME entity: the first text/html leaf that is
-// not an attachment, decoded per its transfer encoding and charset. walkMime
-// keeps the plain alternative for reading; this is what the "simple HTML" view
-// shows, so a decrypted mail gets the same choice as an unencrypted one.
-static QString firstHtmlPart(const QByteArray &mime, int depth, bool unlimited)
-{
-    if (depth > 12) return QString();
-    int sep = mime.indexOf("\r\n\r\n"); int seplen = 4;
-    if (sep < 0) { sep = mime.indexOf("\n\n"); seplen = 2; }
-    const QByteArray header = sep >= 0 ? mime.left(sep) : mime;
-    const QByteArray body   = sep >= 0 ? mime.mid(sep + seplen) : QByteArray();
-    const QString h = unfoldHeaders(header);
-    const QString ctype = headerValue(h, QStringLiteral("content-type")).section(';', 0, 0).trimmed().toLower();
-
-    if (ctype.startsWith(QStringLiteral("multipart/"))) {
-        const QString bnd = headerParam(h, QStringLiteral("content-type"), QStringLiteral("boundary"));
-        if (bnd.isEmpty()) return QString();
-        const QByteArray delim = "--" + bnd.toUtf8();
-        QByteArray cur;
-        bool started = false;
-        for (const QByteArray &lineRaw : body.split('\n')) {
-            QByteArray line = lineRaw;
-            if (line.endsWith('\r')) line.chop(1);
-            if (line.startsWith(delim)) {
-                if (started && !cur.isEmpty()) {
-                    const QString found = firstHtmlPart(cur, depth + 1, unlimited);
-                    if (!found.isEmpty()) return found;
-                }
-                cur.clear();
-                started = true;
-                if (line == delim + "--") break;
-                continue;
-            }
-            if (started) { cur.append(lineRaw); cur.append('\n'); }
-        }
-        return QString();
-    }
-
-    if (ctype != QStringLiteral("text/html")) return QString();
-    const QString cdisp = headerValue(h, QStringLiteral("content-disposition")).toLower();
-    if (cdisp.contains(QStringLiteral("attachment"))) return QString();
-    if (!unlimited && body.size() > kMaxTextBytes) return QString();
-    const QString cte = headerValue(h, QStringLiteral("content-transfer-encoding")).toLower();
-    QByteArray decoded = body;
-    if (cte.contains(QStringLiteral("quoted-printable"))) decoded = decodeQuotedPrintable(body);
-    else if (cte.contains(QStringLiteral("base64")))      decoded = QByteArray::fromBase64(body);
-    const QByteArray charset = headerParam(h, QStringLiteral("content-type"), QStringLiteral("charset"))
-                                   .trimmed().toLatin1();
-    QTextCodec *codec = charset.isEmpty() ? nullptr : QTextCodec::codecForName(charset);
-    return codec ? codec->toUnicode(decoded) : QString::fromUtf8(decoded);
-}
-
 // Sanitize a proposed attachment filename to a safe basename.
-static QString safeName(const QString &name, int idx, const QString &mimeType)
-{
-    QString n = name;
-    n.replace('/', '_').replace('\\', '_');
-    n = n.section('/', -1);
-    if (n.trimmed().isEmpty()) {
-        QString ext = mimeType.section('/', 1, 1);
-        if (ext.isEmpty()) ext = QStringLiteral("bin");
-        n = QStringLiteral("attachment-%1.%2").arg(idx).arg(ext);
-    }
-    return n;
-}
-
 void GpgEngine::decryptMimeFile(const QString &pathOrUrl, const QString &passphrase)
 {
     m_lastDecryptedHtml.clear();
@@ -2570,64 +2257,32 @@ void GpgEngine::decryptMimeFile(const QString &pathOrUrl, const QString &passphr
         }
     }
 
-    walkMime(out, &text, &atts, 0, &budget);
-    m_lastDecryptedHtml = firstHtmlPart(out, 0, budget.unlimited);
+    text = readMime(out, &atts, &budget);
+    m_lastDecryptedHtml = htmlBodyOf(out, 0, budget.unlimited);
     if (budget.truncated) {
         text.append(QStringLiteral("\n\n[Some content was skipped because it exceeded the size limit.]"));
         emit oversizedContent();   // let the UI offer a one-time "load without limit"
     }
 
-    // Write decrypted attachments into a fresh private cache so QML can open
-    // them. Cleared each time to avoid accumulating plaintext on disk.
-    const QString cacheDir = decryptedCacheDir();
-    QDir cd(cacheDir);
-    if (cd.exists())
-        for (const QString &old : cd.entryList(QDir::Files))
-            cd.remove(old);
-    QDir().mkpath(cacheDir);
+    // A directory of this decrypt's own (see plaincache.h): the page that shows
+    // the message removes it when it goes.
+    const QString cacheDir = plainCacheNew(plainCacheBase(false));
 
-    QVariantList attList;
-    for (int i = 0; i < atts.size(); ++i) {
-        const MimeAttachment &a = atts[i];
-        const QString name = safeName(a.name, i, a.mimeType);
-        // Two parts may carry the same file name; without a unique target the
-        // second would silently replace the first and both list entries would
-        // point at the same content.
-        QString outPath = cacheDir + QStringLiteral("/") + name;
-        if (QFileInfo::exists(outPath)) {
-            QString stem = name, ext;
-            const int dot = name.lastIndexOf(QLatin1Char('.'));
-            if (dot > 0) { stem = name.left(dot); ext = name.mid(dot); }
-            for (int n = 1; n < 1000; ++n) {
-                outPath = cacheDir + QStringLiteral("/") + stem + QStringLiteral("-%1").arg(n) + ext;
-                if (!QFileInfo::exists(outPath)) break;
-            }
-        }
-        QFile af(outPath);
-        bool written = false;
-        if (af.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-            af.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
-            written = (af.write(a.data) == a.data.size()) && af.flush();
-            af.close();
-        }
-        if (!written) { QFile::remove(outPath); continue; }
-        QVariantMap m;
-        m[QStringLiteral("name")] = QFileInfo(outPath).fileName();
-        m[QStringLiteral("mimeType")] = a.mimeType;
-        m[QStringLiteral("path")] = outPath;
-        m[QStringLiteral("url")] = QStringLiteral("file://") + outPath;
-        m[QStringLiteral("isImage")] = a.mimeType.startsWith(QStringLiteral("image/"));
-        m[QStringLiteral("size")] = a.data.size();
-        attList.append(m);
-        qWarning() << "[mime] decrypted attachment" << name << a.mimeType << a.data.size() << "bytes";
+    int unwritten = 0;
+    const QVariantList attList = storeAttachments(atts, cacheDir, &unwritten);
+
+    // The decrypted entity itself, for "forward": it goes out unchanged. Beside
+    // the attachments, under a name none of them has.
+    if (!cacheDir.isEmpty()) {
+        const QString original = plainCacheUnique(cacheDir, QStringLiteral("original.eml.part"));
+        if (plainCacheWrite(original, asEntity(out))) m_lastDecryptedOriginal = original;
     }
-
-    // The decrypted entity itself, for "forward": it goes out unchanged.
-    m_lastDecryptedOriginal = writeForwardFile(cacheDir, out);
+    if (unwritten > 0)
+        text.append(QStringLiteral("\n\n[%1 attachment(s) could not be written to the device.]").arg(unwritten));
     qWarning() << "[gpg] decrypted PGP/MIME:" << attList.size() << "attachment(s), signature"
                << (sig.value(QStringLiteral("status")).toString().isEmpty()
                    ? QStringLiteral("none") : sig.value(QStringLiteral("status")).toString());
-    emit decryptMimeFinished(true, text.trimmed(), signedBy, attList, sig, QString());
+    emit decryptMimeFinished(true, text, signedBy, attList, sig, QString());
 }
 
 QString GpgEngine::takeLastHtml()
@@ -2698,7 +2353,8 @@ static QByteArray toCrlf(const QByteArray &in)
 // envelope — naming anyone. Recipients that implement the draft display them;
 // the parameter protected-headers="v1" is what marks the entity, and clients
 // that don't know it ignore the extra fields.
-static QByteArray buildInnerMime(const QString &bodyText, const QVariantList &attachments, qint64 stamp,
+// Empty when an attachment cannot be read; *unreadable then names it.
+static QByteArray buildInnerMime(const QString &bodyText, const QVariantList &attachments, QString *unreadable,
                                  const QByteArray &protectedHeaders = QByteArray())
 {
     const QByteArray CRLF = "\r\n";
@@ -2729,39 +2385,7 @@ static QByteArray buildInnerMime(const QString &bodyText, const QVariantList &at
     m += toCrlf(bodyText.toUtf8());
     if (!m.endsWith(CRLF)) m += CRLF;
 
-    // attachment parts (base64, 76-char wrapped)
-    for (const QVariant &v : attachments) {
-        const QVariantMap a = v.toMap();
-        QString path = a.value(QStringLiteral("path")).toString();
-        if (path.isEmpty()) path = a.value(QStringLiteral("url")).toString();
-        if (path.startsWith(QStringLiteral("file://"))) path = path.mid(7);
-        if (a.value(QStringLiteral("entity")).toBool()) {
-            // A forwarded original: carried as it is, not as a file attachment.
-            if (!appendVerbatimEntity(&m, bnd, path))
-                qWarning() << "[mime] send: cannot read forwarded message" << path;
-            continue;
-        }
-        QFile af(path);
-        if (!af.open(QIODevice::ReadOnly)) {
-            qWarning() << "[mime] send: cannot read attachment" << path;
-            continue;
-        }
-        const QByteArray data = af.readAll();
-        af.close();
-        QByteArray name = a.value(QStringLiteral("name")).toString().toUtf8();
-        if (name.isEmpty()) name = QFileInfo(path).fileName().toUtf8();
-        QByteArray mime = a.value(QStringLiteral("mimeType")).toString().toUtf8();
-        name = mimeSafeName(name);           // see mimeheader.h
-        mime = mimeSafeType(mime);
-
-        m += "--" + bnd + CRLF;
-        m += "Content-Type: " + mime + "; name=\"" + name + "\"" + CRLF;
-        m += "Content-Transfer-Encoding: base64" + CRLF;
-        m += "Content-Disposition: attachment; filename=\"" + name + "\"" + CRLF;
-        m += CRLF;
-        const QByteArray b64 = data.toBase64();
-        for (int i = 0; i < b64.size(); i += 76) { m += b64.mid(i, 76); m += CRLF; }
-    }
+    if (!appendAttachments(&m, bnd, attachments, unreadable)) return QByteArray();
     m += "--" + bnd + "--" + CRLF;
     return m;
 }
@@ -2812,10 +2436,8 @@ static bool rebuildStoredEntity(const QByteArray &mime, const QString &loc, cons
                                 int depth, QByteArray *out)
 {
     if (depth > 12) return false;
-    int sep = mime.indexOf("\r\n\r\n"); int seplen = 4;
-    if (sep < 0) { sep = mime.indexOf("\n\n"); seplen = 2; }
-    const QByteArray header = sep >= 0 ? mime.left(sep) : mime;
-    const QByteArray body   = sep >= 0 ? mime.mid(sep + seplen) : QByteArray();
+    QByteArray header, body;
+    splitEntity(mime, &header, &body);
 
     const QString h = unfoldHeaders(header);
     if (!headerValue(h, QStringLiteral("x-qmf-internal-partial-content")).isEmpty()) return false;
@@ -2848,22 +2470,8 @@ static bool rebuildStoredEntity(const QByteArray &mime, const QString &loc, cons
     if (ctype.startsWith(QStringLiteral("multipart/"))) {
         const QString bnd = headerParam(h, QStringLiteral("content-type"), QStringLiteral("boundary"));
         if (bnd.isEmpty()) return false;
+        const QList<QByteArray> chunks = mimeChunks(body, bnd);
         const QByteArray delim = "--" + bnd.toUtf8();
-        QList<QByteArray> chunks;
-        QByteArray cur;
-        bool started = false;
-        for (const QByteArray &lineRaw : body.split('\n')) {
-            QByteArray line = lineRaw;
-            if (line.endsWith('\r')) line.chop(1);
-            if (line.startsWith(delim)) {
-                if (started && !cur.isEmpty()) chunks.append(cur);
-                cur.clear();
-                started = true;
-                if (line == delim + "--") break;
-                continue;
-            }
-            if (started) { cur.append(lineRaw); cur.append('\n'); }
-        }
         if (chunks.isEmpty()) return false;
         QByteArray m = hdrOut + "\r\n";
         for (int i = 0; i < chunks.size(); ++i) {
@@ -2884,13 +2492,16 @@ static bool rebuildStoredEntity(const QByteArray &mime, const QString &loc, cons
     if (!inl.trimmed().isEmpty()) {
         encoded = toCrlf(inl) + "\r\n";            // still in its transfer encoding
     } else {
-        if (loc.isEmpty() || partsDir.isEmpty()) return false;
-        QFile pf(partsDir + QLatin1Char('/') + loc);
-        if (!pf.open(QIODevice::ReadOnly)) return false;
-        const QByteArray data = pf.readAll();
-        pf.close();
-        if (data.isEmpty()) return false;
-        if (cte.contains(QStringLiteral("base64"))) {
+        // The file first: the size in the header may be the sender's word.
+        QByteArray data;
+        if (!loc.isEmpty() && !partsDir.isEmpty()) {
+            QFile pf(partsDir + QLatin1Char('/') + loc);
+            if (pf.open(QIODevice::ReadOnly)) data = pf.readAll();
+        }
+        if (data.isEmpty() && !declaredEmpty(h)) return false;
+        if (data.isEmpty()) {
+            encoded = "\r\n";
+        } else if (cte.contains(QStringLiteral("base64"))) {
             const QByteArray b64 = data.toBase64();
             for (int i = 0; i < b64.size(); i += 76) encoded += b64.mid(i, 76) + "\r\n";
         } else if (cte.contains(QStringLiteral("quoted-printable"))) {
@@ -2918,10 +2529,29 @@ QString GpgEngine::stageOriginalForForward(int messageId)
         qWarning() << "[fwd] message" << messageId << "is not complete on the device";
         return QString();
     }
-    const QString out = writeForwardFile(decryptedCacheDir(), entity);
+    const QString dir = plainCacheNew(plainCacheBase(false));
+    QString out = dir.isEmpty() ? QString() : dir + QStringLiteral("/original.eml.part");
+    if (!out.isEmpty() && !plainCacheWrite(out, entity)) { plainCacheDrop(out); out.clear(); }
     qWarning() << "[fwd] staged message" << messageId << entity.size() << "bytes"
                << (out.isEmpty() ? "FAILED" : "");
     return out;
+}
+
+QString GpgEngine::copyOriginal(const QString &path)
+{
+    QFile f(path);
+    if (path.isEmpty() || !f.open(QIODevice::ReadOnly)) return QString();
+    const QByteArray data = f.readAll();
+    const QString dir = plainCacheNew(plainCacheBase(false));
+    if (dir.isEmpty()) return QString();
+    const QString out = dir + QStringLiteral("/original.eml.part");
+    if (data.size() != f.size() || !plainCacheWrite(out, data)) { plainCacheDrop(out); QDir().rmdir(dir); return QString(); }
+    return out;
+}
+
+void GpgEngine::dropPlaintext(const QString &path)
+{
+    plainCacheDrop(path);
 }
 
 QString GpgEngine::takeLastOriginal()
@@ -2944,10 +2574,8 @@ static int findCalendarPart(const QByteArray &mime, const QString &loc, const QS
                             int depth, bool filesToo, QByteArray *out)
 {
     if (depth > 12) return 0;
-    int sep = mime.indexOf("\r\n\r\n"); int seplen = 4;
-    if (sep < 0) { sep = mime.indexOf("\n\n"); seplen = 2; }
-    const QByteArray header = sep >= 0 ? mime.left(sep) : mime;
-    const QByteArray body   = sep >= 0 ? mime.mid(sep + seplen) : QByteArray();
+    QByteArray header, body;
+    splitEntity(mime, &header, &body);
     const QString h = unfoldHeaders(header);
     const QString ctype = headerValue(h, QStringLiteral("content-type"))
                           .section(';', 0, 0).trimmed().toLower();
@@ -2955,28 +2583,13 @@ static int findCalendarPart(const QByteArray &mime, const QString &loc, const QS
     if (ctype.startsWith(QStringLiteral("multipart/"))) {
         const QString bnd = headerParam(h, QStringLiteral("content-type"), QStringLiteral("boundary"));
         if (bnd.isEmpty()) return 0;
-        const QByteArray delim = "--" + bnd.toUtf8();
-        QByteArray cur;
-        bool started = false;
         int index = 0, best = 0;
-        for (const QByteArray &lineRaw : body.split('\n')) {
-            QByteArray line = lineRaw;
-            if (line.endsWith('\r')) line.chop(1);
-            if (line.startsWith(delim)) {
-                if (started && !cur.isEmpty()) {
-                    ++index;
-                    const QString child = (loc.isEmpty() ? QString() : loc + QLatin1Char('.'))
-                                          + QString::number(index);
-                    const int r = findCalendarPart(cur, child, partsDir, depth + 1, filesToo, out);
-                    if (r == 2) return 2;
-                    best = qMax(best, r);
-                }
-                cur.clear();
-                started = true;
-                if (line == delim + "--") break;
-                continue;
-            }
-            if (started) { cur.append(lineRaw); cur.append('\n'); }
+        for (const QByteArray &part : mimeChunks(body, bnd)) {
+            const QString child = (loc.isEmpty() ? QString() : loc + QLatin1Char('.'))
+                                  + QString::number(++index);
+            const int r = findCalendarPart(part, child, partsDir, depth + 1, filesToo, out);
+            if (r == 2) return 2;
+            best = qMax(best, r);
         }
         return best;
     }
@@ -3074,17 +2687,14 @@ QString GpgEngine::exportInvite(int messageId, const QString &entityPath)
 {
     QByteArray ics;
     if (loadCalendarPart(messageId, entityPath, &ics) != 2) return QString();
-    const QString dir = decryptedCacheDir();
-    QDir().mkpath(dir);
-    QFile f(dir + QStringLiteral("/invitation-%1.ics").arg(messageId));
-    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) return QString();
-    f.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
-    const bool ok = f.write(ics) == ics.size() && f.flush();
-    f.close();
-    return ok ? f.fileName() : QString();
+    const QString dir = plainCacheNew(plainCacheBase(false));
+    if (dir.isEmpty()) return QString();
+    const QString out = dir + QStringLiteral("/invitation.ics");
+    return plainCacheWrite(out, ics) ? out : QString();
 }
 
 void GpgEngine::sendInviteReply(int messageId, const QString &entityPath,
+                                const QString &shownOrganizer,
                                 int accountId, const QString &attendee,
                                 const QString &fromAlias, const QString &partstat,
                                 const QString &subject, const QString &bodyText, bool discreet)
@@ -3102,19 +2712,22 @@ void GpgEngine::sendInviteReply(int messageId, const QString &entityPath,
             emit sendFinished(false, QStringLiteral("The invitation names no organizer who could be answered."));
             return;
         }
+        // The user agreed to an answer to the address the dialog showed.
+        if (organizer.compare(shownOrganizer, Qt::CaseInsensitive) != 0) {
+            emit sendFinished(false, QStringLiteral("The invitation is not the one that was shown."));
+            return;
+        }
         const QMailAccountId accId(static_cast<quint64>(accountId));
         const QString fromAddr = fromAlias.isEmpty()
                 ? QMailAccount(accId).fromAddress().toString() : fromAlias;
-        // The title is the stranger's text and ends up in a header.
-        const QString subj = subject.simplified().remove(QRegularExpression(QStringLiteral("[\\x00-\\x1f\\x7f]")));
         const QByteArray bnd = mimeBoundary();
         QString domain = attendee.section('@', -1).trimmed();
         if (domain.isEmpty()) domain = QStringLiteral("localhost");
 
         QByteArray rfc;
-        rfc += "From: " + fromAddr.toUtf8() + "\r\n";
-        rfc += "To: " + organizer.toUtf8() + "\r\n";
-        rfc += "Subject: " + subj.toUtf8() + "\r\n";
+        rfc += "From: " + mimeHeaderText(fromAddr) + "\r\n";
+        rfc += "To: " + mimeHeaderText(organizer) + "\r\n";
+        rfc += "Subject: " + mimeHeaderText(subject) + "\r\n";
         rfc += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
         rfc += "Message-ID: <" + QByteArray::number(QDateTime::currentMSecsSinceEpoch())
              + "." + QByteArray::number(answer.size()) + "c@" + domain.toUtf8() + ">\r\n";
@@ -3152,19 +2765,23 @@ void GpgEngine::sendPlainMime(int accountId, const QString &subject,
                               const QStringList &bcc, const QString &bodyText,
                               const QVariantList &attachments, const QString &fromAlias)
 {
-    const qint64 stamp = QDateTime::currentMSecsSinceEpoch();
-    const QByteArray inner = buildInnerMime(bodyText, attachments, stamp);
+    QString unreadable;
+    const QByteArray inner = buildInnerMime(bodyText, attachments, &unreadable);
+    if (inner.isEmpty()) {
+        emit sendFinished(false, QStringLiteral("\"%1\" cannot be read any more. Nothing was sent.").arg(unreadable));
+        return;
+    }
     const bool hasAtt = !attachments.isEmpty();
     QTimer::singleShot(0, this, [this, accountId, subject, to, cc, bcc, inner, hasAtt, fromAlias]() {
         const QMailAccountId accId(static_cast<quint64>(accountId));
         QMailAccount account(accId);
         const QString fromAddr = fromAlias.isEmpty() ? account.fromAddress().toString() : fromAlias;
         QByteArray rfc;
-        rfc += "From: " + fromAddr.toUtf8() + "\r\n";
-        rfc += "To: " + to.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-        if (!cc.isEmpty())  rfc += "Cc: " + cc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-        if (!bcc.isEmpty()) rfc += "Bcc: " + bcc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-        rfc += "Subject: " + subject.toUtf8() + "\r\n";
+        rfc += "From: " + mimeHeaderText(fromAddr) + "\r\n";
+        rfc += "To: " + mimeHeaderText(to) + "\r\n";
+        if (!cc.isEmpty())  rfc += "Cc: " + mimeHeaderText(cc) + "\r\n";
+        if (!bcc.isEmpty()) rfc += "Bcc: " + mimeHeaderText(bcc) + "\r\n";
+        rfc += "Subject: " + mimeHeaderText(subject) + "\r\n";
         rfc += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
         QString fromDomain = fromAddr.section('@', 1).trimmed();
         if (fromDomain.isEmpty()) fromDomain = QStringLiteral("localhost");
@@ -3209,14 +2826,18 @@ void GpgEngine::sendPgpMime(int accountId, const QString &subject,
     const QString fromAddr = fromAlias.isEmpty()
             ? QMailAccount(accIdForHdrs).fromAddress().toString() : fromAlias;
     QByteArray prot;
-    if (!fromAddr.isEmpty()) prot += "From: " + fromAddr.toUtf8() + "\r\n";
-    if (!to.isEmpty())       prot += "To: " + to.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    if (!cc.isEmpty())       prot += "Cc: " + cc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    if (!subject.isEmpty())  prot += "Subject: " + subject.toUtf8() + "\r\n";
+    if (!fromAddr.isEmpty()) prot += "From: " + mimeHeaderText(fromAddr) + "\r\n";
+    if (!to.isEmpty())       prot += "To: " + mimeHeaderText(to) + "\r\n";
+    if (!cc.isEmpty())       prot += "Cc: " + mimeHeaderText(cc) + "\r\n";
+    if (!subject.isEmpty())  prot += "Subject: " + mimeHeaderText(subject) + "\r\n";
     prot += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
 
-    const qint64 stamp = QDateTime::currentMSecsSinceEpoch();
-    const QByteArray inner = buildInnerMime(bodyText, attachments, stamp, prot);
+    QString unreadable;
+    const QByteArray inner = buildInnerMime(bodyText, attachments, &unreadable, prot);
+    if (inner.isEmpty()) {
+        emit sendFinished(false, QStringLiteral("\"%1\" cannot be read any more. Nothing was sent.").arg(unreadable));
+        return;
+    }
 
     // 2. Encrypt it once per audience. Everyone named in one ciphertext can be
     //    read off it (one PKESK packet per recipient key, key id in the clear),
@@ -3316,16 +2937,16 @@ void GpgEngine::finishPgpMimeSend(int accountId, const QString &subject,
         // through a different code path; afterwards we only touch metadata.
         const QByteArray boundary = mimeBoundary();
         QByteArray rfc;
-        rfc += "From: " + fromAddr.toUtf8() + "\r\n";
+        rfc += "From: " + mimeHeaderText(fromAddr) + "\r\n";
         // Defensive: a message with no To at all scores with spam filters. Blind
         // copies are addressed to their own recipient (see sendPgpMime), so this
         // placeholder is not normally reached.
         if (to.isEmpty() && cc.isEmpty())
             rfc += "To: undisclosed-recipients:;\r\n";
         else
-            rfc += "To: " + to.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-        if (!cc.isEmpty())  rfc += "Cc: " + cc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-        if (!bcc.isEmpty()) rfc += "Bcc: " + bcc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
+            rfc += "To: " + mimeHeaderText(to) + "\r\n";
+        if (!cc.isEmpty())  rfc += "Cc: " + mimeHeaderText(cc) + "\r\n";
+        if (!bcc.isEmpty()) rfc += "Bcc: " + mimeHeaderText(bcc) + "\r\n";
         // The real subject travels INSIDE the encryption (protected headers, see
         // buildInnerMime); outside stands the placeholder other clients use too.
         // Otherwise the one header that often says more than the body would ride
@@ -3869,8 +3490,12 @@ void GpgEngine::signPgpMime(int accountId, const QString &subject,
         emit sendFinished(false, QStringLiteral("No signing key."));
         return;
     }
-    const qint64 stamp = QDateTime::currentMSecsSinceEpoch();
-    QByteArray inner = buildInnerMime(bodyText, attachments, stamp);
+    QString unreadable;
+    QByteArray inner = buildInnerMime(bodyText, attachments, &unreadable);
+    if (inner.isEmpty()) {
+        emit sendFinished(false, QStringLiteral("\"%1\" cannot be read any more. Nothing was sent.").arg(unreadable));
+        return;
+    }
     // The CRLF that terminates the inner entity belongs to the MIME boundary
     // delimiter, NOT to the signed body (RFC 1847/3156). Drop exactly one trailing
     // CRLF, then sign those canonical bytes; the verifier reconstructs the same.
@@ -3905,11 +3530,11 @@ void GpgEngine::finishSignedMimeSend(int accountId, const QString &subject,
 
     const QByteArray boundary = mimeBoundary();
     QByteArray rfc;
-    rfc += "From: " + fromAddr.toUtf8() + "\r\n";
-    rfc += "To: " + to.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    if (!cc.isEmpty())  rfc += "Cc: " + cc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    if (!bcc.isEmpty()) rfc += "Bcc: " + bcc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    rfc += "Subject: " + subject.toUtf8() + "\r\n";
+    rfc += "From: " + mimeHeaderText(fromAddr) + "\r\n";
+    rfc += "To: " + mimeHeaderText(to) + "\r\n";
+    if (!cc.isEmpty())  rfc += "Cc: " + mimeHeaderText(cc) + "\r\n";
+    if (!bcc.isEmpty()) rfc += "Bcc: " + mimeHeaderText(bcc) + "\r\n";
+    rfc += "Subject: " + mimeHeaderText(subject) + "\r\n";
     rfc += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
     QString fromDomain = fromAddr.section('@', 1).trimmed();
     if (fromDomain.isEmpty()) fromDomain = QStringLiteral("localhost");
@@ -4528,10 +4153,28 @@ int GpgEngine::templatesFolderId(int accountId, bool create)
     return 1;
 }
 
+// What the composer has to know again when a draft or template is opened: the
+// crypto choice, and whether it holds content that came encrypted (sending that
+// in the clear still wants a second, deliberate tap then).
+static void storeComposeOptions(QMailMessage *m, const QString &options)
+{
+    const QStringList opts = options.split(QLatin1Char(' '), QString::SkipEmptyParts);
+    auto flag = [&opts](const char *o) {
+        return opts.contains(QLatin1String(o)) ? QStringLiteral("1") : QStringLiteral("0");
+    };
+    m->setCustomField(QStringLiteral("sfmail-crypto"),
+                      opts.contains(QStringLiteral("smime")) ? QStringLiteral("smime") : QStringLiteral("pgp"));
+    m->setCustomField(QStringLiteral("sfmail-encrypt"), flag("encrypt"));
+    m->setCustomField(QStringLiteral("sfmail-sign"), flag("sign"));
+    for (const char *o : { "from-encrypted", "subject-protected" })
+        if (opts.contains(QLatin1String(o)))
+            m->setCustomField(QStringLiteral("sfmail-") + QLatin1String(o), QStringLiteral("1"));
+}
+
 int GpgEngine::saveTemplate(int accountId, const QString &subject,
                             const QStringList &to, const QStringList &cc,
                             const QStringList &bcc, const QString &body,
-                            const QString &cryptoKind, bool encrypt, bool sign)
+                            const QString &options)
 {
     const QMailAccountId accId(static_cast<quint64>(accountId));
     if (!accId.isValid()) return 0;
@@ -4542,11 +4185,11 @@ int GpgEngine::saveTemplate(int accountId, const QString &subject,
     // the send path: incremental QMailMessage content setters can block the GUI
     // thread on this device (see qmf-send-im-app-prozess-blockiert).
     QByteArray rfc;
-    rfc += "From: " + fromAddr.toUtf8() + "\r\n";
-    if (!to.isEmpty())  rfc += "To: "  + to.join(QStringLiteral(", ")).toUtf8()  + "\r\n";
-    if (!cc.isEmpty())  rfc += "Cc: "  + cc.join(QStringLiteral(", ")).toUtf8()  + "\r\n";
-    if (!bcc.isEmpty()) rfc += "Bcc: " + bcc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    rfc += "Subject: " + subject.toUtf8() + "\r\n";
+    rfc += "From: " + mimeHeaderText(fromAddr) + "\r\n";
+    if (!to.isEmpty())  rfc += "To: " + mimeHeaderText(to) + "\r\n";
+    if (!cc.isEmpty())  rfc += "Cc: " + mimeHeaderText(cc) + "\r\n";
+    if (!bcc.isEmpty()) rfc += "Bcc: " + mimeHeaderText(bcc) + "\r\n";
+    rfc += "Subject: " + mimeHeaderText(subject) + "\r\n";
     rfc += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
     rfc += "MIME-Version: 1.0\r\n";
     rfc += "Content-Type: text/plain; charset=UTF-8\r\n";
@@ -4574,9 +4217,7 @@ int GpgEngine::saveTemplate(int accountId, const QString &subject,
     // also in folder 1; keep the account field too (belt-and-suspenders scoping).
     m->setCustomField(QStringLiteral("sfmail-template"), QStringLiteral("1"));
     m->setCustomField(QStringLiteral("sfmail-tmpl-account"), QString::number(accountId));
-    m->setCustomField(QStringLiteral("sfmail-crypto"), cryptoKind);
-    m->setCustomField(QStringLiteral("sfmail-encrypt"), encrypt ? QStringLiteral("1") : QStringLiteral("0"));
-    m->setCustomField(QStringLiteral("sfmail-sign"), sign ? QStringLiteral("1") : QStringLiteral("0"));
+    storeComposeOptions(m, options);
     const bool ok = QMailStore::instance()->addMessage(m);
     qWarning() << "[tmpl] saveTemplate addMessage ok=" << ok << "acct=" << accountId
                << "storeErr=" << static_cast<int>(QMailStore::instance()->lastError());
@@ -4597,6 +4238,8 @@ QVariantMap GpgEngine::templateInfo(int messageId)
     out[QStringLiteral("subject")] = meta.subject();
     out[QStringLiteral("cryptoKind")] = meta.customField(QStringLiteral("sfmail-crypto"));
     out[QStringLiteral("encrypt")] = (meta.customField(QStringLiteral("sfmail-encrypt")) == QStringLiteral("1"));
+    out[QStringLiteral("fromEncrypted")] = !meta.customField(QStringLiteral("sfmail-from-encrypted")).isEmpty();
+    out[QStringLiteral("subjectProtected")] = !meta.customField(QStringLiteral("sfmail-subject-protected")).isEmpty();
     out[QStringLiteral("sign")]    = (meta.customField(QStringLiteral("sfmail-sign")) == QStringLiteral("1"));
 
     // To/Cc/Bcc + body: read the stored message file directly (loading a full
@@ -4685,7 +4328,7 @@ bool GpgEngine::deleteTemplate(int messageId)
 int GpgEngine::saveDraft(int accountId, const QString &subject,
                          const QStringList &to, const QStringList &cc,
                          const QStringList &bcc, const QString &body,
-                         const QString &cryptoKind, bool encrypt, bool sign)
+                         const QString &options)
 {
     const QMailAccountId accId(static_cast<quint64>(accountId));
     if (!accId.isValid()) return 0;
@@ -4697,11 +4340,11 @@ int GpgEngine::saveDraft(int accountId, const QString &subject,
     // EmailMessage.saveDraft()) can block/crash the GUI thread on this device
     // (see qmf-send-im-app-prozess-blockiert, qmf-abi-shim-5-0-build-auf-5-1).
     QByteArray rfc;
-    rfc += "From: " + fromAddr.toUtf8() + "\r\n";
-    if (!to.isEmpty())  rfc += "To: "  + to.join(QStringLiteral(", ")).toUtf8()  + "\r\n";
-    if (!cc.isEmpty())  rfc += "Cc: "  + cc.join(QStringLiteral(", ")).toUtf8()  + "\r\n";
-    if (!bcc.isEmpty()) rfc += "Bcc: " + bcc.join(QStringLiteral(", ")).toUtf8() + "\r\n";
-    rfc += "Subject: " + subject.toUtf8() + "\r\n";
+    rfc += "From: " + mimeHeaderText(fromAddr) + "\r\n";
+    if (!to.isEmpty())  rfc += "To: " + mimeHeaderText(to) + "\r\n";
+    if (!cc.isEmpty())  rfc += "Cc: " + mimeHeaderText(cc) + "\r\n";
+    if (!bcc.isEmpty()) rfc += "Bcc: " + mimeHeaderText(bcc) + "\r\n";
+    rfc += "Subject: " + mimeHeaderText(subject) + "\r\n";
     rfc += "Date: " + QMailTimeStamp::currentDateTime().toString().toUtf8() + "\r\n";
     rfc += "MIME-Version: 1.0\r\n";
     rfc += "Content-Type: text/plain; charset=UTF-8\r\n";
@@ -4724,11 +4367,9 @@ int GpgEngine::saveDraft(int accountId, const QString &subject,
     m->setStatus(QMailMessage::ContentAvailable, true);
     m->setStatus(QMailMessage::Read, true);
     m->setStatus(QMailMessage::Draft, true);
-    // Remember the crypto choice so editing the draft restores it (reuses the
-    // template custom-field names, read back by templateInfo()).
-    m->setCustomField(QStringLiteral("sfmail-crypto"), cryptoKind);
-    m->setCustomField(QStringLiteral("sfmail-encrypt"), encrypt ? QStringLiteral("1") : QStringLiteral("0"));
-    m->setCustomField(QStringLiteral("sfmail-sign"), sign ? QStringLiteral("1") : QStringLiteral("0"));
+    // Remember the crypto choice so editing the draft restores it (read back by
+    // templateInfo()).
+    storeComposeOptions(m, options);
     if (!QMailStore::instance()->addMessage(m))
         return 0;
     return static_cast<int>(m->id().toULongLong());

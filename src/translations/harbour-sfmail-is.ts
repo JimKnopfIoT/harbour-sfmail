@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Svarið skráir hann ekki þar; þú staðfestir innflutninginn í dagatalsforritinu.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Þar sem þetta er ein dagsetning endurtekins viðburðar verður svarið að tilgreina þá dagsetningu.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Ef það truflar má taka hina færsluna út úr þessari tengingu úr root-skel
     <message>
         <source>Sending…</source>
         <translation>Sendi…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Þessi texti kemur úr dulkóðuðum skilaboðum, en drög og sniðmát eru vistuð ódulkóðuð og geta afritast á póstþjóninn. Ýttu aftur til að vista samt.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Efnið var dulkóðað í upprunalegu skilaboðunum. Ef sent er svona geta aðrir lesið það. Breyttu því eða ýttu aftur á Senda til að senda samt.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Ekki er lengur hægt að lesa viðhengið „%1“. Fjarlægðu það eða bættu því við aftur.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>inniheldur ekki …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Ekki er hægt að leita í texta dulkóðaðra skilaboða. Þau finnast eftir sendanda, og eftir efni nema það sé líka dulkóðað.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Komist hnappurinn hér að ofan ekki í gegn má gera hið sama úr skipanalínu
         <source>Open in calendar</source>
         <translation>Opna í dagatali</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Ekki tókst að undirbúa skilaboðin fyrir áframsendingu.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Komist hnappurinn hér að ofan ekki í gegn má gera hið sama úr skipanalínu
     <message>
         <source>Extended search</source>
         <translation>Ítarleg leit</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Leitað var á þjóninum. Þar eru fleiri niðurstöður sem voru ekki sóttar.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Ekki er hægt að leita í texta dulkóðaðra skilaboða. Þau finnast eftir sendanda, og eftir efni nema það sé líka dulkóðað.</translation>
     </message>
 </context>
 </TS>

@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Ir-risposta ma ddaħħlux hemm; tikkonferma l-importazzjoni fl-app tal-kalendarju.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Billi din hija data waħda ta&apos; avveniment rikorrenti, ir-risposta trid issemmi dik id-data.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Jekk idejqek, neħħi l-entrata l-oħra minn dik ir-rabta minn shell ta&apos; ro
     <message>
         <source>Sending…</source>
         <translation>Qed jintbagħat…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Dan it-test ġej minn messaġġ kriptat, iżda l-abbozzi u l-mudelli jinħażnu mhux kriptati u jistgħu jiġu kkupjati fuq is-server tal-posta. Erġa&apos; taptap biex tissejvjah xorta waħda.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Is-suġġett kien kriptat fil-messaġġ oriġinali. Jekk jintbagħat hekk, ikun jista&apos; jinqara minn oħrajn. Ibdlu jew erġa&apos; taptap Ibgħat biex tibagħtu xorta waħda.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>L-anness “%1” ma jistax jinqara aktar. Neħħih jew erġa&apos; żidu.</translation>
     </message>
 </context>
 <context>
@@ -814,6 +830,10 @@ Dan jista&apos; jfisser ċavetta qadima, żbaljata jew iffalsifikata. Importa bi
     <message>
         <source>does not contain …</source>
         <translation>ma fihx …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Ma tistax tfittex fit-test ta&apos; messaġġi kriptati. Jinstabu skont il-mittent, u skont is-suġġett jekk dan ma jkunx kriptat ukoll.</translation>
     </message>
 </context>
 <context>
@@ -2381,6 +2401,10 @@ Jekk il-buttuna ta' hawn fuq ma tgħaddix, l-istess jista' jsir minn terminal:</
         <source>Open in calendar</source>
         <translation>Iftaħ fil-kalendarju</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Il-messaġġ ma setax jitħejja biex jintbagħat &apos;il quddiem.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2969,6 +2993,14 @@ Jekk il-buttuna ta' hawn fuq ma tgħaddix, l-istess jista' jsir minn terminal:</
     <message>
         <source>Extended search</source>
         <translation>Tfittxija avvanzata</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Is-server tfittex. Hemm aktar riżultati fuq is-server li ma tgħabbewx.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Ma tistax tfittex fit-test ta&apos; messaġġi kriptati. Jinstabu skont il-mittent, u skont is-suġġett jekk dan ma jkunx kriptat ukoll.</translation>
     </message>
 </context>
 </TS>

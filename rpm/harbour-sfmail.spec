@@ -16,7 +16,7 @@
 
 Name:       harbour-sfmail
 Summary:    E-mail client with built-in OpenPGP and S/MIME for Sailfish OS
-Version:    0.8.25
+Version:    0.8.26
 Release:    1
 Group:      Applications/Productivity
 # The package bundles GnuPG (GPLv3+), the GPGME C++/Qt bindings (LGPLv2+),
@@ -236,6 +236,48 @@ fi
 %{_sysconfdir}/sailjail/permissions/EmailUi.permission
 
 %changelog
+* Fri Jan 01 2027 harbour-sfmail contributors 0.8.26-1
+- This release fixes two faults that could harm you. Please update.
+- Forwarding could send the wrong message. Between 0.8.22 and 0.8.25 the
+  decrypted original of a forward lay in a shared place. If another encrypted
+  message was decrypted before the forward was sent, that other message went
+  out instead. The answer to an encrypted invitation could go to the wrong
+  organizer in the same way. Every message now has a place of its own, which is
+  removed when the message is closed.
+- The bundled GPGME could free memory twice while reading what GnuPG reports
+  (CVE-2026-129975), in every version since 0.5.0. The upstream fix is in.
+- In a clearsigned message, details of a key block placed next to the signed
+  text could appear as if they had been signed (upstream T6622). Fixed.
+- Nothing is sent any more when an attachment or a forwarded original cannot be
+  read; until now it was left out and only the log said so. A line break in a
+  subject or name can no longer add header lines of its own.
+- The dialog for importing a key or certificate now imports exactly what it
+  shows. A search result arriving late could take its place, and a certificate
+  file could bring along more certificates than were listed.
+- HTML mail is filtered by what is allowed instead of by what is forbidden, as
+  some malformed tags got past the old filter. In addition the user interface has
+  no network access at all.
+- Forwarding warns when a subject that was encrypted would go out readable, and
+  saving a draft or template warns when its text comes from an encrypted message.
+- S/MIME: mail that is only signed and travels as one piece shows its text and
+  attachments. Forwarding an encrypted message carries the unchanged original;
+  since 0.8.22 it carried only text and attachments. Text is no longer cut off
+  at a line starting with two dashes.
+- Text in older character sets is shown correctly in decrypted mail. Attachments
+  that the sender hung onto the HTML version are listed, and HTML text that
+  continues after an attachment is complete. Messages
+  with an empty part no longer count as incomplete.
+- Search: asking the server no longer empties the list of local hits. In the
+  extended search a text can be looked for on the server, and together with other
+  conditions "all" means all; since 0.8.24 it returned messages without the text.
+- Signing with inline PGP while attachments are present no longer leaves the
+  message in a state in which it looked sent but was not.
+- Answers to invitations carry a valid time stamp in every language. For a single
+  date of a repeating event the dialog says that the answer names that date.
+- The bundled GnuPG is 2.5.25, with libgcrypt 1.12.5, libksba 1.9.3 and
+  libgpg-error 1.62. S/MIME mail is encrypted with AES-256 in CBC mode, which
+  older clients can open as well.
+
 * Thu Dec 31 2026 harbour-sfmail contributors 0.8.25-1
 - Calendar invitations are shown and can be answered. Until now a calendar
   part that was not marked as an attachment did not appear at all, and a

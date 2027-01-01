@@ -52,7 +52,7 @@ Dialog {
         return out
     }
 
-    onAccepted: Smime.importInspected(dialog.trustRoots, dialog.fetchChain)
+    onAccepted: Smime.importInspected("" + info.token, dialog.trustRoots, dialog.fetchChain)
 
     SilicaFlickable {
         anchors.fill: parent

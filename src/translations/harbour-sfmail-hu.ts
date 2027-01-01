@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>A válasz nem veszi fel oda; az importálást a naptáralkalmazásban hagyja jóvá.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Mivel ez egy ismétlődő esemény egyetlen időpontja, a válasznak meg kell neveznie ezt a dátumot.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ Ha zavarja, vegye ki a másik bejegyzést ebből a hozzárendelésből egy root 
     <message>
         <source>Sending…</source>
         <translation>Küldés…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Ez a szöveg egy titkosított üzenetből származik, de a piszkozatok és sablonok titkosítatlanul tárolódnak, és a levelezőkiszolgálóra másolódhatnak. Koppintson újra a mentéshez.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>A tárgy az eredeti üzenetben titkosítva volt. Így elküldve mások is elolvashatják. Módosítsa, vagy koppintson újra a Küldés gombra, ha mégis elküldi.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>A(z) „%1” melléklet már nem olvasható. Távolítsa el, vagy adja hozzá újra.</translation>
     </message>
 </context>
 <context>
@@ -802,6 +818,10 @@ Ez jelenthet régi, téves vagy hamisított kulcsot. Csak akkor importálja, ha 
     <message>
         <source>does not contain …</source>
         <translation>nem tartalmazza …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>A titkosított üzenetek szövegében nem lehet keresni. Feladó alapján találhatók meg, illetve tárgy alapján, ha az nincs szintén titkosítva.</translation>
     </message>
 </context>
 <context>
@@ -2357,6 +2377,10 @@ Ha a fenti gomb nem ér célba, ugyanez megtehető parancssorból is:</translati
         <source>Open in calendar</source>
         <translation>Megnyitás a naptárban</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Az üzenetet nem sikerült előkészíteni a továbbításhoz.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2942,6 +2966,14 @@ Ha a fenti gomb nem ér célba, ugyanez megtehető parancssorból is:</translati
     <message>
         <source>Extended search</source>
         <translation>Bővített keresés</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>A kiszolgáló átkutatva. A kiszolgálón további, be nem töltött találatok vannak.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>A titkosított üzenetek szövegében nem lehet keresni. Feladó alapján találhatók meg, illetve tárgy alapján, ha az nincs szintén titkosítva.</translation>
     </message>
 </context>
 </TS>

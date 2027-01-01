@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>返信しても予定は登録されません。カレンダーアプリで取り込みを確認してください。</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>繰り返しの予定のうちの1日であるため、返信にはその日付が含まれます。</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>送信中…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>このテキストは暗号化されたメッセージのものですが、下書きとテンプレートは暗号化されずに保存され、メールサーバーにコピーされることがあります。それでも保存するには、もう一度タップしてください。</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>元のメッセージでは件名が暗号化されていました。このまま送信すると他の人に読まれる可能性があります。件名を変更するか、もう一度「送信」をタップしてそのまま送信してください。</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>添付ファイル「%1」を読み込めなくなりました。削除するか、もう一度追加してください。</translation>
     </message>
 </context>
 <context>
@@ -802,6 +818,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>含まない …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>暗号化されたメッセージの本文は検索できません。差出人で検索できます。件名も暗号化されていなければ、件名でも検索できます。</translation>
     </message>
 </context>
 <context>
@@ -2357,6 +2377,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>カレンダーで開く</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>メッセージの転送を準備できませんでした。</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2942,6 +2966,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>詳細検索</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>サーバーを検索しました。読み込まれていない結果がサーバーに残っています。</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>暗号化されたメッセージの本文は検索できません。差出人で検索できます。件名も暗号化されていなければ、件名でも検索できます。</translation>
     </message>
 </context>
 </TS>

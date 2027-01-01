@@ -80,7 +80,8 @@ public:
     // the import, download missing issuer certificates from the URLs inside the
     // certificates (https only, size-capped) — those are stored but NOT trusted.
     // Result via importFinished() + certsChanged().
-    Q_INVOKABLE void importInspected(bool trustRoots, bool fetchAia);
+    // token comes with the map from inspectCertImport() and names that batch.
+    Q_INVOKABLE void importInspected(const QString &token, bool trustRoots, bool fetchAia);
 
     // --- working directly on a received QMF message (by id) ----------------
     // What kind of S/MIME a stored message is: "encrypted" (pkcs7-mime enveloped),
@@ -222,8 +223,10 @@ private:
     // multipart/signed). contentOut receives the verified content (the opaque
     // payload, or the raw signed part). See verifyMessage() for the map.
     QVariantMap verifyRaw(const QByteArray &raw, QByteArray *contentOut);
+    QByteArray unwrapSigned(const QByteArray &entity, QVariantMap *result);
     // Describe PEM certificate(s) for the import dialog (see inspectCertImport).
-    QVariantMap describeCertsPem(const QByteArray &pem, const QString &senderEmail);
+    QVariantMap describeCertsPem(const QByteArray &pem, const QString &senderEmail,
+                                 QByteArray *shown = nullptr);
     // Forget cached listCerts()/verify results after the store changed.
     void invalidateCerts();
     bool keyboxFprs(QSet<QString> *all, QSet<QString> *withSecret);
@@ -280,8 +283,8 @@ private:
     QVariantList m_certCache;            // listCerts() result until the store changes
     bool m_certCacheValid = false;
     QHash<int, QVariantMap> m_verifyCache;   // verifyMessage() per message id
-    QByteArray m_inspectPem;             // batch stashed by inspectCertImport()
-    QVariantMap m_inspectInfo;
+    struct Inspected { QByteArray pem; QVariantMap info; };
+    QHash<QString, Inspected> m_inspected;   // batches shown to the user, by token
     QByteArray m_pendingSenderCertPem;   // sender certs from the last decrypt
     QVariantList m_lastDecAttachments;   // attachments from the last decryptMessage()
     QString m_lastDecHtml;               // HTML body from the last decryptMessage()

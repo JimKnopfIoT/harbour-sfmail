@@ -22,6 +22,16 @@ EXTRAS="$ROOT/extras/$ARCH"                          # prebuilt files we do not 
 
 mkdir -p "$SRC" "$WORK" "$STAGE"
 
+# Patches and prebuilt files are listed with their digests. A tree that lost one
+# would still build, and only fail (or be open to a fixed hole) on the device.
+for d in patches extras; do
+  ( cd "$ROOT/$d" && sha256sum --quiet --strict -c SHA256SUMS ) || {
+    echo "!! $d/ does not match $d/SHA256SUMS - refusing to build" >&2; exit 1; }
+  ( cd "$ROOT/$d" && find . -type f ! -name SHA256SUMS ! -name README | sort ) | while read -r f; do
+    grep -qF "  $f" "$ROOT/$d/SHA256SUMS" || { echo "!! $d/$f is not listed in SHA256SUMS" >&2; exit 1; }
+  done || exit 1
+done
+
 # SHA-256 of every tarball this script builds. A download is only as trustworthy
 # as the mirror that served it, and a mirror is exactly what an attacker would
 # aim at to get code into a package that handles other people's keys. Anything
@@ -29,13 +39,13 @@ mkdir -p "$SRC" "$WORK" "$STAGE"
 # release, verify the release signature by hand and put the new digest here.
 sha256_of() {
   case "$1" in
-    gnupg-2.5.21.tar.bz2)       echo e3af2c8caa46a66a9329fa7c6880af260451914d819595beabc2c26597b31352 ;;
+    gnupg-2.5.25.tar.bz2)       echo cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091 ;;
     gpgme-1.18.0.tar.bz2)       echo 361d4eae47ce925dba0ea569af40e7b52c645c4ae2e65e5621bf1b6cdd8b0e9e ;;
     libassuan-2.5.7.tar.bz2)    echo 0103081ffc27838a2e50479153ca105e873d3d65d8a9593282e9c94c7e6afb76 ;;
     libassuan-3.0.2.tar.bz2)    echo d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6 ;;
-    libgcrypt-1.12.2.tar.bz2)   echo 7ce33c2492221a0436f96a8500215e9f3e3dcb5fd26a757cd415e7a843babd5e ;;
-    libgpg-error-1.61.tar.bz2)  echo 7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93 ;;
-    libksba-1.8.0.tar.bz2)      echo 296b9db9095749f2aa104202d7ab7fd09ad10710e00780a709c9754b1a1d9292 ;;
+    libgcrypt-1.12.5.tar.bz2)   echo e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd ;;
+    libgpg-error-1.62.tar.bz2)  echo d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7 ;;
+    libksba-1.9.3.tar.bz2)      echo 56738cd7b2cf8f614dd3e6da5d54108b94c554d902054426ed479b92986c7217 ;;
     npth-1.8.tar.bz2)           echo 8bd24b4f23a3065d6e5b26e98aba9ce783ea4fd781069c1b35d149694e90ca3e ;;
     *) echo "" ;;
   esac
@@ -65,6 +75,15 @@ build() { # dirname  url  [extra configure args...]
   local tb; tb="$(fetch "$url")"
   echo "=================== build: $dir ==================="
   rm -rf "${WORK:?}/$dir"; tar xf "$tb" -C "$WORK"
+
+  # Fixes a released version lacks: patches/<component>-<version>-*.patch. Named
+  # after the version, so a newer release does not silently get an old patch.
+  local pt
+  for pt in "$ROOT/patches/$dir"-*.patch; do
+    [ -f "$pt" ] || continue
+    echo ">> patch $(basename "$pt")"
+    patch -d "$WORK/$dir" -p1 --forward --fuzz=0 < "$pt" || { echo "!! patch failed: $pt" >&2; exit 1; }
+  done
 
   # Qt 5.6 compat for the QGpgME binding (SFOS ships Qt 5.6; QGpgME 1.18 uses
   # exactly two post-5.6 APIs, verified by grep):
@@ -132,7 +151,7 @@ for lt in \$(find . -maxdepth 3 -name libtool -type f); do
   sed -i -e 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|' \\
          -e 's|^hardcode_into_libs=.*|hardcode_into_libs=no|' "\$lt"
 done
-sb2 -t "$TARGET" make -j4
+sb2 -t "$TARGET" make -j"\${STACK_JOBS:-4}"
 sb2 -t "$TARGET" make install DESTDIR="$STAGE"
 EOF
 
@@ -183,7 +202,7 @@ EOF
 # The 2.2 stack lives on in the legacy-gnupg2.2 branch.
 #
 # The one hard conflict, read out of both configure.ac files rather than guessed:
-#   gnupg 2.5.21 : NEED_LIBASSUAN_API=3, >= 3.0.0
+#   gnupg 2.5.x  : NEED_LIBASSUAN_API=3, >= 3.0.0
 #   gpgme  1.18.0: NEED_LIBASSUAN_API=2, >= 2.4.2
 # They cannot share a header, but they CAN share a directory: the SONAMEs differ
 # (current-age = 9-0 → libassuan.so.9 vs 8-8 → libassuan.so.0). So libassuan 3 is
@@ -191,14 +210,14 @@ EOF
 # — that replaces assuan.h / libassuan.pc / libassuan-config (which only the
 # build needs) while both shared objects stay side by side for the device.
 # Hence the order in "all" below is load-bearing; do not sort it alphabetically.
-V_GPGERROR=1.61       # was 1.47   (gnupg 2.5 needs gpgrt >= 1.56)
-V_GCRYPT=1.12.2       # was 1.10.3 (gnupg 2.5 needs >= 1.11.0)
+V_GPGERROR=1.62       # was 1.47   (gnupg 2.5 needs gpgrt >= 1.56)
+V_GCRYPT=1.12.5       # was 1.10.3 (gnupg 2.5 needs >= 1.11.0)
 V_ASSUAN3=3.0.2       # new, for gnupg
 V_ASSUAN2=2.5.7       # kept, for gpgme 1.18
-V_KSBA=1.8.0          # was 1.6.6
+V_KSBA=1.9.3          # was 1.6.6
 V_NPTH=1.8            # was 1.6
-V_GNUPG=2.5.21        # was 2.2.43
-V_GPGME=1.18.0        # UNCHANGED on purpose — see above
+V_GNUPG=2.5.25        # was 2.2.43
+V_GPGME=1.18.0        # kept for Qt 5.6; security fixes are backported in patches/
 
 b_libgpgerror() { build libgpg-error-$V_GPGERROR https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-$V_GPGERROR.tar.bz2 \
     --enable-install-gpg-error-config; }

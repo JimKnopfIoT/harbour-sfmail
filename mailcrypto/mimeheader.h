@@ -2,11 +2,12 @@
 #define MIMEHEADER_H
 
 #include <QByteArray>
-#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QString>
+#include <QStringList>
+#include <QVariant>
 
 // Attachment names and media types come from files and from other programs
 // (a file name, the system's share sheet). Written into a MIME header, a CR or
@@ -33,42 +34,70 @@ static inline QByteArray mimeSafeType(const QByteArray &in)
     return re.match(t).hasMatch() ? t.toLatin1() : QByteArray("application/octet-stream");
 }
 
-// A forwarded message travels as a part of its own, exactly as it was: the
-// file holds a complete MIME entity (its Content-* header fields and body),
-// which goes into the multipart/mixed unchanged — only line ends are made CRLF,
-// as on the wire anyway. Returns false when the file cannot be read.
-static inline bool appendVerbatimEntity(QByteArray *m, const QByteArray &boundary, const QString &path)
+// One line of a header field. Subjects and names can come out of somebody
+// else's message; a line break in them would start a header of their choosing,
+// such as a Bcc.
+static inline QByteArray mimeHeaderText(const QString &in)
 {
-    QFile f(path);
-    if (!f.open(QIODevice::ReadOnly)) return false;
-    QByteArray e = f.readAll();
-    f.close();
-    if (e.isEmpty()) return false;
-    e.replace("\r\n", "\n");
-    e.replace('\n', "\r\n");
-    *m += "--" + boundary + "\r\n";
-    *m += e;
-    if (!m->endsWith("\r\n")) *m += "\r\n";
-    return true;
+    QString out;
+    out.reserve(in.size());
+    for (const QChar c : in) {
+        const ushort u = c.unicode();
+        const bool brk = u < 0x20 || u == 0x7f || u == 0x85 || u == 0x2028 || u == 0x2029;
+        out += brk ? QChar(QLatin1Char(' ')) : c;
+    }
+    return out.trimmed().toUtf8();
+}
+static inline QByteArray mimeHeaderText(const QStringList &in)
+{
+    return mimeHeaderText(in.join(QStringLiteral(", ")));
 }
 
-// Write a forwarded original into the plaintext cache (0600, emptied with the
-// session like the decrypted attachments). Returns the path, "" on failure.
-static inline QString writeForwardFile(const QString &dir, const QByteArray &entity)
+// Append the attachments of a mail to a multipart body, base64 wrapped at 76. A
+// forwarded message ("entity") travels as a part of its own, exactly as it was:
+// the file holds a complete MIME entity, only line ends are made CRLF, as on
+// the wire anyway. Returns false, naming the file, when one cannot be read —
+// a mail must not go out without something its writer sees in it.
+static inline bool appendAttachments(QByteArray *m, const QByteArray &boundary,
+                                     const QVariantList &attachments, QString *unreadable)
 {
-    QDir().mkpath(dir);
-    QString path;
-    for (int n = 0; n < 1000; ++n) {
-        path = dir + QStringLiteral("/forwarded-%1.eml").arg(n);
-        if (!QFileInfo::exists(path)) break;
+    for (const QVariant &v : attachments) {
+        const QVariantMap a = v.toMap();
+        QString path = a.value(QStringLiteral("path")).toString();
+        if (path.isEmpty()) path = a.value(QStringLiteral("url")).toString();
+        if (path.startsWith(QStringLiteral("file://"))) path = path.mid(7);
+        QByteArray name = a.value(QStringLiteral("name")).toString().toUtf8();
+        if (name.isEmpty()) name = QFileInfo(path).fileName().toUtf8();
+        name = mimeSafeName(name);
+        const bool entity = a.value(QStringLiteral("entity")).toBool();
+
+        QFile f(path);
+        QByteArray data;
+        bool ok = QFileInfo(path).isFile() && f.open(QIODevice::ReadOnly);
+        if (ok) {
+            data = f.readAll();
+            ok = f.error() == QFile::NoError && data.size() == f.size() && !(entity && data.isEmpty());
+        }
+        if (!ok) {
+            if (unreadable) *unreadable = QString::fromUtf8(name);
+            return false;
+        }
+        *m += "--" + boundary + "\r\n";
+        if (entity) {
+            data.replace("\r\n", "\n");
+            data.replace('\n', "\r\n");
+            *m += data;
+            if (!m->endsWith("\r\n")) *m += "\r\n";
+            continue;
+        }
+        *m += "Content-Type: " + mimeSafeType(a.value(QStringLiteral("mimeType")).toString().toUtf8())
+              + "; name=\"" + name + "\"\r\n";
+        *m += "Content-Transfer-Encoding: base64\r\n";
+        *m += "Content-Disposition: attachment; filename=\"" + name + "\"\r\n\r\n";
+        const QByteArray b64 = data.toBase64();
+        for (int i = 0; i < b64.size(); i += 76) { *m += b64.mid(i, 76); *m += "\r\n"; }
     }
-    QFile f(path);
-    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) return QString();
-    f.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
-    const bool ok = (f.write(entity) == entity.size()) && f.flush();
-    f.close();
-    if (!ok) { QFile::remove(path); return QString(); }
-    return path;
+    return true;
 }
 
 #endif

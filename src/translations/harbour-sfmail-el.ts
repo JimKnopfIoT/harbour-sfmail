@@ -51,6 +51,10 @@
         <source>Answering does not enter it there; you confirm the import in the calendar app.</source>
         <translation>Η απάντηση δεν το καταχωρίζει εκεί· επιβεβαιώνετε την εισαγωγή στην εφαρμογή ημερολογίου.</translation>
     </message>
+    <message>
+        <source>Since this is a single date of a repeating event, the answer has to name that date.</source>
+        <translation>Επειδή πρόκειται για μία μόνο ημερομηνία επαναλαμβανόμενου συμβάντος, η απάντηση πρέπει να αναφέρει αυτή την ημερομηνία.</translation>
+    </message>
 </context>
 <context>
     <name>AboutPage</name>
@@ -411,6 +415,18 @@ If it bothers you, take the other entry out of that lookup from a root shell. Th
     <message>
         <source>Sending…</source>
         <translation>Αποστολή…</translation>
+    </message>
+    <message>
+        <source>This text comes from an encrypted message, but drafts and templates are stored unencrypted and may be copied to the mail server. Tap again to save it anyway.</source>
+        <translation>Αυτό το κείμενο προέρχεται από κρυπτογραφημένο μήνυμα, αλλά τα πρόχειρα και τα πρότυπα αποθηκεύονται χωρίς κρυπτογράφηση και μπορεί να αντιγραφούν στον διακομιστή αλληλογραφίας. Πατήστε ξανά για αποθήκευση παρ&apos; όλα αυτά.</translation>
+    </message>
+    <message>
+        <source>The subject was encrypted in the original message. Sent like this, it can be read by others. Change it, or tap Send again to send it anyway.</source>
+        <translation>Το θέμα ήταν κρυπτογραφημένο στο αρχικό μήνυμα. Αν σταλεί έτσι, μπορούν να το διαβάσουν άλλοι. Αλλάξτε το ή πατήστε ξανά Αποστολή για να σταλεί παρ&apos; όλα αυτά.</translation>
+    </message>
+    <message>
+        <source>The attachment “%1” cannot be read any more. Remove it or add it again.</source>
+        <translation>Το συνημμένο «%1» δεν μπορεί πλέον να διαβαστεί. Αφαιρέστε το ή προσθέστε το ξανά.</translation>
     </message>
 </context>
 <context>
@@ -806,6 +822,10 @@ This can mean an old/wrong/forged key. Only import if you trust this.</source>
     <message>
         <source>does not contain …</source>
         <translation>δεν περιέχει …</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Δεν είναι δυνατή η αναζήτηση στο κείμενο κρυπτογραφημένων μηνυμάτων. Βρίσκονται με βάση τον αποστολέα, και το θέμα αν δεν είναι και αυτό κρυπτογραφημένο.</translation>
     </message>
 </context>
 <context>
@@ -2365,6 +2385,10 @@ Should the button above not get through, the same can be done from a terminal:</
         <source>Open in calendar</source>
         <translation>Άνοιγμα στο ημερολόγιο</translation>
     </message>
+    <message>
+        <source>The message could not be prepared for forwarding.</source>
+        <translation>Δεν ήταν δυνατή η προετοιμασία του μηνύματος για προώθηση.</translation>
+    </message>
 </context>
 <context>
     <name>PassphraseDialog</name>
@@ -2951,6 +2975,14 @@ Should the button above not get through, the same can be done from a terminal:</
     <message>
         <source>Extended search</source>
         <translation>Σύνθετη αναζήτηση</translation>
+    </message>
+    <message>
+        <source>Server searched. There are more matches on the server that were not loaded.</source>
+        <translation>Η αναζήτηση στον διακομιστή ολοκληρώθηκε. Υπάρχουν περισσότερα αποτελέσματα στον διακομιστή που δεν φορτώθηκαν.</translation>
+    </message>
+    <message>
+        <source>The text of encrypted messages cannot be searched. They are found by sender, and by subject unless the subject is encrypted too.</source>
+        <translation>Δεν είναι δυνατή η αναζήτηση στο κείμενο κρυπτογραφημένων μηνυμάτων. Βρίσκονται με βάση τον αποστολέα, και το θέμα αν δεν είναι και αυτό κρυπτογραφημένο.</translation>
     </message>
 </context>
 </TS>
